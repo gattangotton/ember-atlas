@@ -664,5 +664,14 @@
     "charge": "none",
     "active": "buff",
     "levels": 33
+  },
+  {
+    "id": "characters-game-84",
+    "masterId": 84,
+    "previousName": "ヴァニラ",
+    "name": "ヴァニラ",
+    "charge": "debuff",
+    "active": "buff",
+    "levels": 33
   }
 ]

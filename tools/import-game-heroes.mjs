@@ -12,14 +12,14 @@ const reviewed=JSON.parse(fs.readFileSync(new URL('./game-hero-map.json',import.
 const old=catalog.records.filter(r=>r.kind==='characters');if(old.length!==Object.keys(reviewed).length||old.some(r=>!reviewed[r.id]))throw Error('Review hero mapping');
 const mapping=new Map(old.map(r=>[reviewed[r.id].masterId,r]));
 const chargeBuff=new Set([7,12,21,26,29,38,41,43,48,58,60,62,63,64,69,70,71,72,73,81,47,55,61,66,76]);
-const chargeDebuff=new Set([2,5,9,10,17,18,19,25,27,28,32,33,36,39,40,44,51,56,57,59,67,68,75,82]);
-const activeBuff=new Set([83,7,9,11,12,14,15,18,20,26,27,33,39,42,44,51,57]);
+const chargeDebuff=new Set([84,2,5,9,10,17,18,19,25,27,28,32,33,36,39,40,44,51,56,57,59,67,68,75,82]);
+const activeBuff=new Set([84,83,7,9,11,12,14,15,18,20,26,27,33,39,42,44,51,57]);
 const activeDebuff=new Set([47,55,56,59,69,70,71,73,76]);
 const clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\r/g,'');
 // Numeric label extraction retains amplification, target-specific headings and
 // conditional states. The complete source text stays available for every level.
 function textEffects(descriptions){
- const maps=descriptions.map(text=>{let section='',amp='',counts=new Map(),out=new Map();for(const rawLine of text.split('※')[0].split('\n')){
+ const maps=descriptions.map(text=>{let section='',amp='',counts=new Map(),out=new Map();for(const rawLine of text.split('※')[0].replace(/回復割合\s+(\d+(?:\.\d+)?%)\s+(与ダメージ[：:])/g,'回復割合：$1\n$2').split('\n')){
   const line=rawLine.replace(/^([^：:\d+＋]+)([+＋]\d+(?:\.\d+)?%)$/,'$1：$2');
   const a=line.match(/増幅Lv[.．]?(\d)/);if(a)amp='増幅Lv.'+a[1]+' ';
   if(/^(?:堕天|魔獣|部隊|敵部隊|集結|.*以外).*への(?:威力|ダメージ)$/.test(line.trim())){section=line.trim()+' ';amp='';}

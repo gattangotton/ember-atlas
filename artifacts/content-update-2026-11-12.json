@@ -1,0 +1,125 @@
+{
+  "capturedAt": "2026-11-12",
+  "added": {
+    "heroes": [
+      {
+        "masterId": 84,
+        "name": "ヴァニラ"
+      }
+    ],
+    "equipment": [],
+    "memories": [
+      {
+        "masterId": 81,
+        "name": "新天地グラン＝パルス"
+      },
+      {
+        "masterId": 82,
+        "name": "使命を課せられた者たち"
+      }
+    ]
+  },
+  "changedEquipment": [],
+  "files": {
+    "Ability": {
+      "sha256": "da99c9f317ae2b8d5466833b1d24568fced1a4d73e68e6fabce2f050da374638",
+      "changed": true
+    },
+    "Equipment": {
+      "sha256": "35bae723a8243c188a17e2cf3eae8a378583f70a74f3afe13840f8afce7a22cc",
+      "changed": false
+    },
+    "Research": {
+      "sha256": "8c860a4dbf5ac5cbd729ab04717537c66b220a73200a36fbe0def9d686018076",
+      "changed": false
+    },
+    "Building": {
+      "sha256": "cbe06128d853b0f29635e2d75e27248c71e1b3ca36029e9a82d08984b42e1957",
+      "changed": false
+    },
+    "Hero": {
+      "sha256": "ea438ac17b223d74e091448aa02c571e9cba4f1fbc4f880323bb75687181d348",
+      "changed": true
+    },
+    "Skill": {
+      "sha256": "834c25f810643d979570cb106efa95bb2bbde5ebc365f02fc2eaa308ed059b9e",
+      "changed": true
+    },
+    "HeroActiveSkillLevel": {
+      "sha256": "c8ba3c74b46572c89ae9454e810e0e2d3047e566a00de944e2d575a5d606462c",
+      "changed": true
+    },
+    "CoreAbility": {
+      "sha256": "41936ea38a1284032af21265f4442f3ac7330ef5fb10e94a42ed9f10b73aafa6",
+      "changed": true
+    },
+    "Enhancer": {
+      "sha256": "cdd1ff08834f136daa67c63eec9699f931c461f9666d7d808e7944da80de9253",
+      "changed": true
+    },
+    "ShopPack": {
+      "sha256": "4d19b00739ed4ba3e557aa053edb766ceec2a3aee0d6021c2a378055903bd78a",
+      "changed": true
+    },
+    "ShopItem": {
+      "sha256": "dddd70aded4e66115087242fe45798020283cf77d4514f1ad2809ba671a8f09e",
+      "changed": true
+    },
+    "Shop": {
+      "sha256": "9c23ee6b86485db6966b39de27e7f8daef02a84ae53903bdb74b241fdc2259fd",
+      "changed": true
+    },
+    "Event": {
+      "sha256": "07fa940e485613ee5e1e035a352bc5446917586f6c042477879ccbc7df4e95bf",
+      "changed": true
+    },
+    "Consumable": {
+      "sha256": "e905527d928007c0b1e579df4e2213981b88f5147cdda4b694fbf2fe1611e515",
+      "changed": false
+    },
+    "Piece": {
+      "sha256": "80028c36b14fb295df13914f130b8a93a58060608d537f031bb58b9b8154a19d",
+      "changed": true
+    },
+    "Announcement": {
+      "sha256": "6e2683db87bdc98935471d86df95c068b3394b698adb99c08f1b88938410e63a",
+      "changed": true
+    },
+    "DeckBonus": {
+      "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9",
+      "changed": false
+    },
+    "SoldierOperationEfficiency": {
+      "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64",
+      "changed": false
+    },
+    "HeroBirthplace": {
+      "sha256": "2fc003a5c6386aa4bfcf4b027b486976229167739bdc5e5b4dea5e39920f3169",
+      "changed": false
+    },
+    "FieldSetting": {
+      "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c",
+      "changed": false
+    },
+    "MonsterOrigin": {
+      "sha256": "733b8b748230509852709ec40f88dc09aad35501a9e5b2b8cd0645624a798aad",
+      "changed": false
+    },
+    "Help": {
+      "sha256": "fc66cac6d924d1bc9d73365d5870802c514546cd7d461c34b7c4f46708d0bbf7",
+      "changed": true
+    },
+    "TroopAbilityAggregation": {
+      "sha256": "f0f250285eaf7e19f7741c013ebeb320ab46fb0951d85248051701beb5d4a639",
+      "changed": false
+    },
+    "EnhancerSetting": {
+      "sha256": "62f9fe1cf7fca8a4c326c6d091d40364fe0139579909f023442f5278fab0e1ba",
+      "changed": false
+    },
+    "FieldArtifact": {
+      "sha256": "ebb67ba4d982c64ba259ff7419c0d7ff4825ec45cd8ae705f4ee5efce50a2ea8",
+      "changed": false
+    }
+  }
+}

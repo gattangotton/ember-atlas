@@ -1,6 +1,6 @@
 {
-  "total": 96,
-  "imported": 88,
+  "total": 98,
+  "imported": 90,
   "unnamedExcluded": [
     1,
     4,
@@ -21,9 +21,9 @@
       "name": "テンプルドラゴン"
     }
   ],
-  "images": 88,
-  "generationCosts": 88,
-  "paidSources": 46,
+  "images": 90,
+  "generationCosts": 90,
+  "paidSources": 48,
   "eventExchangeOrMonsterSources": 36,
   "acquisitionUnconfirmed": [
     {

@@ -298,7 +298,8 @@ export const gameImages={
     "characters-f5a44e040bc9c5": "assets/game/hero-thumbnail-00076.png",
     "characters-game-81": "assets/game/hero-thumbnail-00081.png",
     "characters-game-82": "assets/game/hero-thumbnail-00082.png",
-    "characters-game-83": "assets/game/hero-thumbnail-00083.png"
+    "characters-game-83": "assets/game/hero-thumbnail-00083.png",
+    "characters-game-84": "assets/game/hero-thumbnail-00084.png"
   },
   "buildings": {
     "101": "assets/game/building-largethumbnail-00101.png",
