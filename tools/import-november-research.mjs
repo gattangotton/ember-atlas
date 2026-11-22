@@ -21,7 +21,7 @@ for(const masterId of expected){
  const abilityId=effects[0][0][0][0],ability=abilities.get(abilityId);
  if(effects.some(e=>e[0][0][0]!==abilityId)||![0,1].includes(ability[1]??0))throw Error('Unexpected effect units');
  const values=effects.map(e=>e[0][0][1]/(ability[1]===1?100:1)),levels=n[7].map(l=>[...[1,2,4,8].map(k=>l[4].find(r=>r[0]===k)?.[1]??0),l[5]??0]);
- const node={id,group:'軍事②',name:n[1],lab,source:{sheet:'PC版 Research 4',row:masterId},levels,parents:requirements.map(r=>r.id),linksConfirmed:true,documentedMax:n[7].length,addedAt:'2026-11-01'};
+ const node={id,group:'軍事②',name:n[1],lab,source:{sheet:'PC版 Research 4',row:masterId},levels,parents:requirements.map(r=>r.id),linksConfirmed:true,documentedMax:n[7].length,addedAt:'2026-11-20'};
  const existing=mechanics.research.findIndex(r=>r.id===id);if(existing<0)mechanics.research.push(node);else mechanics.research[existing]=node;
  game.researchMapping[id]={groupId:4,masterId,name:n[1],lab,kind:'ability',abilityId};
  game.researchSpecs[id]={ability:abilityName(ability[3]),unit:ability[1]===1?'%':'',values,requirementsKnown:true,requirements,note:`PC版ゲーム設定（2026-11-01取得） / Research 4:${masterId} / Ability ${abilityId}。各Lvの合計値。研究所Lv.${lab}、前提研究Lv.${requirements[0].level}。`};
