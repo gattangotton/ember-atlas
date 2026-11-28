@@ -673,5 +673,14 @@
     "charge": "debuff",
     "active": "buff",
     "levels": 33
+  },
+  {
+    "id": "characters-game-85",
+    "masterId": 85,
+    "previousName": "ノート[聖夜]",
+    "name": "ノート[聖夜]",
+    "charge": "buff",
+    "active": "debuff",
+    "levels": 33
   }
 ]

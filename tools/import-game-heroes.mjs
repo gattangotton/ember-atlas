@@ -11,10 +11,10 @@ const catalog=JSON.parse(fs.readFileSync('public/data/catalog.json'));
 const reviewed=JSON.parse(fs.readFileSync(new URL('./game-hero-map.json',import.meta.url)));
 const old=catalog.records.filter(r=>r.kind==='characters');if(old.length!==Object.keys(reviewed).length||old.some(r=>!reviewed[r.id]))throw Error('Review hero mapping');
 const mapping=new Map(old.map(r=>[reviewed[r.id].masterId,r]));
-const chargeBuff=new Set([7,12,21,26,29,38,41,43,48,58,60,62,63,64,69,70,71,72,73,81,47,55,61,66,76]);
+const chargeBuff=new Set([85,7,12,21,26,29,38,41,43,48,58,60,62,63,64,69,70,71,72,73,81,47,55,61,66,76]);
 const chargeDebuff=new Set([84,2,5,9,10,17,18,19,25,27,28,32,33,36,39,40,44,51,56,57,59,67,68,75,82]);
 const activeBuff=new Set([84,83,7,9,11,12,14,15,18,20,26,27,33,39,42,44,51,57]);
-const activeDebuff=new Set([47,55,56,59,69,70,71,73,76]);
+const activeDebuff=new Set([85,47,55,56,59,69,70,71,73,76]);
 const clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\r/g,'');
 // Numeric label extraction retains amplification, target-specific headings and
 // conditional states. The complete source text stays available for every level.
@@ -34,7 +34,7 @@ for(const h of heroes){
  const r=mapping.get(h[0])||{id:'characters-game-'+h[0],kind:'characters',name:h[2]};
  const record={masterId:h[0],name:h[2],rarity:'☆'+h[6],element:({1:'火',2:'水',3:'風',4:'土',5:'雷',7:'光',8:'闇'})[h[5]],troop:({1:'統率',2:'歩兵',3:'弓兵',4:'騎兵'})[h[4]],skills:{},skillDescriptions:{},coreEffects:[],note:`PC版ゲーム設定（${capturedAt}取得）。バフ＝自分・味方の強化、デバフ＝敵への弱体。回復・状態異常解除だけの効果は別記。`};
  for(const [key,id] of [['charge',h[20][1]],['active',h[19][0]],...h[21].map((t,i)=>['trigger'+(i+1),t[1]])]){
-  const s=skills.get(id),descriptions=(key==='active'?active.get(h[19][1])[2].map(l=>l[2]):(s[20]||s[13]).map(l=>l[1])).map(clean);
+  const s=skills.get(id),descriptions=(key==='active'?active.get(h[19][1])[2].map(l=>l[2]):(s[20]||s[19]||s[13]).map(l=>l[1])).map(clean);
   if(descriptions.length!==(key==='active'?5:7))throw Error('Skill levels '+id);
   const text=descriptions.at(-1).split('※')[0],buff=(key==='charge'?chargeBuff:activeBuff).has(h[0]),debuff=(key==='charge'?chargeDebuff:activeDebuff).has(h[0]);
   let effects=textEffects(descriptions);
@@ -52,6 +52,7 @@ for(const h of heroes){
   let total=0;const e=effect(id,0),values=stages.map(s=>{total+=effect(id,s.find(a=>a[0]===id)?.[1]??0).value;return Math.round(total*1e6)/1e6;});while(values.length<6)values.push(null);record.coreEffects.push({name:e.name,unit:e.unit,values,pattern:''});
  }
  record.ability=record.coreEffects.map(e=>e.name).join('/');record.maximum=record.coreEffects.map(e=>e.values[stages.length-1]+e.unit).join('/');
+ if(h[0]===85)record.note='2026/11/30 15:00(JST)登場予定。'+record.note;
  validateMechanics(record);out.characters[r.id]=record;
  if(!mapping.has(h[0]))out.extraRecords.push({...r,...record});
  audit.push({id:r.id,masterId:h[0],previousName:r.name,name:record.name,charge:record.skills.charge.extra,active:record.skills.active.extra,levels:Object.values(record.skillDescriptions).reduce((n,a)=>n+a.length,0)});

@@ -25,13 +25,13 @@ const abilities=new Map(read('Ability').map(r=>[r[0],r])),slots=['武器','身�
 // Update the source-backed entries in place. Keep the audited research costs,
 // prerequisite mappings, building curves and stable catalogue IDs intact.
 for(const e of read('Equipment')){
- const starts=e[15]?.[0]?.[0];if(starts?.extension===-1&&parseInt(starts.hex,16)*1000>Date.parse(capturedAt+'T23:59:59+09:00'))continue;
+ const starts=e[15]?.[0]?.[0];const releaseDate=starts?.extension===-1?new Date(parseInt(starts.hex,16)*1000+9*3600000).toISOString().slice(0,10):null;const upcoming=releaseDate&&releaseDate>capturedAt;
  let id=Object.keys(game.equipment).find(id=>game.equipment[id].masterId===e[0]);
- if(!id){id='equipment-pc-'+e[0];game.extraRecords.push({id,kind:'equipment',name:e[3],slot:slots[e[5]??0],note:e[4]||'',source:{sheet:'PC版 Equipment',row:e[0]}});report.added.equipment.push({id,masterId:e[0],name:e[3]});}
+ if(!id){id='equipment-pc-'+e[0];game.extraRecords.push({id,kind:'equipment',name:e[3],slot:slots[e[5]??0],note:(upcoming?releaseDate+'追加予定。':'')+(e[4]||''),source:{sheet:'PC版 Equipment',row:e[0]}});report.added.equipment.push({id,masterId:e[0],name:e[3]});}
  const old=game.equipment[id],grades=e[11],ids=[...new Set(grades.flatMap(g=>g[2].map(a=>a[0])))];
  const mainAbilities=ids.map(id=>{const a=abilities.get(id);if(!a||![0,1].includes(a[1]??0))throw Error('Ability '+id);return {name:abilityName(a[3]),unit:a[1]===1?'%':/\(秒\)$/.test(a[3])?'秒':'',values:Array.from({length:6},(_,i)=>{if(!grades[i])return null;const value=grades[i][2].find(a=>a[0]===id)?.[1];if(!Number.isFinite(value))throw Error('Missing grade '+e[0]);return value/(a[1]===1?100:1);}),pattern:''};});
  const unlockGrades=[0,1,2].map(i=>e[12]?.[i]?.[1]??null);
- const entry={...old,name:e[3],slot:slots[e[5]??0],power:grades[0][3],powerGrades:Array.from({length:6},(_,i)=>grades[i]?.[3]??null),mainAbilities,masterId:e[0],abilityIds:ids,unlockGrades,equipmentEvidence:`PC版ローカルマスター（${capturedAt}再照合） / Equipment ID ${e[0]}。各グレードの合計値。`};
+ const entry={...old,name:e[3],slot:slots[e[5]??0],power:grades[0][3],powerGrades:Array.from({length:6},(_,i)=>grades[i]?.[3]??null),mainAbilities,masterId:e[0],abilityIds:ids,unlockGrades,equipmentEvidence:`PC版ローカルマスター（${capturedAt}再照合） / Equipment ID ${e[0]}。${upcoming?releaseDate+'追加予定。':''}各グレードの合計値。`};
  if(!old)entry.raid=e[1]===4?'yes':'no';
  validateMechanics(entry);
  if(old&&(JSON.stringify(old.mainAbilities)!==JSON.stringify(mainAbilities)||JSON.stringify(old.powerGrades)!==JSON.stringify(entry.powerGrades)))report.changedEquipment.push({id,name:e[3],previous:old.mainAbilities,current:mainAbilities});

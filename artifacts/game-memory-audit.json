@@ -1,6 +1,6 @@
 {
-  "total": 98,
-  "imported": 90,
+  "total": 102,
+  "imported": 94,
   "unnamedExcluded": [
     1,
     4,
@@ -21,11 +21,15 @@
       "name": "テンプルドラゴン"
     }
   ],
-  "images": 90,
-  "generationCosts": 90,
-  "paidSources": 48,
-  "eventExchangeOrMonsterSources": 36,
+  "images": 94,
+  "generationCosts": 94,
+  "paidSources": 50,
+  "eventExchangeOrMonsterSources": 37,
   "acquisitionUnconfirmed": [
+    {
+      "id": "memory-86",
+      "name": "２周年のサプライズ"
+    },
     {
       "id": "memory-10017",
       "name": "ウンギャ"

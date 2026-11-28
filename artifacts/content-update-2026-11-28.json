@@ -1,0 +1,146 @@
+{
+  "capturedAt": "2026-11-28",
+  "added": {
+    "heroes": [
+      {
+        "masterId": 85,
+        "name": "ノート[聖夜]"
+      }
+    ],
+    "equipment": [
+      {
+        "masterId": 50801,
+        "name": "アドヴェントスタッフ"
+      },
+      {
+        "masterId": 50802,
+        "name": "祝宴の燭台"
+      },
+      {
+        "masterId": 50803,
+        "name": "霜天柊"
+      }
+    ],
+    "memories": [
+      {
+        "masterId": 85,
+        "name": "２周年セレモニー開幕！"
+      },
+      {
+        "masterId": 86,
+        "name": "２周年のサプライズ"
+      },
+      {
+        "masterId": 87,
+        "name": "手のひらに溶ける銀花"
+      },
+      {
+        "masterId": 89,
+        "name": "師弟の雪あそび"
+      }
+    ]
+  },
+  "changedEquipment": [],
+  "files": {
+    "Ability": {
+      "sha256": "c7a5f2ac9b15935cdff22e6c0bf42b0196c9243f073728d0e81c26fdd78c28ec",
+      "changed": true
+    },
+    "Equipment": {
+      "sha256": "32bcb567af977cf871f3280fa6bfd43179d85482560d8342070d284cd8a2ce3b",
+      "changed": true
+    },
+    "Research": {
+      "sha256": "8c860a4dbf5ac5cbd729ab04717537c66b220a73200a36fbe0def9d686018076",
+      "changed": false
+    },
+    "Building": {
+      "sha256": "cbe06128d853b0f29635e2d75e27248c71e1b3ca36029e9a82d08984b42e1957",
+      "changed": false
+    },
+    "Hero": {
+      "sha256": "5cee8385906af0afa1aa3077f4f08c3e5c90f518a08f00ff947488a716e2e8ec",
+      "changed": true
+    },
+    "Skill": {
+      "sha256": "a0a271fcdaa53feb8ea9234e837c3b1fb6e21c8abf10255e3a0663bd5edf4bdf",
+      "changed": true
+    },
+    "HeroActiveSkillLevel": {
+      "sha256": "fbf056ffcdf3b249b05c40f7ca5eb1dae3b405f74013a30978c0885bd0f2e9be",
+      "changed": true
+    },
+    "CoreAbility": {
+      "sha256": "04780b3f25123ff218a68a48a80005cac32f5ffb17644889cb504512e857cfdf",
+      "changed": true
+    },
+    "Enhancer": {
+      "sha256": "0b507816ec6dae6606b137863d66fa0ff6cd58c32148641ba92ba21d04caf3a5",
+      "changed": true
+    },
+    "ShopPack": {
+      "sha256": "9b4475f545bef89995fb283d3b34d3f2d3a511b9cdfe78ffe1eae9aa9c92647f",
+      "changed": true
+    },
+    "ShopItem": {
+      "sha256": "eeab10d3bc6050b71400bb92d70c6f128507aecea0f6b8de36e581ace0b549a4",
+      "changed": true
+    },
+    "Shop": {
+      "sha256": "56e2db382eb45c751c78c25b518988d0dc7a356adddfd8f6f12eee19a6df9ded",
+      "changed": true
+    },
+    "Event": {
+      "sha256": "100cead45627c025f5d777735f5f9c28c2f0b399acdf8cb65d82e7dee9b53268",
+      "changed": true
+    },
+    "Consumable": {
+      "sha256": "241c675192d9f5affe1254648ac1a4960c8d03ec4d1e231f5c9d9c8a51c4a789",
+      "changed": true
+    },
+    "Piece": {
+      "sha256": "994de56a7a11cafe99c88be79079cd567b60013d1d99bd17f31ee74ab6437370",
+      "changed": true
+    },
+    "Announcement": {
+      "sha256": "2c1257f53d673fc152999b48005537fe4d403a2b2950d038c981a4e2318e286b",
+      "changed": true
+    },
+    "DeckBonus": {
+      "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9",
+      "changed": false
+    },
+    "SoldierOperationEfficiency": {
+      "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64",
+      "changed": false
+    },
+    "HeroBirthplace": {
+      "sha256": "2fc003a5c6386aa4bfcf4b027b486976229167739bdc5e5b4dea5e39920f3169",
+      "changed": false
+    },
+    "FieldSetting": {
+      "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c",
+      "changed": false
+    },
+    "MonsterOrigin": {
+      "sha256": "acd5e1ee252bdde948afd36d3437655bfbc986835114b076f287b9961a2b0d59",
+      "changed": true
+    },
+    "Help": {
+      "sha256": "4eb28ed633901ac7da17e9b08790777f7a339a6a94bbb74c954be8c32179c475",
+      "changed": true
+    },
+    "TroopAbilityAggregation": {
+      "sha256": "f0f250285eaf7e19f7741c013ebeb320ab46fb0951d85248051701beb5d4a639",
+      "changed": false
+    },
+    "EnhancerSetting": {
+      "sha256": "62f9fe1cf7fca8a4c326c6d091d40364fe0139579909f023442f5278fab0e1ba",
+      "changed": false
+    },
+    "FieldArtifact": {
+      "sha256": "ebb67ba4d982c64ba259ff7419c0d7ff4825ec45cd8ae705f4ee5efce50a2ea8",
+      "changed": false
+    }
+  }
+}
