@@ -49,6 +49,6 @@ export function resizeMemoryCopies(copies,count,makeId){
 }
 export function setMemoryUnlocked(copy,count){
  if(!Number.isInteger(count)||count<1||count>3)throw Error('解放枠は1～3にしてください。');
- if(copy.subs.some((s,i)=>i>=count&&s.status==='set'))throw Error('枠を閉じる前に、その枠の登録を解除してください。');
+ if(copy.subs.some((s,i)=>i>=count&&(s.status==='set'||s.value!==null||s.subSubAbility)))throw Error('枠を閉じる前に、その枠の登録を解除してください。');
  return {...copy,unlockedSlots:count,subs:copy.subs.map((s,i)=>i>=count?{status:'empty',name:'',unit:'%',value:null}:s.status==='empty'?{...s,status:'unknown'}:s)};
 }

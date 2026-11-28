@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newMemoryCopy,validateMemoryInventory,filterMemories} from '../public/memory-model.js';
+import {newMemoryCopy,validateMemoryInventory,filterMemories,filterOwnedMemories} from '../public/memory-model.js';
+import {sharedMemories} from '../public/model.js';
 const data=JSON.parse(fs.readFileSync(new URL('../public/data/game-memories.json',import.meta.url)));
 test('Memory common data excludes unnamed placeholders and preserves unknown fixed effects',()=>{
  assert.equal(data.records.length,94);assert.equal(new Set(data.records.map(r=>r.id)).size,94);
@@ -22,4 +23,46 @@ test('Invalid inventory cannot overwrite a valid memory backup',()=>{
  const c=newMemoryCopy('ok');c.subs[0]={status:'set',name:'',unit:'%',value:10};assert.throws(()=>validateMemoryInventory({'memory-10001':[c]},data.records));
  c.subs[0].name='攻撃力';c.subs[0].value=NaN;assert.throws(()=>validateMemoryInventory({'memory-10001':[c]},data.records));
  assert.deepEqual(validateMemoryInventory({},data.records),{});
+});
+
+test('Sub-sub abilities round-trip with their parent slot and shared effect values',()=>{
+ const copy=newMemoryCopy('nested');
+ copy.label='自分用の呼び名';
+ copy.note='自分用メモ';
+ copy.subs[0]={status:'set',name:'採集量',unit:'%',value:null,subSubAbility:{name:' 食料採集速度 ',unit:'%',value:0}};
+ const input={'memory-10001':[copy,newMemoryCopy('legacy')]};
+ const saved=validateMemoryInventory(input,data.records);
+ assert.deepEqual(validateMemoryInventory(JSON.parse(JSON.stringify(saved)),data.records),saved);
+ assert.deepEqual(saved['memory-10001'][0].subs[0].subSubAbility,{name:'食料採集速度',unit:'%',value:0});
+ assert.deepEqual(saved['memory-10001'][1],input['memory-10001'][1]);
+ const [shared]=sharedMemories(saved)['memory-10001'];
+ assert.deepEqual(shared.subs,saved['memory-10001'][0].subs);
+ assert.equal(shared.label,'');
+ assert.equal(shared.note,'');
+
+ for(const invalid of [
+  {...copy.subs[0],status:'unknown',name:''},
+  {...copy.subs[0],subSubAbility:{name:'',unit:'%',value:5}},
+  {...copy.subs[0],subSubAbility:{name:'採集量',unit:'%',value:Infinity}}
+ ]){
+  copy.subs[0]=invalid;
+  assert.throws(()=>validateMemoryInventory(input,data.records),/サブサブアビリティ/);
+ }
+});
+
+test('Purpose and ability filters match the same owned copy and respect the selected effect scope',()=>{
+ const record={id:'memory-test',name:'検証用',rarity:5,mainEffects:[{name:'集結部隊行軍速度'}]};
+ const first=newMemoryCopy('first'),second=newMemoryCopy('second');
+ first.label='素材用';
+ first.subs[0]={status:'set',name:'対竜素材倍加率',unit:'%',value:3,subSubAbility:{name:'食料採取速度',unit:'%',value:2}};
+ second.subs[1]={status:'set',name:'歩兵攻撃力',unit:'%',value:7};
+ const inventory={[record.id]:[first,second]};
+ const filter=filters=>filterOwnedMemories([record],inventory,filters).map(({copy,index})=>[copy.id,index]);
+ assert.deepEqual(filter({purpose:'materials',query:'素材用'}),[['first',0]]);
+ assert.deepEqual(filter({purpose:'gather',scope:'subsub',ability:'食料採集速度'}),[['first',0]]);
+ assert.deepEqual(filter({purpose:'gather',scope:'sub'}),[]);
+ assert.deepEqual(filter({purpose:'attack'}),[['second',1]]);
+ assert.deepEqual(filter({purpose:'march',scope:'main'}),[['first',0],['second',1]]);
+ assert.deepEqual(filter({purpose:'materials',ability:'歩兵攻撃力'}),[]);
+ assert.deepEqual(filterMemories([record],inventory,{purpose:'gather',scope:'subsub'}),[record]);
 });
