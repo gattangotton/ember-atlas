@@ -3,6 +3,7 @@ import {decodeMessagePack} from './read-messagepack.mjs';
 import {abilityName} from '../public/ability-names.js';
 import {validateMechanics} from '../public/mechanics.js';
 import {createHash} from 'node:crypto';
+import {heroReleaseDates} from './game-release-dates.mjs';
 const files={};
 const capturedAt=process.env.GAME_CAPTURE_DATE||'2026-10-03';
 const read=n=>{const b=fs.readFileSync('.work/game-master/'+n);files[n]={sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length};return decodeMessagePack(b);};
@@ -11,6 +12,7 @@ const catalog=JSON.parse(fs.readFileSync('public/data/catalog.json'));
 const reviewed=JSON.parse(fs.readFileSync(new URL('./game-hero-map.json',import.meta.url)));
 const old=catalog.records.filter(r=>r.kind==='characters');if(old.length!==Object.keys(reviewed).length||old.some(r=>!reviewed[r.id]))throw Error('Review hero mapping');
 const mapping=new Map(old.map(r=>[reviewed[r.id].masterId,r]));
+const releaseDates=heroReleaseDates(read('Announcement'));
 const chargeBuff=new Set([85,7,12,21,26,29,38,41,43,48,58,60,62,63,64,69,70,71,72,73,81,47,55,61,66,76]);
 const chargeDebuff=new Set([84,2,5,9,10,17,18,19,25,27,28,32,33,36,39,40,44,51,56,57,59,67,68,75,82]);
 const activeBuff=new Set([84,83,7,9,11,12,14,15,18,20,26,27,33,39,42,44,51,57]);
@@ -52,7 +54,10 @@ for(const h of heroes){
   let total=0;const e=effect(id,0),values=stages.map(s=>{total+=effect(id,s.find(a=>a[0]===id)?.[1]??0).value;return Math.round(total*1e6)/1e6;});while(values.length<6)values.push(null);record.coreEffects.push({name:e.name,unit:e.unit,values,pattern:''});
  }
  record.ability=record.coreEffects.map(e=>e.name).join('/');record.maximum=record.coreEffects.map(e=>e.values[stages.length-1]+e.unit).join('/');
- if(h[0]===85)record.note='2026/11/30 15:00(JST)登場予定。'+record.note;
+ // Hero field 1 orders the initial roster and subsequent additions in game order.
+ record.releaseOrder=h[1];
+ const releaseDate=releaseDates.get(h[2].normalize('NFKC'));
+ if(releaseDate)record.releaseDate=releaseDate;
  validateMechanics(record);out.characters[r.id]=record;
  if(!mapping.has(h[0]))out.extraRecords.push({...r,...record});
  audit.push({id:r.id,masterId:h[0],previousName:r.name,name:record.name,charge:record.skills.charge.extra,active:record.skills.active.extra,levels:Object.values(record.skillDescriptions).reduce((n,a)=>n+a.length,0)});

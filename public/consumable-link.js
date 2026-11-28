@@ -1,4 +1,4 @@
-import {newBadge} from './whats-new.js';
+import {newBadge} from './whats-new.js?v=release-order';
 export function consumableEstimateButton({kind,resources,seconds,label,partial=false},esc){
  const disabled=partial||seconds==null||resources.some(v=>v==null);
  const value={kind,resources,seconds:seconds==null?null:Math.ceil(seconds),label};

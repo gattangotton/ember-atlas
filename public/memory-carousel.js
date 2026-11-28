@@ -1,12 +1,10 @@
-export function sortMemories(records,direction='desc'){
- return [...records].sort((a,b)=>{
-  if(!a.releaseDate||!b.releaseDate)return Number(!a.releaseDate)-Number(!b.releaseDate)||(a.masterId-b.masterId);
-  return (a.releaseDate.localeCompare(b.releaseDate)*(direction==='asc'?1:-1))||(a.masterId-b.masterId);
- });
-}
+import {japanDate,releaseLabel} from './content-order.js';
+
+export {sortMemories} from './content-order.js';
 export function carouselView(records,esc){
  if(!records.length)return '<p class="hint" role="status">一致するメモリがありません。</p>';
- return `<section class="memory-orbit" aria-label="メモリカルーセル"><div class="orbit-heading"><span>MEMORY GALLERY</span><span>${records.length}種類</span></div><div class="orbit-track" tabindex="0" role="region" aria-label="左右にスワイプ、または矢印キーでメモリを選択">${records.map((r,i)=>`<div class="orbit-slot"><button class="orbit-card" data-memory="detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)}の性能を見る" data-index="${i}">${r.image?`<img src="${esc(r.image)}" alt="${esc(r.name)}" draggable="false" loading="lazy">`:'<span class="orbit-placeholder">◇</span>'}<span class="stars">☆${r.rarity}</span><strong>${esc(r.name)}</strong><small>${r.releaseDate?esc(r.releaseDate)+(r.releaseDate>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})?' 追加予定':' 実装'):'実装日未確認'}</small></button></div>`).join('')}</div><div class="orbit-controls"><button type="button" data-orbit-step="-1" aria-label="前のメモリ">←</button><p class="orbit-caption" aria-live="polite"></p><button type="button" data-orbit-step="1" aria-label="次のメモリ">→</button></div><div class="orbit-slider-row"><span>1</span><input class="orbit-slider" type="range" min="1" max="${records.length}" value="1" step="1" aria-label="メモリの表示位置" ${records.length===1?'disabled':''}><span>${records.length}</span></div><p class="orbit-tip">左右にスワイプ · 画像をタップして性能を見る</p></section>`;
+ const today=japanDate();
+ return `<section class="memory-orbit" aria-label="メモリカルーセル"><div class="orbit-heading"><span>MEMORY GALLERY</span><span>${records.length}種類</span></div><div class="orbit-track" tabindex="0" role="region" aria-label="左右にスワイプ、または矢印キーでメモリを選択">${records.map((r,i)=>`<div class="orbit-slot"><button class="orbit-card" data-memory="detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)}の性能を見る" data-index="${i}">${r.image?`<img src="${esc(r.image)}" alt="${esc(r.name)}" draggable="false" loading="lazy">`:'<span class="orbit-placeholder">◇</span>'}<span class="stars">☆${r.rarity}</span><strong>${esc(r.name)}</strong><small>${esc(releaseLabel(r,today))}</small></button></div>`).join('')}</div><div class="orbit-controls"><button type="button" data-orbit-step="-1" aria-label="前のメモリ">←</button><p class="orbit-caption" aria-live="polite"></p><button type="button" data-orbit-step="1" aria-label="次のメモリ">→</button></div><div class="orbit-slider-row"><span>1</span><input class="orbit-slider" type="range" min="1" max="${records.length}" value="1" step="1" aria-label="メモリの表示位置" ${records.length===1?'disabled':''}><span>${records.length}</span></div><p class="orbit-tip">左右にスワイプ · 画像をタップして性能を見る</p></section>`;
 }
 export function mountMemoryCarousel(root){
  const track=root?.querySelector('.orbit-track');if(!track)return;

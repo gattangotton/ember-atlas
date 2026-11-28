@@ -1,14 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dashboardSummary,dashboard} from '../public/dashboard-ui.js';
+import {equipmentSeriesItems,recentEquipmentSeries} from '../public/equipment-roadmap.js';
+import {craftingData} from '../public/equipment-crafting-data.js';
 import fs from 'node:fs';
-test('Dashboard renders new equipment using the same native portrait paths as the library',()=>{
+test('Dashboard keeps the latest three release dates collapsed, with series details ready to open',()=>{
  const read=n=>JSON.parse(fs.readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
  const masters=read('game-masters'),images=read('game-images');
- const records=masters.extraRecords.map(r=>({...r,portrait:images.equipment[r.id]}));
+ const records=masters.extraRecords.map(r=>({...r,...masters.equipment[r.id],portrait:images.equipment[r.id]}));
+ const hero={id:'characters-game-85',name:'ノート[聖夜]',kind:'characters',portrait:images.heroes['characters-game-85'],releaseOrder:924};
+ records.push(hero);
+ const series=recentEquipmentSeries(records);
  const html=dashboard({records,state:{profile:{name:'test'}},nodes:[],memories:[],esc:String,icon:()=>'',progressRow:()=>''});
- for(const r of records.filter(r=>r.id.startsWith("equipment-pc-4001")||r.id.startsWith("equipment-pc-507")||/^equipment-pc-29[1-5]$/.test(r.id)))assert.ok(html.includes('src="'+r.portrait+'"'));
+ assert.deepEqual(series.map(s=>s.key),['christmas','behemoth','blueprint','sea']);
+ for(const group of series){
+  assert.ok(html.includes('<details class="craft-series" data-craft-series="'+group.key+'"'));
+  for(const record of group.records)assert.ok(equipmentSeriesItems(group,String).includes('src="'+record.portrait+'"'));
+ }
+ assert.ok(html.includes('data-action="detail" data-id="'+hero.id+'"'));
+ assert.ok(!html.includes('craft-costs'));
  assert.ok(!html.includes('src=""'));
+ const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-05'}]);
+ assert.deepEqual(next.map(s=>s.key),['release-2026-12-05','christmas','behemoth','blueprint']);
+ assert.deepEqual([50801,50802,50803].map(id=>craftingData[id].total[50173]),[68,74,60]);
 });
 test('Dashboard counts owned copies, researched nodes and actionable skill goals without seeding progress',()=>{
  const records=[{id:'a',kind:'characters'},{id:'b',kind:'characters'},{id:'c',kind:'characters'},{id:'g',kind:'equipment'},{id:'h',kind:'equipment'},{id:'i',kind:'equipment'}];

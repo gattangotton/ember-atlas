@@ -4,7 +4,7 @@ import {ownedCandidates} from './loadout-optimizer.js';
 import {recommendTerritory,evaluateTerritoryTeam} from './territory-model.js';
 import {TERRITORY_COMBAT as DATA} from './territory-combat-data.js';
 import {equipmentArt} from './game-art.js';
-import {newBadge} from './whats-new.js';
+import {newBadge} from './whats-new.js?v=release-order';
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ja-JP');
 export function createTerritoryUI({esc,state,records,memories,common,settings,refresh,toast,apply,saveParty}){
  let options={teamCount:2,shared:false,troop:'auto',supportCount:0,enemyElement:'auto'},plan=null,active=0,error='',busy=false,fingerprint='';

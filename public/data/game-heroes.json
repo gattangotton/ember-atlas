@@ -21,6 +21,10 @@
     "Ability": {
       "sha256": "c7a5f2ac9b15935cdff22e6c0bf42b0196c9243f073728d0e81c26fdd78c28ec",
       "bytes": 26785
+    },
+    "Announcement": {
+      "sha256": "2c1257f53d673fc152999b48005537fe4d403a2b2950d038c981a4e2318e286b",
+      "bytes": 3694693
     }
   },
   "characters": {
@@ -278,7 +282,9 @@
       "trigger2": "リーダーが雷属性の部隊の攻撃力がアップします",
       "trigger3": "騎兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "歩兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 969,
+      "releaseDate": "2025-01-18"
     },
     "characters-5c52e5ab9a0445": {
       "masterId": 3,
@@ -520,7 +526,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "攻撃時に10%の確率で通常攻撃の攻撃力がアップします",
       "ability": "対魔獣獲得経験値",
-      "maximum": "45%"
+      "maximum": "45%",
+      "releaseOrder": 999
     },
     "characters-8db88140429d09": {
       "masterId": 4,
@@ -776,7 +783,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "雷属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 998
     },
     "characters-5b9e4a08e72e30": {
       "masterId": 5,
@@ -1032,7 +1040,8 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "騎兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 997
     },
     "characters-a9b41f6ce19866": {
       "masterId": 6,
@@ -1288,7 +1297,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "土属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 996
     },
     "characters-eb51ad57e71583": {
       "masterId": 7,
@@ -1594,7 +1604,8 @@
       "trigger2": "2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "施設防衛時に攻撃力がアップします",
       "ability": "風属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 995
     },
     "characters-2150ff6a97fa6e": {
       "masterId": 8,
@@ -1886,7 +1897,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "光属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 994
     },
     "characters-4aefd9df8d0049": {
       "masterId": 9,
@@ -2178,7 +2190,8 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "弓兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 993
     },
     "characters-cd3422c4685e8e": {
       "masterId": 10,
@@ -2434,7 +2447,8 @@
       "trigger2": "2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "火属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 992
     },
     "characters-b458c97475bb67": {
       "masterId": 11,
@@ -2712,7 +2726,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対魔獣素材倍化率",
-      "maximum": "27%"
+      "maximum": "27%",
+      "releaseOrder": 991
     },
     "characters-3f424e46e80938": {
       "masterId": 12,
@@ -3060,7 +3075,8 @@
       "trigger2": "運搬量とすべての資源の採集量がアップします",
       "trigger3": "資源採集中の攻撃力がアップします",
       "ability": "拠点防衛時攻撃力",
-      "maximum": "80%"
+      "maximum": "80%",
+      "releaseOrder": 990
     },
     "characters-5b1de0c4dd2459": {
       "masterId": 13,
@@ -3366,7 +3382,9 @@
       "trigger2": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "魔獣に対する攻撃力と魔獣と堕天から得られる素材の獲得量が増加する確率がアップします",
       "ability": "光属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 956,
+      "releaseDate": "2025-07-31"
     },
     "characters-c79e89380bd05d": {
       "masterId": 14,
@@ -3658,7 +3676,8 @@
       "trigger2": "悪魔に対する攻撃力がアップします",
       "trigger3": "弓兵部隊の行軍速度がアップします",
       "ability": "採集量",
-      "maximum": "8%"
+      "maximum": "8%",
+      "releaseOrder": 989
     },
     "characters-db0f5c32fa2857": {
       "masterId": 15,
@@ -3908,7 +3927,8 @@
       "trigger2": "魔獣から得られる経験値がアップします",
       "trigger3": "堕天から得られる素材の獲得量が増加する確率がアップします",
       "ability": "建設資源効率",
-      "maximum": "4%"
+      "maximum": "4%",
+      "releaseOrder": 988
     },
     "characters-3dc3b0a7d470a6": {
       "masterId": 16,
@@ -4122,7 +4142,8 @@
       "trigger2": "精霊に対する攻撃力がアップします",
       "trigger3": "精霊から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対魔獣素材倍化率",
-      "maximum": "12%"
+      "maximum": "12%",
+      "releaseOrder": 987
     },
     "characters-6a6634270dfe80": {
       "masterId": 17,
@@ -4378,7 +4399,9 @@
       "trigger2": "リーダーが風属性の部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "兵士治療資源効率",
-      "maximum": "18%"
+      "maximum": "18%",
+      "releaseOrder": 965,
+      "releaseDate": "2025-03-12"
     },
     "characters-1bb1ed4b254a1e": {
       "masterId": 18,
@@ -4670,7 +4693,8 @@
       "trigger2": "騎兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "trigger3": "攻撃時に10%の確率で通常攻撃の攻撃力がアップします",
       "ability": "歩兵攻撃力",
-      "maximum": "40%"
+      "maximum": "40%",
+      "releaseOrder": 986
     },
     "characters-4e0b6caefa8cf8": {
       "masterId": 19,
@@ -4926,7 +4950,8 @@
       "trigger2": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "trigger3": "施設防衛時の攻撃力がアップします",
       "ability": "弓兵攻撃力",
-      "maximum": "40%"
+      "maximum": "40%",
+      "releaseOrder": 985
     },
     "characters-8148464efdae30": {
       "masterId": 20,
@@ -5176,7 +5201,8 @@
       "trigger2": "魔獣から得られる経験値がアップします",
       "trigger3": "超獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "弓兵行軍速度",
-      "maximum": "8%"
+      "maximum": "8%",
+      "releaseOrder": 984
     },
     "characters-b58ed5cf5a7662": {
       "masterId": 21,
@@ -5468,7 +5494,9 @@
       "trigger2": "リーダーが風属性の部隊の攻撃力がアップします",
       "trigger3": "騎兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "風属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 962,
+      "releaseDate": "2025-04-30"
     },
     "characters-773d92ec90b8b4": {
       "masterId": 22,
@@ -5682,7 +5710,8 @@
       "trigger2": "不浄に対する攻撃力がアップします",
       "trigger3": "不浄から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対魔獣攻撃力",
-      "maximum": "20%"
+      "maximum": "20%",
+      "releaseOrder": 983
     },
     "characters-57bc609ba0adb2": {
       "masterId": 23,
@@ -5938,7 +5967,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "歩兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 982
     },
     "characters-2bda62176d5069": {
       "masterId": 24,
@@ -6244,7 +6274,8 @@
       "trigger2": "運搬量とすべての資源の採集量がアップします",
       "trigger3": "資源採集中の攻撃力がアップします",
       "ability": "採集量",
-      "maximum": "16%"
+      "maximum": "16%",
+      "releaseOrder": 981
     },
     "characters-d2610d3943975e": {
       "masterId": 25,
@@ -6500,7 +6531,9 @@
       "trigger2": "攻撃時に10%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "反撃の攻撃力がアップします",
       "ability": "騎兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 963,
+      "releaseDate": "2025-04-18"
     },
     "characters-1465fb05fe2597": {
       "masterId": 26,
@@ -6792,7 +6825,9 @@
       "trigger2": "チャージスキルの攻撃力がアップします",
       "trigger3": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "攻撃力",
-      "maximum": "45%"
+      "maximum": "45%",
+      "releaseOrder": 971,
+      "releaseDate": "2024-12-18"
     },
     "characters-0c373231db6d2d": {
       "masterId": 27,
@@ -7084,7 +7119,8 @@
       "trigger2": "リーダーが風属性の部隊の攻撃力がアップします",
       "trigger3": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "兵士治療速度",
-      "maximum": "18%"
+      "maximum": "18%",
+      "releaseOrder": 966
     },
     "characters-7f0a2057d62605": {
       "masterId": 28,
@@ -7340,7 +7376,8 @@
       "trigger2": "2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "反撃の攻撃力がアップします",
       "ability": "闇属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 980
     },
     "characters-c8727d12d04fef": {
       "masterId": 29,
@@ -7596,7 +7633,8 @@
       "trigger2": "施設に対する攻撃力がアップします",
       "trigger3": "集結部隊時に攻撃力がアップします",
       "ability": "攻撃力",
-      "maximum": "45%"
+      "maximum": "45%",
+      "releaseOrder": 979
     },
     "characters-a8ec8ef0c81561": {
       "masterId": 30,
@@ -7810,7 +7848,8 @@
       "trigger2": "妖魔に対する攻撃力がアップします",
       "trigger3": "妖魔から得られる素材の獲得量が増加する確率がアップします",
       "ability": "騎兵行軍速度",
-      "maximum": "8%"
+      "maximum": "8%",
+      "releaseOrder": 978
     },
     "characters-b1e983d4fea472": {
       "masterId": 31,
@@ -8102,7 +8141,8 @@
       "trigger2": "機甲に対する攻撃力がアップします",
       "trigger3": "機甲から得られる素材の獲得量が増加する確率がアップします",
       "ability": "研究資源効率",
-      "maximum": "4%"
+      "maximum": "4%",
+      "releaseOrder": 977
     },
     "characters-c487df72af2864": {
       "masterId": 32,
@@ -8358,7 +8398,9 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "弓兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "兵士治療資源効率",
-      "maximum": "18%"
+      "maximum": "18%",
+      "releaseOrder": 970,
+      "releaseDate": "2025-01-01"
     },
     "characters-f476f0590332ec": {
       "masterId": 33,
@@ -8650,7 +8692,9 @@
       "trigger2": "リーダーが水属性の部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "水属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 964,
+      "releaseDate": "2025-03-31"
     },
     "characters-fda87f117c0f91": {
       "masterId": 34,
@@ -8864,7 +8908,8 @@
       "trigger2": "歩兵部隊の行軍速度がアップします",
       "trigger3": "精霊から得られる素材の獲得量が増加する確率がアップします",
       "ability": "歩兵行軍速度",
-      "maximum": "8%"
+      "maximum": "8%",
+      "releaseOrder": 976
     },
     "characters-ede1ff47d9d504": {
       "masterId": 35,
@@ -9078,7 +9123,8 @@
       "trigger2": "機甲に対する攻撃力がアップします",
       "trigger3": "機甲から得られる素材の獲得量が増加する確率がアップします",
       "ability": "攻撃力",
-      "maximum": "20%"
+      "maximum": "20%",
+      "releaseOrder": 975
     },
     "characters-a3f0c6470792ae": {
       "masterId": 36,
@@ -9348,7 +9394,8 @@
       "trigger2": "弓兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "trigger3": "拠点から出撃後一定時間行軍速度がアップします",
       "ability": "騎兵攻撃力",
-      "maximum": "40%"
+      "maximum": "40%",
+      "releaseOrder": 974
     },
     "characters-3c88f95b8922dc": {
       "masterId": 37,
@@ -9667,7 +9714,8 @@
       "trigger2": "攻撃時に10%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "魔獣に対する攻撃力と魔獣と不浄から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対不浄素材倍化率/対不浄メモリ倍化率",
-      "maximum": "27%/27%"
+      "maximum": "27%/27%",
+      "releaseOrder": 960
     },
     "characters-5054bf1bd5375f": {
       "masterId": 38,
@@ -9972,7 +10020,9 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 959,
+      "releaseDate": "2025-06-11"
     },
     "characters-8192e602022eb3": {
       "masterId": 39,
@@ -10313,7 +10363,9 @@
       "trigger2": "リーダーが土属性の部隊の攻撃力がアップします",
       "trigger3": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "ability": "歩兵攻撃力/ガイアコイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 943,
+      "releaseDate": "2026-01-31"
     },
     "characters-0e0fe8e6e984a2": {
       "masterId": 40,
@@ -10569,7 +10621,9 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "騎兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "闇属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 955,
+      "releaseDate": "2025-08-14"
     },
     "characters-db7e822e9bff84": {
       "masterId": 41,
@@ -10888,7 +10942,8 @@
       "trigger2": "集結部隊に対する攻撃力がアップします",
       "trigger3": "施設防衛時に攻撃力がアップします",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 973
     },
     "characters-5fe90a499c46ce": {
       "masterId": 42,
@@ -11257,7 +11312,9 @@
       "trigger2": "運搬量とすべての資源の採集量がアップします",
       "trigger3": "弓兵部隊の行軍速度と資源採集中の攻撃力がアップします",
       "ability": "採集量/研究資源効率",
-      "maximum": "18%/9%"
+      "maximum": "18%/9%",
+      "releaseOrder": 942,
+      "releaseDate": "2026-02-12"
     },
     "characters-c03d1724417458": {
       "masterId": 43,
@@ -11513,7 +11570,9 @@
       "trigger2": "施設に対する攻撃力がアップします",
       "trigger3": "集結部隊時に攻撃力がアップします",
       "ability": "攻撃力",
-      "maximum": "45%"
+      "maximum": "45%",
+      "releaseOrder": 968,
+      "releaseDate": "2025-02-19"
     },
     "characters-1cfffa16ea0eff": {
       "masterId": 44,
@@ -11805,7 +11864,9 @@
       "trigger2": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "trigger3": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "弓兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 961,
+      "releaseDate": "2025-05-15"
     },
     "characters-ae1a994740add3": {
       "masterId": 45,
@@ -12061,7 +12122,9 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "土属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 967,
+      "releaseDate": "2025-02-28"
     },
     "characters-367454b2e27164": {
       "masterId": 46,
@@ -12330,7 +12393,8 @@
       "trigger2": "魔獣に対する攻撃力と魔獣から得られる経験値がアップします",
       "trigger3": "魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "建設加速(秒)/建設速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 972
     },
     "characters-48460443dbafca": {
       "masterId": 47,
@@ -12644,7 +12708,9 @@
       "trigger2": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "歩兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 952,
+      "releaseDate": "2025-09-30"
     },
     "characters-9d3f4739ee2506": {
       "masterId": 48,
@@ -12900,7 +12966,9 @@
       "trigger2": "リーダーが火属性の部隊の攻撃力がアップします",
       "trigger3": "宝庫に対する攻撃力が常時アップします\n攻撃時に22.5%の確率で通常攻撃の攻撃力がアップします",
       "ability": "弓兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 929,
+      "releaseDate": "2026-09-10"
     },
     "characters-4bd23ce9f5b48f": {
       "masterId": 49,
@@ -13210,7 +13278,9 @@
       "trigger2": "運搬量とすべての資源の採集量がアップします",
       "trigger3": "部隊の行軍速度と魔獣から得られる素材の獲得量が増加する確率がアップします",
       "ability": "採集量/研究資源効率/昏葉コイン獲得量",
-      "maximum": "18%/9%/100%"
+      "maximum": "18%/9%/100%",
+      "releaseOrder": 930,
+      "releaseDate": "2026-08-31"
     },
     "characters-3e4ba57f2fc464": {
       "masterId": 51,
@@ -13502,7 +13572,9 @@
       "trigger2": "リーダーが水属性の部隊の攻撃力がアップします",
       "trigger3": "反撃の攻撃力がアップします",
       "ability": "水属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 951,
+      "releaseDate": "2025-10-14"
     },
     "characters-8d6dc31ae1d0b3": {
       "masterId": 54,
@@ -13821,7 +13893,9 @@
       "trigger2": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "魔獣に対する攻撃力と魔獣と龍から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対龍素材倍化率/対ヨルムンガンド攻撃力",
-      "maximum": "27%/112.5%"
+      "maximum": "27%/112.5%",
+      "releaseOrder": 938,
+      "releaseDate": "2026-04-16"
     },
     "characters-18d730ace2b5e1": {
       "masterId": 55,
@@ -14176,7 +14250,9 @@
       "trigger2": "チャージスキルの攻撃力がアップします",
       "trigger3": "集結部隊時に防御効率がアップします\n同時に戦闘する敵部隊の数に応じて効果量が更にアップします",
       "ability": "攻撃力/ステラコイン獲得量",
-      "maximum": "45%/100%"
+      "maximum": "45%/100%",
+      "releaseOrder": 939,
+      "releaseDate": "2026-03-31"
     },
     "characters-c58dfe6dc02c1c": {
       "masterId": 56,
@@ -14517,7 +14593,9 @@
       "trigger2": "リーダーが闇属性の部隊の攻撃力がアップします",
       "trigger3": "自身をターゲットしている対象と戦闘中ではない場合に攻撃力がアップします",
       "ability": "歩兵攻撃力/エルフリーデコイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 937,
+      "releaseDate": "2026-04-30"
     },
     "characters-ed15ee0606cf41": {
       "masterId": 57,
@@ -14845,7 +14923,9 @@
       "trigger2": "リーダーが風属性の部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "ability": "騎兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 936,
+      "releaseDate": "2026-05-14"
     },
     "characters-56d4d6a9a2ebb3": {
       "masterId": 58,
@@ -15101,7 +15181,9 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "騎兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 944,
+      "releaseDate": "2026-01-15"
     },
     "characters-9b760cb1dad1f3": {
       "masterId": 59,
@@ -15442,7 +15524,9 @@
       "trigger2": "リーダーが雷属性の部隊の攻撃力がアップします",
       "trigger3": "歩兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "弓兵攻撃力/ライラコイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 945,
+      "releaseDate": "2025-12-31"
     },
     "characters-64776704d00b57": {
       "masterId": 60,
@@ -15711,7 +15795,8 @@
       "trigger2": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 958
     },
     "characters-cf15cfebb7a8ac": {
       "masterId": 61,
@@ -15966,7 +16051,9 @@
       "trigger2": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "建設加速(秒)/建設速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 957,
+      "releaseDate": "2025-07-16"
     },
     "characters-e2aa67d1e5ce83": {
       "masterId": 62,
@@ -16222,7 +16309,9 @@
       "trigger2": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "施設に対する攻撃力がアップします\n更に拠点から出撃後一定時間行軍速度がアップします",
       "ability": "雷属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 953,
+      "releaseDate": "2025-09-11"
     },
     "characters-54762601d58632": {
       "masterId": 63,
@@ -16478,7 +16567,9 @@
       "trigger2": "2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "火属性リーダー攻撃力",
-      "maximum": "112.5%"
+      "maximum": "112.5%",
+      "releaseOrder": 954,
+      "releaseDate": "2025-08-31"
     },
     "characters-5c19c5dfd9c3b4": {
       "masterId": 64,
@@ -16783,7 +16874,8 @@
       "trigger2": "リーダーが火属性の部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "建設加速(秒)/建設速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 950
     },
     "characters-5667fbfe034add": {
       "masterId": 65,
@@ -17102,7 +17194,9 @@
       "trigger2": "攻撃時に15%の確率で通常攻撃の攻撃力がアップします",
       "trigger3": "魔獣に対する攻撃力と魔獣と妖魔から得られる素材の獲得量が増加する確率がアップします",
       "ability": "対妖魔素材倍化率/対妖魔メモリ倍化率",
-      "maximum": "27%/27%"
+      "maximum": "27%/27%",
+      "releaseOrder": 949,
+      "releaseDate": "2025-11-06"
     },
     "characters-dad57c5e040da2": {
       "masterId": 66,
@@ -17357,7 +17451,9 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 948,
+      "releaseDate": "2025-11-13"
     },
     "characters-c21461d7fa0d94": {
       "masterId": 67,
@@ -17652,7 +17748,9 @@
       "trigger2": "2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "攻撃力/近衛歩兵基礎攻撃力/近衛弓兵基礎攻撃力/近衛騎兵基礎攻撃力",
-      "maximum": "45%/27/27/27"
+      "maximum": "45%/27/27/27",
+      "releaseOrder": 946,
+      "releaseDate": "2025-12-11"
     },
     "characters-f033f1e55af0cb": {
       "masterId": 68,
@@ -17921,7 +18019,9 @@
       "trigger2": "リーダーが水属性の部隊の攻撃力がアップします",
       "trigger3": "弓兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "騎兵攻撃力/ニュクス[蒼炎]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 947,
+      "releaseDate": "2025-12-01"
     },
     "characters-6ff104c4cf1547": {
       "masterId": 69,
@@ -18275,7 +18375,8 @@
       "trigger2": "リーダーが火属性の部隊の攻撃力がアップします",
       "trigger3": "チャージスキルの攻撃力がアップします",
       "ability": "建設加速(秒)/建設速度/ロマサガRSコラボコイン獲得量",
-      "maximum": "300秒/18%/100%"
+      "maximum": "300秒/18%/100%",
+      "releaseOrder": 941
     },
     "characters-333b400adf68b4": {
       "masterId": 70,
@@ -18616,7 +18717,9 @@
       "trigger2": "リーダーが風属性の部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 940,
+      "releaseDate": "2026-03-12"
     },
     "characters-b7e697a6f7f182": {
       "masterId": 71,
@@ -18957,7 +19060,8 @@
       "trigger2": "駐屯していない部隊の攻撃力がアップします",
       "trigger3": "施設に対する攻撃力がアップします\n更に拠点から出撃後一定時間行軍速度がアップします",
       "ability": "建設資源効率/FF10コラボコイン獲得量",
-      "maximum": "18%/100%"
+      "maximum": "18%/100%",
+      "releaseOrder": 934
     },
     "characters-4af567ce870d78": {
       "masterId": 72,
@@ -19249,7 +19353,9 @@
       "trigger2": "リーダーが光属性の部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "ability": "研究資源効率",
-      "maximum": "18%"
+      "maximum": "18%",
+      "releaseOrder": 933,
+      "releaseDate": "2026-07-09"
     },
     "characters-7e4ca240547732": {
       "masterId": 73,
@@ -19590,7 +19696,8 @@
       "trigger2": "リーダーが闇属性の部隊の攻撃力がアップします",
       "trigger3": "部隊の兵士数が減ると攻撃力がアップします",
       "ability": "兵士治療速度/FFBEコラボコイン獲得量",
-      "maximum": "18%/100%"
+      "maximum": "18%/100%",
+      "releaseOrder": 935
     },
     "characters-1fc38c2a36427c": {
       "masterId": 75,
@@ -19859,7 +19966,9 @@
       "trigger2": "リーダーが土属性の部隊の攻撃力がアップします",
       "trigger3": "自身をターゲットしている対象と戦闘中ではない場合に攻撃力がアップします",
       "ability": "騎兵攻撃力/エプレ[情夏]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 932,
+      "releaseDate": "2026-07-31"
     },
     "characters-f5a44e040bc9c5": {
       "masterId": 76,
@@ -20187,7 +20296,9 @@
       "trigger2": "騎兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "trigger3": "戦闘中に騎兵70%以上の部隊編成の敵に対するチャージスキルの攻撃力が常時アップします\n自拠点出撃後初回の通常攻撃時、部隊のチャージスキル発動までのターン数を1度だけ短縮させます",
       "ability": "歩兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 931,
+      "releaseDate": "2026-08-13"
     },
     "characters-game-81": {
       "masterId": 81,
@@ -20456,7 +20567,9 @@
       "trigger2": "リーダーが光属性の部隊の攻撃力がアップします",
       "trigger3": "弓兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "騎兵攻撃力/シグルドリーヴァ[葬姫]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 928,
+      "releaseDate": "2026-09-30"
     },
     "characters-game-82": {
       "masterId": 82,
@@ -20712,7 +20825,9 @@
       "trigger2": "リーダーが土属性の部隊の攻撃力がアップします",
       "trigger3": "戦闘中に歩兵70%以上の部隊編成の敵に対するチャージスキルの攻撃力が常時アップします\n自拠点出撃後初回の通常攻撃時、部隊のチャージスキル発動までのターン数を1度だけ短縮させます",
       "ability": "弓兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 927,
+      "releaseDate": "2026-10-15"
     },
     "characters-game-83": {
       "masterId": 83,
@@ -21066,7 +21181,9 @@
       "trigger2": "リーダーが雷属性の部隊の攻撃力がアップします",
       "trigger3": "宝庫に対する攻撃力が常時アップします\n攻撃時に22.5%の確率で通常攻撃の攻撃力がアップします",
       "ability": "建設加速(秒)/建設速度/FF13コラボコイン獲得量",
-      "maximum": "300秒/18%/100%"
+      "maximum": "300秒/18%/100%",
+      "releaseOrder": 926,
+      "releaseDate": "2026-11-01"
     },
     "characters-game-84": {
       "masterId": 84,
@@ -21407,7 +21524,9 @@
       "trigger2": "反撃の攻撃力がアップします\n更に、2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 925,
+      "releaseDate": "2026-11-12"
     },
     "characters-game-85": {
       "masterId": 85,
@@ -21741,14 +21860,16 @@
           "pattern": ""
         }
       ],
-      "note": "2026/11/30 15:00(JST)登場予定。PC版ゲーム設定（2026-11-28取得）。バフ＝自分・味方の強化、デバフ＝敵への弱体。回復・状態異常解除だけの効果は別記。",
+      "note": "PC版ゲーム設定（2026-11-28取得）。バフ＝自分・味方の強化、デバフ＝敵への弱体。回復・状態異常解除だけの効果は別記。",
       "charge": "範囲内の敵(最大5部隊)に水属性のダメージを与え、更に一定時間自分の与ダメージをアップします",
       "active": "祝祭を楽しむ巫女の力で範囲内の敵に水属性のダメージを与え、更に一定時間敵の与ダメージを低下させます",
       "trigger1": "弓兵部隊の攻撃力と行軍速度がアップします",
       "trigger2": "リーダーが水属性の部隊の攻撃力がアップします",
       "trigger3": "施設に対する攻撃力がアップします\n更に拠点から出撃後一定時間行軍速度がアップします",
       "ability": "弓兵攻撃力/ノート[聖夜]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 924,
+      "releaseDate": "2026-11-30"
     }
   },
   "extraRecords": [
@@ -22021,7 +22142,9 @@
       "trigger2": "リーダーが光属性の部隊の攻撃力がアップします",
       "trigger3": "弓兵70%以上の部隊編成の敵に対する攻撃力がアップします",
       "ability": "騎兵攻撃力/シグルドリーヴァ[葬姫]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 928,
+      "releaseDate": "2026-09-30"
     },
     {
       "id": "characters-game-82",
@@ -22279,7 +22402,9 @@
       "trigger2": "リーダーが土属性の部隊の攻撃力がアップします",
       "trigger3": "戦闘中に歩兵70%以上の部隊編成の敵に対するチャージスキルの攻撃力が常時アップします\n自拠点出撃後初回の通常攻撃時、部隊のチャージスキル発動までのターン数を1度だけ短縮させます",
       "ability": "弓兵攻撃力",
-      "maximum": "90%"
+      "maximum": "90%",
+      "releaseOrder": 927,
+      "releaseDate": "2026-10-15"
     },
     {
       "id": "characters-game-83",
@@ -22635,7 +22760,9 @@
       "trigger2": "リーダーが雷属性の部隊の攻撃力がアップします",
       "trigger3": "宝庫に対する攻撃力が常時アップします\n攻撃時に22.5%の確率で通常攻撃の攻撃力がアップします",
       "ability": "建設加速(秒)/建設速度/FF13コラボコイン獲得量",
-      "maximum": "300秒/18%/100%"
+      "maximum": "300秒/18%/100%",
+      "releaseOrder": 926,
+      "releaseDate": "2026-11-01"
     },
     {
       "id": "characters-game-84",
@@ -22978,7 +23105,9 @@
       "trigger2": "反撃の攻撃力がアップします\n更に、2部隊以上の敵との戦闘時に攻撃力がアップします",
       "trigger3": "部隊の兵士数が50%以下になったときに軽傷兵士を回復します",
       "ability": "研究加速(秒)/研究速度",
-      "maximum": "300秒/18%"
+      "maximum": "300秒/18%",
+      "releaseOrder": 925,
+      "releaseDate": "2026-11-12"
     },
     {
       "id": "characters-game-85",
@@ -23314,14 +23443,16 @@
           "pattern": ""
         }
       ],
-      "note": "2026/11/30 15:00(JST)登場予定。PC版ゲーム設定（2026-11-28取得）。バフ＝自分・味方の強化、デバフ＝敵への弱体。回復・状態異常解除だけの効果は別記。",
+      "note": "PC版ゲーム設定（2026-11-28取得）。バフ＝自分・味方の強化、デバフ＝敵への弱体。回復・状態異常解除だけの効果は別記。",
       "charge": "範囲内の敵(最大5部隊)に水属性のダメージを与え、更に一定時間自分の与ダメージをアップします",
       "active": "祝祭を楽しむ巫女の力で範囲内の敵に水属性のダメージを与え、更に一定時間敵の与ダメージを低下させます",
       "trigger1": "弓兵部隊の攻撃力と行軍速度がアップします",
       "trigger2": "リーダーが水属性の部隊の攻撃力がアップします",
       "trigger3": "施設に対する攻撃力がアップします\n更に拠点から出撃後一定時間行軍速度がアップします",
       "ability": "弓兵攻撃力/ノート[聖夜]コイン獲得量",
-      "maximum": "90%/100%"
+      "maximum": "90%/100%",
+      "releaseOrder": 924,
+      "releaseDate": "2026-11-30"
     }
   ]
 }

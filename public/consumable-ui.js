@@ -1,4 +1,4 @@
-import {newBadge} from './whats-new.js';
+import {newBadge} from './whats-new.js?v=release-order';
 import {CONSUMABLES,RESOURCE_BOXES} from './consumable-data.js';
 import {RESOURCE_KINDS,SPEED_KINDS,MAX_ITEM_COUNT,allocateResourceBoxes,validateConsumableStock,consumableTotals,consumableBalance,reverseSpeedups,importConsumableEstimate} from './consumable-model.js';
 const number=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2});

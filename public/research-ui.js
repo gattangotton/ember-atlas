@@ -1,4 +1,4 @@
-import {newBadge} from './whats-new.js';
+import {newBadge} from './whats-new.js?v=release-order';
 import {researchActivity,validateResearchActivity} from './research-activity.js';
 import {openResearchLevels} from './research-level-dialog.js';
 import {calculationControls,estimateView,researchResource as formatResearchResource,researchTime as formatResearchTime,researchNumber} from './research-plan-view.js';

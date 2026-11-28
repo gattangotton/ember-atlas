@@ -28,3 +28,16 @@
 .memory-orbit .orbit-card small{color:#d2e8ea}
 .memory-orbit .orbit-card:hover{box-shadow:0 0 28px #79d5c240,0 22px 32px #0008}.craft-table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid #d7e5e2;border-radius:12px}.craft-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:white}.craft-table th,.craft-table td{padding:12px 14px;border-bottom:1px solid #e4eeeb;text-align:left}.craft-table thead{background:linear-gradient(110deg,#e7f4ed,#e7f2f7);color:#245e60}.craft-table tbody tr:last-child>*{border-bottom:0}.craft-table th img{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto 5px}.craft-costs td{text-align:center;font-variant-numeric:tabular-nums;font-weight:650;color:#226d76}.craft-costs thead th{text-align:center;min-width:90px}.craft-costs th:first-child{min-width:150px;text-align:left}.craft-grade-breakdown>summary{cursor:pointer;padding:12px;background:#edf5f3;border-radius:10px;color:#296c69;font-size:13px}.craft-series-body>h3{font-size:15px;margin-top:26px}
 .craft-material-art{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border-radius:7px;background-size:100% 100%;overflow:hidden;vertical-align:middle}.craft-material-art img,.craft-table th .craft-material-art img{width:38px;height:38px;object-fit:contain;margin:0}.craft-material-art small{position:absolute;bottom:1px;right:2px;font-size:8px;line-height:12px;color:white;background:#173c4bd9;padding:0 3px;border-radius:3px;text-shadow:0 1px 2px #000}.craft-costs th .craft-material-art{display:flex;margin:0 auto 6px}
+
+.release-highlights .equipment-roadmap{margin:20px 0 0}
+.equipment-roadmap>h3{font-size:14px;margin:0 0 10px}
+.release-highlights .craft-series{margin:8px 0 0;border-radius:12px}
+.release-highlights .craft-series>summary{padding:11px 14px}
+.release-highlights .craft-series>summary>img,.craft-gear-placeholder{width:42px;height:42px;flex:0 0 42px}
+.craft-series>summary>.craft-gear-placeholder{flex:0 0 42px}
+.craft-gear-placeholder{display:grid;place-items:center;border-radius:9px;background:#ecf4f1;color:#4f8375}
+.craft-series .craft-series-body>div>h3{font-size:15px;margin-top:22px}
+.craft-series-body h4{margin-bottom:6px}
+.craft-series .craft-materials{margin-top:14px}
+.character-sort{min-width:160px}
+@media(max-width:650px){.character-sort{flex:1;min-width:140px}}

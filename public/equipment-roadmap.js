@@ -1,11 +1,125 @@
-import {materialArt} from './material-art.js';
-import {craftingTables} from './equipment-crafting-ui.js?v=20261102-material';
+import {japanDate} from './content-order.js';
+
+const shownReleaseDates=3;
 const series=[
- {key:'sea',title:'海中王国の特殊武具',date:'2026/10/30追加 · 常設',ids:[40011,40012,40013,40014,40015],steps:[['入手先を選ぶ','ワールドアリーナポイント／ロイヤルコイン／エンバースメダル(虹)のショップで交換。海中王国素材オーブパックからも入手。'],['素材BOXを開ける','必要な素材を選択。1箱から布8個・珊瑚4個・貝殻2個・宝珠1個のいずれかを獲得。'],['鍛冶屋で製作・強化','拠点Lv.5以上で鍛冶屋を建設。G5でサブ2枠目、G6で3枠目を解放。']],materials:[[115,'海中王国の布'],[116,'海中王国の珊瑚'],[117,'海中王国の貝殻'],[118,'海中王国の宝珠']],note:'BOX交換：ワールドアリーナ2,000pt／月5箱、ロイヤルコイン2,000枚／月20箱、虹メダル200枚／月10箱。素材・エーテルなどの必要数は武具とグレードごとに異なります。',source:'ゲーム内お知らせ「新装備『海中王国装備』とレギュラーパックの追加およびショップ更新」／Consumable 15005'},
- {key:'behemoth',title:'FF13・ベヒーモス素材の武具',date:'討伐期間：2026/11/1～11/30 23:59 JST',ids:[291,292,293,294,295],steps:[['集結して討伐','ゾーンⅠ～Ⅲの集結魔獣ベヒーモスに挑戦。通常魔獣とは別の集結戦です。'],['固有素材を集める','爪・尻尾・角・触角を入手。製作したい武具に必要な素材を確認して集めます。'],['鍛冶屋で製作・強化','5種の武具から選択。G1～G6の効果を確認して、編成に合う武具を製作。']],materials:[[218,'ベヒーモスの爪'],[220,'ベヒーモスの尻尾'],[219,'ベヒーモスの角'],[217,'ベヒーモスの触角']],note:'討伐ではベヒーモスのメモリのかけらも獲得できます。コラボ期間中は固有素材のドロップ率が通常の集結魔獣より上昇します。',source:'ゲーム内お知らせ「ファイナルファンタジーXIIIとのコラボ開催！」（11/1）'},
- {key:'blueprint',title:'FF13・設計図を使うイベント武具',date:'チャレンジ：11/30まで · 専用ショップ：12/7 23:59 JSTまで（2026年）',ids:[50701,50702,50703],steps:[['魔獣を討伐する','スペシャルクエスト「運命を乗り越える剣閃」に参加。通常魔獣はコイン10枚、集結魔獣は50枚が基本報酬。'],['コインを設計図に交換','専用ショップでFF13コラボコインを「設計図・運命を乗り越える剣閃」に交換。'],['素材を揃えて製作','設計図を含む必要素材を集め、鍛冶屋で3種のイベント武具を製作・強化。']],materials:[[216,'設計図・運命を乗り越える剣閃']],note:'オメガウェポンはUNIQUE装備。同じ装備を1つしか製作・所持できず、分解できません。コイン報酬はライトニングのコア効果などにより増加します。',source:'ゲーム内スペシャルクエストの遊び方「運命を乗り越える剣閃」／Announcement 32'}
+ {
+  key:'christmas',
+  title:'聖夜イベント武具',
+  releaseDate:'2026-11-30',
+  ids:[50801,50802,50803],
+  date:'専用ショップ：2027/1/7 14:59 JSTまで',
+  materials:[[221,'設計図・手のひらに溶ける銀花']],
+  note:'専用ショップで設計図を入手し、鍛冶屋で製作・強化します。',
+  source:'ゲーム内お知らせ「手のひらに溶ける銀花」／Equipment 50801～50803'
+ },
+ {
+  key:'behemoth',
+  title:'FF13・ベヒーモス素材の武具',
+  releaseDate:'2026-11-01',
+  ids:[291,292,293,294,295],
+  date:'討伐期間：2026/11/1～11/30 23:59 JST',
+  materials:[[218,'ベヒーモスの爪'],[220,'ベヒーモスの尻尾'],[219,'ベヒーモスの角'],[217,'ベヒーモスの触角']],
+  note:'討伐ではベヒーモスのメモリのかけらも獲得できます。コラボ期間中は固有素材のドロップ率が通常の集結魔獣より上昇します。',
+  source:'ゲーム内お知らせ「ファイナルファンタジーXIIIとのコラボ開催！」（11/1）'
+ },
+ {
+  key:'blueprint',
+  title:'FF13・設計図を使うイベント武具',
+  releaseDate:'2026-11-01',
+  ids:[50701,50702,50703],
+  date:'チャレンジ：11/30まで · 専用ショップ：12/7 23:59 JSTまで（2026年）',
+  materials:[[216,'設計図・運命を乗り越える剣閃']],
+  note:'オメガウェポンはUNIQUE装備。製作・所持できるのは1個までで、分解できません。コイン報酬はライトニングのコア効果などにより増加します。',
+  source:'ゲーム内スペシャルクエストの遊び方「運命を乗り越える剣閃」／Announcement 32'
+ },
+ {
+  key:'sea',
+  title:'海中王国の特殊武具',
+  releaseDate:'2026-10-30',
+  ids:[40011,40012,40013,40014,40015],
+  date:'常設',
+  materials:[[115,'海中王国の布'],[116,'海中王国の珊瑚'],[117,'海中王国の貝殻'],[118,'海中王国の宝珠']],
+  note:'選べる海中王国素材BOXは所持している通貨のショップで交換できます。各武具はG6でサブアビリティの3枠目が解放されます。',
+  source:'ゲーム内お知らせ「新装備『海中王国装備』とレギュラーパックの追加およびショップ更新」／Consumable 15005'
+ }
 ];
-export function equipmentRoadmap(records,esc){
- const byId=new Map(records.map(r=>[r.id,r]));
- return `<section class="equipment-roadmap" id="new-equipment"><header><div><div class="eyebrow">CRAFTING ROUTES</div><h2>追加武具を、製作まで。</h2><p>シリーズを選んで、入手先と集める素材を確認。</p></div><span class="badge">13種</span></header>${series.map(s=>`<details class="craft-series"><summary><img src="${esc(byId.get('equipment-pc-'+s.ids[0])?.portrait||'')}" alt=""><span><strong>${s.title}</strong><small>${s.date}</small></span><b>${s.ids.length}種 <span aria-hidden="true">＋</span></b></summary><div class="craft-series-body"><div class="craft-gear-list">${s.ids.map(id=>{const r=byId.get('equipment-pc-'+id);return r?`<button data-action="detail" data-id="${r.id}"><img src="${esc(r.portrait||'')}" alt="" loading="lazy"><span><small>${esc(r.slot)}</small><b>${esc(r.name)}</b></span></button>`:'';}).join('')}</div><div class="craft-materials">${s.materials.map(([id,name])=>`<div>${materialArt(id)}<span>${name}</span></div>`).join('')}${s.key==='sea'?'<div><img src="assets/game/consumable-thumbnail-10129.png" alt="" loading="lazy"><span>選べる海中王国素材BOX</span></div>':''}</div>${craftingTables(s,esc)}<p class="craft-note">${s.note}</p><details class="craft-source"><summary>確認資料</summary><p>${s.source}。2026/11/1確認。開催・販売期間の変更はゲーム内でご確認ください。</p></details></div></details>`).join('')}</section>`;
+
+export function recentEquipmentSeries(records) {
+ const byId=new Map(records.filter(r=>r.kind==='equipment').map(r=>[r.id,r]));
+ const configured=series.map(group=>({
+  ...group,
+  records:group.ids.map(id=>byId.get('equipment-pc-'+id)).filter(Boolean)
+ })).filter(group=>group.records.length);
+ const claimed=new Set(configured.flatMap(group=>group.records.map(r=>r.id)));
+ const other=new Map();
+ for(const record of byId.values()) {
+  const date=record.releaseDate||record.firstSeenOn;
+  if(!date||claimed.has(record.id))continue;
+  const key=(record.releaseDate?'release-':'added-')+date;
+  if(!other.has(key))other.set(key,{
+   key,title:record.releaseDate?date+'の追加武具':date+'に収録した武具',
+   releaseDate:record.releaseDate,firstSeenOn:record.firstSeenOn,records:[]
+  });
+  other.get(key).records.push(record);
+ }
+ const day=group=>group.releaseDate||group.firstSeenOn;
+ const groups=[...configured,...other.values()].sort((a,b)=>day(b).localeCompare(day(a)));
+ const recentDates=new Set([...new Set(groups.map(day))].slice(0,shownReleaseDates));
+ return groups.filter(group=>recentDates.has(day(group)));
+}
+
+function artwork(record,esc) {
+ return record.portrait?'<img src="'+esc(record.portrait)+'" alt="" loading="lazy">':'<span class="craft-gear-placeholder" aria-hidden="true">◇</span>';
+}
+
+export function equipmentRoadmap(groups,esc) {
+ if(!groups.length)return '';
+ const today=japanDate();
+ const rows=groups.map(group=>{
+  const status=group.releaseDate?group.releaseDate+(group.releaseDate>today?' 追加予定':' 実装'):'実装日未確認';
+  return '<details class="craft-series" data-craft-series="'+esc(group.key)+'"><summary>'+
+   artwork(group.records[0],esc)+'<span><strong>'+esc(group.title)+'</strong><small>'+esc([status,group.date].filter(Boolean).join(' · '))+'</small></span>'+
+   '<b>'+group.records.length+'種 <span aria-hidden="true">＋</span></b></summary>'+
+   '<div class="craft-series-body"></div></details>';
+ }).join('');
+ return '<div class="equipment-roadmap"><h3>直近の追加武具</h3>'+rows+'</div>';
+}
+
+export function equipmentSeriesItems(group,esc) {
+ return '<div class="craft-gear-list">'+group.records.map(record=>
+  '<button type="button" data-action="detail" data-id="'+esc(record.id)+'">'+artwork(record,esc)+
+  '<span><small>'+esc(record.slot)+'</small><b>'+esc(record.name)+'</b></span></button>'
+ ).join('')+'</div>';
+}
+
+export function mountEquipmentRoadmap(root,groups,esc) {
+ const byKey=new Map(groups.map(group=>[group.key,group]));
+ for(const disclosure of root.querySelectorAll('[data-craft-series]')) {
+  const group=byKey.get(disclosure.dataset.craftSeries);
+  const body=disclosure.querySelector('.craft-series-body');
+  let initialized=false,loading=false,loaded=false;
+  disclosure.addEventListener('toggle',async()=>{
+   if(!disclosure.open||loading||loaded)return;
+   if(!initialized) {
+    body.innerHTML=equipmentSeriesItems(group,esc);
+    initialized=true;
+   }
+   if(!group.materials){loaded=true;return;}
+
+   loading=true;
+   const panel=document.createElement('div');
+   panel.innerHTML='<p class="hint" role="status">素材データを読み込んでいます…</p>';
+   body.append(panel);
+   try {
+    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=release-order');
+    const note=group.note?'<p class="craft-note">'+esc(group.note)+'</p>':'';
+    panel.innerHTML=craftingMaterials(group,esc)+craftingTables(group,esc)+note+
+     '<details class="craft-source"><summary>確認資料</summary><p>'+esc(group.source)+'</p></details>';
+    loaded=true;
+   }catch{
+    panel.innerHTML='<p class="hint" role="alert">素材データを読み込めませんでした。ページを再読み込みしてお試しください。</p>';
+    loaded=true;
+   }finally{loading=false;}
+  });
+ }
 }

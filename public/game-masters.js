@@ -5,8 +5,8 @@ import {gameBuildingRules} from './building-prerequisites.js';
 export function withGameEquipment(record,data){
  const source=data.equipment?.[record.id];
  if(record.kind!=='equipment'||!source)return record;
- const {name,slot,raid,unlockGrades,power,powerGrades,mainAbilities,equipmentEvidence}=source;
- return {...record,name,slot:slot||record.slot,raid:raid??record.raid,...(unlockGrades?{unlockGrades:[...unlockGrades]}:{}),power,powerGrades:[...powerGrades],mainAbilities:structuredClone(mainAbilities),equipmentEvidence};
+ const {name,slot,raid,unlockGrades,power,powerGrades,mainAbilities,equipmentEvidence,masterId,releaseDate,firstSeenOn}=source;
+ return {...record,name,slot:slot||record.slot,raid:raid??record.raid,...(unlockGrades?{unlockGrades:[...unlockGrades]}:{}),power,powerGrades:[...powerGrades],mainAbilities:structuredClone(mainAbilities),equipmentEvidence,masterId,releaseDate,firstSeenOn};
 }
 
 // Older saved edits often contain only G5/G6. Fill their unknown cells from the
@@ -38,13 +38,21 @@ export function seedGameResearch(state,data,legacySpecs={}){
  return state;
 }
 
-export function applyGameWorld(mechanics,buildingData,data,images={}){
- buildingData.rules=gameBuildingRules(data);
+export function applyGameResearch(mechanics,data){
  mechanics.research=mechanics.research.map(n=>data.researchCosts?.[n.id]?{...n,levels:structuredClone(data.researchCosts[n.id]),costSource:data.source}:n);
+}
+
+export function applyGameBuildings(buildingData,data,images={}){
+ buildingData.rules=gameBuildingRules(data);
  buildingData.buildings=buildingData.buildings.map(b=>{
   const master=data.buildings?.[b.id];if(!master)return b;
   return {...b,levels:master.levels.map(l=>({...b.levels.find(x=>x.level===l.level),...l,notes:[data.source+' / Building '+master.masterId],differences:[],image:images.buildings?.[l.imageId]||''}))};
  });
+}
+
+export function applyGameWorld(mechanics,buildingData,data,images={}){
+ applyGameResearch(mechanics,data);
+ applyGameBuildings(buildingData,data,images);
  return {mechanics,buildingData};
 }
 

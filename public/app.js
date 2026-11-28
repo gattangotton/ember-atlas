@@ -4,7 +4,10 @@ import {cloudApi,setCsrf} from './cloud-api.js';
 import {createCloudRoom} from './cloud-room.js';
 import {withCandidates,validateCandidateCatalog} from './sub-candidates.js';
 import {createCandidateUI} from './sub-candidate-ui.js';
-import {routeNewBadge,newBadge,removeExpiredNewBadges} from './whats-new.js?v=20261128';
+import {routeNewBadge,newBadge,removeExpiredNewBadges} from './whats-new.js?v=release-order';
+import {fetchAppData,loadCommonData,lazyPageData} from './app-data.js';
+import {sortCharactersByRelease} from './content-order.js';
+import {recentEquipmentSeries,mountEquipmentRoadmap} from './equipment-roadmap.js?v=release-order';
 import {createConsumableUI} from './consumable-ui.js';
 import {validateConsumableStock} from './consumable-model.js';
 import {validateResearchActivity} from './research-activity.js';
@@ -12,12 +15,12 @@ import {allianceOverview,memberExtras} from './alliance-view.js';
 import {createPartyUI} from './party-ui.js';
 import {validateParties} from './party-model.js';
 import {initializeSession} from './session-ui.js';
-import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=20261101';
+import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=release-order';
 import {installWorkspacePolicy,workspaceRoute} from './workspace-policy.js';
-import {dashboard} from './dashboard-ui.js?v=20261128';
-import {createMemoryUI} from './memory-ui.js?v=20261101-depth';
+import {dashboard} from './dashboard-ui.js?v=release-order';
+import {createMemoryUI} from './memory-ui.js?v=release-order';
 import {validateMemoryInventory} from './memory-model.js';
-import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameWorld,withGameHero} from './game-masters.js';
+import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameResearch,applyGameBuildings,withGameHero} from './game-masters.js?v=release-order';
 import {gameImages} from './game-image-paths.js?v=20261128';
 import {seedBaseDefinitions,withBuiltinRecord} from './builtin-base.js';
 import {expandAltarBuildings} from './building-definitions.js';
@@ -31,8 +34,6 @@ import {createLoadoutUI} from './loadout-ui.js';
 import {equipmentDetail} from './equipment-detail.js';
 import {createInventoryUI} from './equipment-inventory-ui.js';
 import {migrateNyxValues} from './nyx-reset.js';
-import {enrichFromSource} from './kamigame-model.js';
-import {loadKamigame,createKamigameUI} from './kamigame-ui.js';
 import {equipmentCopies,validateCopies,normalizeEquipmentProgress} from './equipment-inventory.js';
 import {raidPage} from './raid-ui.js?v=20261102-material';
 import {createAbilityUI} from './ability-ui.js';
@@ -46,7 +47,7 @@ import {gameIcon} from './game-icons.js';
 import {createFoundationUI} from './foundation-ui.js';
 import {validateFoundation} from './foundation-model.js';
 import {defaultCharacterFilters,matchesCharacter,characterFilterUI} from './character-filters.js';
-import {createDomainUI} from './domain-ui.js';
+import {createDomainUI} from './domain-ui.js?v=release-order';
 import {SKILLS,skillLevels,validateResearch,validatePatterns,groupCore,coreEffects} from './mechanics.js';
 import {STORE_KEY,KINDS,normalize,filterRecords,validateRecord,validateShare,buildShare} from './model.js';
 const $=s=>document.querySelector(s);
@@ -62,6 +63,7 @@ const uid=()=>crypto.randomUUID();
 const defaults=()=>({version:1,profile:{id:uid(),name:'あなた',alliance:''},progress:{},favorites:[],custom:[],overrides:{},members:[]});
 let state=defaults(),catalog,records=[],sheetData=null,route='home',query='',element='',troop='',onlyOwned=false,onlyFavorite=false,page=1,view='cards',selected=[],activeSheet='エンバースリスト',sheetQuery='',sheetPage=1;
 let characterFilters=defaultCharacterFilters();
+let characterSort='newest';
 const navigationKey='ember-atlas-navigation-v1';
 let navigationOpen={};
 try{const saved=JSON.parse(localStorage.getItem(navigationKey)||'{}');for(const key of ['characters','equipment'])if(typeof saved?.[key]==='boolean')navigationOpen[key]=saved[key];}catch{}
@@ -75,11 +77,9 @@ let builtinBase={records:{}};
 let gameHeroes={characters:{},extraRecords:[]};
 let gameMasters={equipment:{},researchSpecs:{}};
 let mechanics={additions:{},research:[],equipmentNotes:[]};
-const sourceDatabase=await loadKamigame();
-const sourceById=new Map(sourceDatabase.characters.filter(c=>c.recordId).map(c=>[c.recordId,c]));
+let sourceUI;
 installWorkspacePolicy(isAdminWorkspace,()=>toast('共通データの編集は管理者ワークスペースで行えます。'));
 const tutorial=createTutorial({modal,esc,$,cloud:!!accessSession.cloud});
-const sourceUI=createKamigameUI({esc,modal,toast,save,data:sourceDatabase,state:()=>state});
 const growth=createGrowthEditor({esc,records:()=>records,state:()=>state,save,toast});
 const characterEditor=createCharacterEditor({esc,modal,records:()=>records,upsert,save,rebuild,render:()=>shell(),toast,growth});
 const foundation=createFoundationUI({characterEditor,growth,$,esc,modal,toast,save,render:()=>shell(),records:()=>records,state:()=>state,upsert,rebuild});
@@ -100,11 +100,22 @@ const domain=createDomainUI({characterEditor,growth,inventorySummary:inventory.s
 let storageFailed=false;
 const cloudStore=accessSession.cloud?createCloudStore({api:cloudApi,userId:accessSession.user.id,storage:localStorage,onStatus:value=>{cloudStatus=value;for(const el of document.querySelectorAll('[data-cloud-status]')){el.textContent=value.text;el.dataset.kind=value.kind;}}}):null;
 const cloudRoom=accessSession.cloud?createCloudRoom({session:accessSession,esc,modal,toast}):null;
-if(cloudStore){
- try{state=await cloudStore.load({...defaults(),profile:{id:uid(),name:accessSession.user.name,alliance:''}});}
- catch(e){$('#app').textContent=e.message+' この画面を再読み込みしてください。';throw e;}
-}else try{const saved=localStorage.getItem(STORE_KEY);if(saved){const v=JSON.parse(saved);if(v.version!==1||!v.profile||!Array.isArray(v.custom)||!v.progress)throw Error();state={...defaults(),...v};}}catch{storageFailed=true;}
-let persistedState=structuredClone(state);
+let persistedState;
+async function loadPersonalState(){
+ if(cloudStore){
+  state=await cloudStore.load({...defaults(),profile:{id:uid(),name:accessSession.user.name,alliance:''}});
+ }else{
+  try{
+   const saved=localStorage.getItem(STORE_KEY);
+   if(saved){
+    const value=JSON.parse(saved);
+    if(value.version!==1||!value.profile||!Array.isArray(value.custom)||!value.progress)throw Error();
+    state={...defaults(),...value};
+   }
+  }catch{storageFailed=true;}
+ }
+ persistedState=structuredClone(state);
+}
 function save(){try{normalizeAbilityState(state);if(cloudStore)cloudStore.queue(state);else localStorage.setItem(STORE_KEY,JSON.stringify(state));persistedState=structuredClone(state);return true;}catch(e){state=structuredClone(persistedState);if(catalog)rebuild();throw cloudStore?e:Error('端末に保存できません。バックアップを書き出してください。');}}
 if(cloudStore){
  window.addEventListener('beforeunload',e=>{if(cloudStore.pending){e.preventDefault();e.returnValue='';}});
@@ -123,7 +134,30 @@ if(cloudStore){
  });
  document.addEventListener('submit',async e=>{if(!e.target.matches('[data-cloud-password]'))return;e.preventDefault();e.stopImmediatePropagation();try{const result=await cloudApi('password',{data:Object.fromEntries(new FormData(e.target))});setCsrf(result.csrf);e.target.reset();toast('パスワードを変更しました。他の端末は再ログインが必要です。');}catch(err){toast(err.message);}},true);
 }
-function rebuild(){memoryData={...memoryBase,records:memoryBase.records.map(r=>withCandidates(r,{...candidateCatalog,...state.subAbilityCandidates}))};seedBaseDefinitions(state,builtinBase);seedGameBuildingEffects(state,gameMasters);seedGameResearch(state,gameMasters,builtinBase.researchSpecs);normalizeAbilityState(state);records=[...catalog.records.map(r=>enrichFromSource(withGameEquipment(withBuiltinRecord({...r,...mechanics.additions[r.id]},builtinBase),gameMasters),gameEquipmentOverride(r.id,{...builtinBase.recordOverrides?.[r.id],...state.overrides[r.id]},gameMasters),sourceById.get(r.id))),...state.custom].map(r=>{const result=withGameHero(r,gameHeroes,state.overrides[r.id]);const portrait=gameImages.heroes[r.id]||gameImages.equipment[r.id];return portrait&&!(state.overrides[r.id]?.commonRevision===result.commonRevision&&state.overrides[r.id]?.portrait?.startsWith('data:'))?{...result,portrait}:result;}).map(r=>withCandidates(normalizeAbilityRecord(r),{...candidateCatalog,...state.subAbilityCandidates}));}
+function rebuild(){
+ const candidates={...candidateCatalog,...state.subAbilityCandidates};
+ memoryData={...memoryBase,records:memoryBase.records.map(r=>withCandidates(r,candidates))};
+ seedBaseDefinitions(state,builtinBase);
+ seedGameBuildingEffects(state,gameMasters);
+ seedGameResearch(state,gameMasters,builtinBase.researchSpecs);
+ normalizeAbilityState(state);
+
+ const commonRecords=catalog.records.map(record=>{
+  const {id}=record;
+  const base=withBuiltinRecord({...record,...mechanics.additions[id]},builtinBase);
+  const override={...builtinBase.recordOverrides?.[id],...state.overrides[id]};
+  return {...withGameEquipment(base,gameMasters),...gameEquipmentOverride(id,override,gameMasters)};
+ });
+ records=[...commonRecords,...state.custom].map(record=>{
+  const override=state.overrides[record.id];
+  const hero=withGameHero(record,gameHeroes,override);
+  const portrait=gameImages.heroes[record.id]||gameImages.equipment[record.id];
+  const customPortrait=override?.commonRevision===hero.commonRevision&&override?.portrait?.startsWith('data:');
+  const result=portrait&&!customPortrait?{...hero,portrait}:hero;
+  return withCandidates(normalizeAbilityRecord(result),candidates);
+ });
+}
+
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
 function options(items,current='',blank='すべて'){return `<option value="">${blank}</option>`+items.map(x=>`<option value="${esc(x)}" ${current===x?'selected':''}>${esc(x)}</option>`).join('');}
 function navigate(r){location.hash=r;}
@@ -142,13 +176,21 @@ function shell(top=window.scrollY){const sidebarTop=$('.sidebar')?.scrollTop||0,
  $('.sidebar').scrollTop=sidebarTop;$('#app-navigation').scrollTop=navTop;
  window.scrollTo({top,behavior:'instant'});
 }
-function home(){return dashboard({records,state,nodes:mechanics.research,memories:memoryData.records,esc,icon,progressRow});}
+function renderHome(content){
+ const weaponSeries=recentEquipmentSeries(records);
+ content.innerHTML=dashboard({records,state,nodes:mechanics.research,memories:memoryData.records,esc,icon,progressRow,weaponSeries});
+ mountEquipmentRoadmap(content,weaponSeries,esc);
+}
 function isTraining(p){return p?.skills?Object.keys(SKILLS).some(k=>(p.targetSkills?.[k]||0)>(p.skills[k]||0)):false;}
 function progressRow(r){const p=state.progress[r.id]||{};return `<div class="progress-row">${domain.portrait(r)}<div class="grow"><b>${esc(r.name)}</b><small>${domain.summary(p,r)}</small></div><button class="small" data-action="progress-edit" data-id="${r.id}">記録する</button></div>`;}
 function library(){const isEquip=route==='equipment';const all=records.filter(r=>r.kind===route);
- return header(KINDS[route]+(isEquip?'ライブラリ':'図鑑'),isEquip?'固有メイン効果、グレードごとの成長、サブアビリティの抽選候補を管理。':'初期レア度・属性・兵種・チャージ効果・育成状況から探す。',`<button data-action="record-add" class="primary">${icon('plus')} ${KINDS[route]}を追加</button>`,'DATABASE')+`<div class="toolbar"><label class="searchbox">${icon('search')}<input id="search" aria-label="名称やスキルで検索" placeholder="名称・スキル・効果を検索" value="${esc(query)}"></label>${isEquip?`<select id="troop" aria-label="装備部位で絞り込み">${options([...new Set(all.map(r=>r.slot).filter(Boolean))],troop,'すべての部位')}</select>`:''}<label class="check"><input class="checkbox" type="checkbox" id="only-favorite" ${onlyFavorite?'checked':''}>お気に入り</label><button data-action="clear">条件をクリア</button></div>${isEquip?'':`<details class="ember-filter-fold"><summary>フィルタ <span data-filter-summary>${characterFilters.rarity?esc(characterFilters.rarity)+'スタート · ':''}条件を展開・折りたたみ</span></summary>${characterFilterUI(characterFilters,element,troop)}</details>`}<div id="results"></div>`;
+ return header(KINDS[route]+(isEquip?'ライブラリ':'図鑑'),isEquip?'固有メイン効果、グレードごとの成長、サブアビリティの抽選候補を管理。':'初期レア度・属性・兵種・チャージ効果・育成状況から探す。',`<button data-action="record-add" class="primary">${icon('plus')} ${KINDS[route]}を追加</button>`,'DATABASE')+`<div class="toolbar"><label class="searchbox">${icon('search')}<input id="search" aria-label="名称やスキルで検索" placeholder="名称・スキル・効果を検索" value="${esc(query)}"></label>${isEquip?`<select id="troop" aria-label="装備部位で絞り込み">${options([...new Set(all.map(r=>r.slot).filter(Boolean))],troop,'すべての部位')}</select>`:`<label class="field character-sort">並び順<select id="character-sort"><option value="newest" ${characterSort==='newest'?'selected':''}>最新順（新しい順）</option><option value="oldest" ${characterSort==='oldest'?'selected':''}>実装順（古い順）</option></select></label>`}<label class="check"><input class="checkbox" type="checkbox" id="only-favorite" ${onlyFavorite?'checked':''}>お気に入り</label><button data-action="clear">条件をクリア</button></div>${isEquip?'':`<details class="ember-filter-fold"><summary>フィルタ <span data-filter-summary>${characterFilters.rarity?esc(characterFilters.rarity)+'スタート · ':''}条件を展開・折りたたみ</span></summary>${characterFilterUI(characterFilters,element,troop)}</details>`}<div id="results"></div>`;
 }
-function filtered(){return filterRecords(records,{kind:route,query,element,troop,owned:onlyOwned,progress:state.progress}).filter(r=>(route!=='characters'||matchesCharacter(r,state.progress[r.id],characterFilters))&&(!onlyFavorite||state.favorites.includes(r.id)));}
+function filtered(){
+ const matches=filterRecords(records,{kind:route,query,element,troop,owned:onlyOwned,progress:state.progress})
+  .filter(r=>(route!=='characters'||matchesCharacter(r,state.progress[r.id],characterFilters))&&(!onlyFavorite||state.favorites.includes(r.id)));
+ return route==='characters'?sortCharactersByRelease(matches,characterSort):matches;
+}
 function renderResults(){const list=filtered();const totalPages=Math.max(1,Math.ceil(list.length/12));page=Math.min(page,totalPages);const subset=list.slice((page-1)*12,page*12);
  $('#results').innerHTML=`<div class="resultbar"><span><b>${list.length}</b> 件 ${query||element||troop||onlyOwned||onlyFavorite?'<button class="quiet small" data-action="clear">条件をクリア</button>':''}</span><div class="toggle"><button aria-label="カード表示" aria-pressed="${view==='cards'}" class="${view==='cards'?'selected':''}" data-action="view" data-view="cards">${icon('grid')}</button><button aria-label="一覧表示" aria-pressed="${view==='table'}" class="${view==='table'?'selected':''}" data-action="view" data-view="table">${icon('list')}</button></div></div>${!list.length?`<section class="panel">${empty('一致するデータがありません','検索する言葉や絞り込み条件を変えてください。')}</section>`:view==='cards'?`<div class="card-grid ${route==='characters'?'ember-grid':''}">${subset.map(recordCard).join('')}</div>`:`<div class="table-wrap"><table><thead><tr><th>比較</th><th>名称</th><th>分類</th><th>効果</th><th>詳細</th></tr></thead><tbody>${subset.map(r=>`<tr><td><input type="checkbox" class="checkbox compare-check" data-id="${r.id}" aria-label="${esc(r.name)}を比較" ${selected.includes(r.id)?'checked':''}></td><td class="row-name">${esc(r.name)}</td><td>${r.kind==='characters'?gameIcon(r.element,esc)+' '+gameIcon(r.troop,esc):esc(r.slot)}</td><td>${esc(r.ability||r.effect)} ${esc(r.maximum||'')}</td><td><button class="small" data-action="detail" data-id="${r.id}">詳細</button></td></tr>`).join('')}</tbody></table></div>`}<div class="pager"><button class="small" data-action="page" data-delta="-1" ${page===1?'disabled':''}>← 前へ</button><span>${page} / ${totalPages}</span><button class="small" data-action="page" data-delta="1" ${page===totalPages?'disabled':''}>次へ →</button></div><div id="compare-tray"></div>`;renderTray();
 }
@@ -156,7 +198,7 @@ function recordCard(r){if(r.kind==='characters')return domain.card(r,{favorite:s
 function renderTray(){const el=$('#compare-tray');if(!el)return;el.innerHTML=selected.length?`<div class="compare-bar"><span>${selected.length} / 3 件を比較に追加</span><div class="actions"><button class="quiet small" data-action="compare-clear">クリア</button><button class="small" data-action="compare" ${selected.length<2?'disabled':''}>並べて比較する →</button></div></div>`:'';}
 const fields={characters:{rarity:'レア度',troop:'兵種',element:'属性',charge:'チャージスキル',active:'アクティブスキル',trigger1:'トリガー1',trigger2:'トリガー2',trigger3:'トリガー3',ability:'コアアビリティ',maximum:'コアアビ最大値',release:'入手・収録メモ',note:'補足'},equipment:{slot:'装備部位',note:'補足'},abilities:{character:'エンバース名',rarity:'レア度',troop:'兵種',element:'属性',ability:'アビリティ効果',maximum:'最大値'}};
 function modal(title,body,wide=false,{preserveScroll=false}={}){const d=$('#dialog'),keep=preserveScroll&&d.open,top=keep?d.scrollTop:0,pageTop=window.scrollY,focusName=keep&&d.contains(document.activeElement)?document.activeElement.getAttribute('name'):null;if(d.open&&!keep)d.close();d.classList.toggle('wide-dialog',wide);d.innerHTML=`<div class="dialog-head"><h2>${title}</h2><button data-action="close" aria-label="閉じる">${icon('close')}</button></div>${body}`;if(!keep)d.showModal();if(focusName)[...d.querySelectorAll('[name]')].find(el=>el.getAttribute('name')===focusName)?.focus({preventScroll:true});d.scrollTop=top;if(keep)window.scrollTo({top:pageTop,behavior:'instant'});}
-function details(id,grade=1){const r=records.find(r=>r.id===id);if(!r)return;if(r.kind==='equipment'){modal('装備',equipmentDetail(r,esc,inventory.summary,grade),true);return;}if(r.kind==='characters'){modal('エンバース',domain.detail(r),true);return;}modal(KINDS[r.kind]+'の詳細',`<div class="detail-head"><span class="element-art element-${esc(r.element||'')}">${r.element?gameIcon(r.element,esc):icon(r.kind)}</span><div><span class="stars">${esc(r.rarity||(r.kind==='equipment'?'EQUIPMENT':'CORE ABILITY'))}</span><h2>${esc(r.name)}</h2></div></div>${domain.detail(r)}<dl class="detail-grid">${Object.entries(fields[r.kind]).map(([k,label])=>`<dt>${label}</dt><dd>${['troop','element'].includes(k)?gameIcon(r[k],esc):esc(r[k]??'')||'未登録'}</dd>`).join('')}</dl>${r.training?`<div class="notice"><b>元シートの育成メモ</b><p>優先順：${esc(r.training.order)}</p>${esc(r.training.note)}<p class="hint">提供者の攻略メモです。現在の環境での推奨を保証するものではありません。</p></div>`:''}<p class="hint">${r.source?`出典：${esc(r.source.sheet)}・${r.source.row}${r.source.sheet==='プレイ動画'?'秒':'行目'}`:'この端末で追加したデータ'}${state.overrides[r.id]?' ／ ローカル編集あり':''}</p><div class="form-actions"><button data-action="record-edit" data-id="${id}">${icon('edit')} データを編集</button>${r.kind==='characters'||r.kind==='equipment'?`<button class="primary" data-action="progress-edit" data-id="${id}">${icon('progress')} 所持・育成を記録</button>`:''}</div>`);}
+function details(id,grade=1,characterTab){const r=records.find(r=>r.id===id);if(!r)return;if(r.kind==='equipment'){modal('装備',equipmentDetail(r,esc,inventory.summary,grade),true);return;}if(r.kind==='characters'){modal('エンバース',domain.detail(r,characterTab),true);return;}modal(KINDS[r.kind]+'の詳細',`<div class="detail-head"><span class="element-art element-${esc(r.element||'')}">${r.element?gameIcon(r.element,esc):icon(r.kind)}</span><div><span class="stars">${esc(r.rarity||(r.kind==='equipment'?'EQUIPMENT':'CORE ABILITY'))}</span><h2>${esc(r.name)}</h2></div></div>${domain.detail(r)}<dl class="detail-grid">${Object.entries(fields[r.kind]).map(([k,label])=>`<dt>${label}</dt><dd>${['troop','element'].includes(k)?gameIcon(r[k],esc):esc(r[k]??'')||'未登録'}</dd>`).join('')}</dl>${r.training?`<div class="notice"><b>元シートの育成メモ</b><p>優先順：${esc(r.training.order)}</p>${esc(r.training.note)}<p class="hint">提供者の攻略メモです。現在の環境での推奨を保証するものではありません。</p></div>`:''}<p class="hint">${r.source?`出典：${esc(r.source.sheet)}・${r.source.row}${r.source.sheet==='プレイ動画'?'秒':'行目'}`:'この端末で追加したデータ'}${state.overrides[r.id]?' ／ ローカル編集あり':''}</p><div class="form-actions"><button data-action="record-edit" data-id="${id}">${icon('edit')} データを編集</button>${r.kind==='characters'||r.kind==='equipment'?`<button class="primary" data-action="progress-edit" data-id="${id}">${icon('progress')} 所持・育成を記録</button>`:''}</div>`);}
 function compare(){const rs=selected.map(id=>records.find(r=>r.id===id)).filter(Boolean);const kind=rs[0]?.kind;if(!kind)return;modal('データを並べて比較',`<div class="table-wrap"><table><thead><tr><th>項目</th>${rs.map(r=>`<th>${esc(r.name)}</th>`).join('')}</tr></thead><tbody>${Object.entries(fields[kind]).map(([k,l])=>`<tr><th>${l}</th>${rs.map(r=>`<td>${esc(r[k]??'')||'未登録'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">収録済みの共通データを表示しています。スキルの発動条件・対象も確認してください。</p>`,true);}
 function progressPage(){return partyUI.page();}
 function progressForm(id){if(records.find(r=>r.id===id)?.kind==='equipment'){inventory.edit(id);return;}const r=records.find(r=>r.id===id),p=state.progress[id]||{owned:false,level:0,target:0,note:''},eq=r.kind==='equipment';modal('所持・育成を記録',`<h3>${esc(r.name)}</h3><form id="progress-form" data-id="${id}"><div class="form-grid"><label class="field full check"><span><input name="owned" type="checkbox" class="checkbox" ${p.owned?'checked':''}> 所持している</span></label>${eq?`<label class="field">現在グレード<input name="level" type="number" min="0" max="6" step="1" value="${p.level}" required></label><label class="field">目標グレード<input name="target" type="number" min="0" max="6" step="1" value="${p.target}" required></label>`:`<label class="field">エンバースLv（0＝未登録）<input name="level" type="number" min="0" max="100" step="1" value="${p.level}" required></label><input type="hidden" name="target" value="${p.target}">${domain.progressFields(r,p)}`}<label class="field full">自分用メモ<textarea name="note" maxlength="1000">${esc(p.note||'')}</textarea><small>メモは同盟向け共有に含みません。</small></label></div><div class="form-actions"><button type="button" data-action="close">キャンセル</button><button class="primary">記録を保存</button></div></form>`,!eq);}
@@ -167,7 +209,7 @@ function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{
 function currentShare(includeParties=false){return buildShare(state.profile,state.progress,records,state.research||{},state.buildingProgress||{},{memoryInventory:state.memoryInventory||{},...(includeParties?{savedParties:state.savedParties||[]}:{})});}
 function sharePreview(){const payload=currentShare();modal('共有する内容の確認',`<p><b>${esc(state.profile.name)}</b> ／ ${esc(state.profile.alliance||'同盟名なし')}</p><p>所持状況・スキル・目標 ${payload.items.length} 件、研究 ${Object.keys(payload.research||{}).length} 件、施設 ${Object.values(payload.buildingProgress||{}).flat().filter(n=>n>0).length} 棟、メモリ ${Object.values(payload.memoryInventory||{}).reduce((n,a)=>n+a.length,0)}個を書き出します。</p><label class="check"><input type="checkbox" id="share-parties">保存編成 ${state.savedParties?.length||0}件も共有する（編成名・条件・保存時の数値を含む）</label><div class="notice">自分用メモ、メモリの呼び名、お気に入り、編集した攻略データは含まれません。記録はファイルの書き出し時点の内容です。</div><div class="form-actions"><button data-action="close">戻る</button><button class="primary" data-action="download-share">${icon('download')} ファイルを書き出す</button></div>`);}
 function memberDetail(id){const m=state.members.find(m=>m.profile.id===id);if(!m)return;modal(esc(m.profile.name)+'の育成記録',`<p class="hint">${new Date(m.exportedAt).toLocaleString('ja-JP')} 時点 ／ 研究 ${Object.keys(m.research||{}).length} 件</p>${m.research?`<details><summary>研究の進捗を見る</summary>${Object.entries(m.research).map(([id,lv])=>`<p>${esc(mechanics.research.find(n=>n.id===id)?.name||id)}：Lv.${lv}</p>`).join('')}</details>`:''}<div class="table-wrap"><table><thead><tr><th>名称</th><th>所持</th><th>現在</th><th>目標</th></tr></thead><tbody>${m.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.kind==='equipment'?equipmentCopies(i).length+'個':i.owned?'所持':'未所持'}</td><td>${i.kind==='characters'?domain.summary(i):(i.instances?i.instances.map((x,n)=>`${n+1}個目 G${x.grade||'—'}：${x.subAbilities.filter(Boolean).map(a=>esc(a.name)+' '+a.value+'%').join(' / ')||'サブ未登録'}`).join('<br>'):(i.level||'—'))}</td><td>${i.kind==='characters'?(i.targetSkills?Object.entries(SKILLS).map(([k,v])=>v.label+':'+(i.targetSkills[k]||'—')).join(' / '):'未登録'):(i.target||'—')}</td></tr>`).join('')}</tbody></table></div>${memberExtras(m,records,memoryData.records,buildingData.buildings,esc)}`,true);}
-async function pickJson(callback){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>8e6)throw Error('ファイルは8MB以下にしてください。');callback(JSON.parse(await f.text()));}catch(e){toast(e.message||'ファイルを読み込めませんでした。');}finally{input.remove();}};input.click();}
+async function pickJson(callback){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>8e6)throw Error('ファイルは8MB以下にしてください。');await callback(JSON.parse(await f.text()));}catch(e){toast(e.message||'ファイルを読み込めませんでした。');}finally{input.remove();}};input.click();}
 let pending=null;
 function importShare(){pickJson(v=>{const p=validateShare(v);if(p.profile.id===state.profile.id)throw Error('自分の記録です。端末移行は「記録とバックアップ」の復元を使用してください。');const existing=state.members.find(m=>m.profile.id===p.profile.id);if(existing&&Date.parse(existing.exportedAt)>=Date.parse(p.exportedAt))throw Error('同じ日時または古い記録です。新しいファイルを取り込んでください。');pending=p;modal('仲間の記録を取り込む',`<p><b>${esc(p.profile.name)}</b> ／ ${esc(p.profile.alliance||'同盟名なし')}</p><p>${p.items.length} 件・${new Date(p.exportedAt).toLocaleString('ja-JP')} 時点</p><div class="notice">${existing?'このプレイヤーの以前の共有記録を置き換えます。':'同盟ルームに、このプレイヤーの記録を追加します。'} 自分の育成記録は変更しません。</div><div class="form-actions"><button data-action="close">キャンセル</button><button class="primary" data-action="confirm-share">取り込む</button></div>`);});}
 function dataPage(){return personalDataPage({state,esc,origin:location.origin,cloud:!!cloudStore});}
@@ -176,24 +218,101 @@ function recordForm(id){const r=records.find(r=>r.id===id);const kind=r?.kind||(
 function recordFields(kind,r={}){r=r||{};return Object.entries(fields[kind]).map(([k,label])=>{const items=k==='element'?['水','火','雷','風','土','光','闇']:k==='troop'?['歩兵','騎兵','弓兵','統率']:k==='rarity'?['☆5','☆4','☆3']:k==='slot'?['武器','頭部','身体','脚部','装飾']:null;return `<label class="field ${['note','effect'].includes(k)?'full':''}">${label}${items?`<select name="${k}">${options(items,r[k]||'','未登録')}</select>`:`<input name="${k}" maxlength="4000" value="${esc(r[k]||'')}">`}</label>`;}).join('');}
 function importCatalog(){pickJson(v=>{if(v?.type!=='ember-atlas-catalog'||v.version!==1||!Array.isArray(v.records)||v.records.length>5000)throw Error('攻略データJSONの形式が違います。');const rs=v.records.map(validateRecord);const ids=new Set();for(const r of rs){if(!r.id)r.id='custom-'+uid();if(ids.has(r.id))throw Error('同じIDが複数含まれています。');ids.add(r.id);const old=records.find(x=>x.id===r.id);if(old&&old.kind!==r.kind)throw Error('同じIDで種類を変更することはできません。');}pending=rs;const updated=rs.filter(r=>records.some(x=>x.id===r.id)).length;modal('攻略データの取り込み確認',`<p>追加 <b>${rs.length-updated}</b> 件 ／ 更新 <b>${updated}</b> 件</p><div class="change-preview">${rs.slice(0,30).map(r=>`<p>${esc(KINDS[r.kind])}：${esc(r.name)}</p>`).join('')}</div><p class="hint">更新は同じIDのデータに反映されます。育成記録は保持されます。</p><div class="form-actions"><button data-action="close">キャンセル</button><button class="primary" data-action="confirm-catalog">取り込む</button></div>`);});}
 function upsert(r){const base=catalog.records.some(x=>x.id===r.id),custom=state.custom.findIndex(x=>x.id===r.id);if(base)state.overrides[r.id]=r;else if(custom>=0)state.custom[custom]=r;else state.custom.push(r);}
-async function sourcesPage(){if(!sheetData){$('#content').innerHTML=header('元シートを調べる','シートを読み込んでいます…');try{const response=await fetch('data/sheets.json');if(!response.ok)throw Error();sheetData=await response.json();}catch{$('#content').innerHTML=empty('シートを読み込めませんでした','ページを再読み込みしてください。');return;}}
- if(route!=='sources')return;
+function sourcesPage(){
  $('#content').innerHTML=header('元シートを調べる','研究・建設・報酬・攻略メモを、Excelのセル位置付きで参照。','','SOURCE LIBRARY')+`<div class="notice">保存されている値の参照です。Excelの図・結合セルの見た目や、入力に応じた再計算は再現していません。</div><div class="source-controls"><label class="field">シート<select id="sheet-select">${catalog.manifest.sheets.map(s=>`<option ${s.name===activeSheet?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label><label class="field">シート内を検索<input id="sheet-search" placeholder="名称・効果・項目名を検索" value="${esc(sheetQuery)}"></label></div><div id="sheet-results"></div>`;renderSheet();}
 function renderSheet(){const rows=sheetData[activeSheet].filter(r=>normalize(Object.values(r.cells).join(' ')).includes(normalize(sheetQuery)));const pages=Math.max(1,Math.ceil(rows.length/15));sheetPage=Math.min(sheetPage,pages);$('#sheet-results').innerHTML=`<div class="resultbar"><span>${rows.length} 行</span><span>${esc(activeSheet)}</span></div>${rows.slice((sheetPage-1)*15,sheetPage*15).map(r=>`<section class="sheet-row"><h3 class="hint">${r.row} 行目</h3><div class="cell-grid">${Object.entries(r.cells).map(([c,v])=>`<div class="cell ${String(v).startsWith('#')?'error':''}"><b>${c}${r.row}</b>${esc(v)}</div>`).join('')}</div></section>`).join('')||empty('一致する行がありません','検索する言葉を変えてください。')}<div class="pager"><button data-action="sheet-page" data-delta="-1" ${sheetPage===1?'disabled':''}>← 前へ</button><span>${sheetPage} / ${pages}</span><button data-action="sheet-page" data-delta="1" ${sheetPage===pages?'disabled':''}>次へ →</button></div>`;}
-function restore(){pickJson(v=>{if(v?.type!=='ember-atlas-backup'||v.version!==1||!v.state)throw Error('バックアップファイルの形式が違います。');const s=v.state;
+function restore(){pickJson(async v=>{if(v?.type!=='ember-atlas-backup'||v.version!==1||!v.state)throw Error('バックアップファイルの形式が違います。');
+ await buildingPageData.load();const s=v.state;
  validateShare({type:'ember-atlas-progress',version:1,profile:s.profile,items:[],exportedAt:v.exportedAt});
  if(!Array.isArray(s.custom)||!Array.isArray(s.members)||!Array.isArray(s.favorites)||!s.overrides||!s.progress||s.custom.length>5000||s.members.length>100)throw Error('バックアップの内容が不正です。');
  const custom=s.custom.map(validateRecord),overrides={};for(const [id,r] of Object.entries(s.overrides)){if(id!==r.id||!catalog.records.some(x=>x.id===id&&x.kind===r.kind))throw Error('編集データIDが一致しません。');overrides[id]=validateRecord(r);}
  const all=[...catalog.records.map(r=>({...r,...mechanics.additions[r.id],...overrides[r.id]})),...custom],allIds=new Set(all.map(r=>r.id));if(allIds.size!==all.length||custom.some(r=>!r.id))throw Error('データIDが重複または不足しています。');
  const progress={};for(const [id,p] of Object.entries(s.progress)){const rec=all.find(r=>r.id===id);if(!rec||!p||typeof p.owned!=='boolean'||!Number.isInteger(p.level)||!Number.isInteger(p.target)||p.level<0||p.target<0||p.level>(rec.kind==='equipment'?6:100)||p.target>(rec.kind==='equipment'?6:100)||typeof p.note!=='string'||p.note.length>1000)throw Error('育成記録が不正です。');progress[id]={...(p.instances!==undefined?{instances:validateCopies(p.instances,rec)}:{}),...(p.skills?{skills:skillLevels(p.skills)}:{}),...(p.targetSkills?{targetSkills:skillLevels(p.targetSkills)}:{}),owned:p.owned,level:p.level,target:p.target,note:p.note,updatedAt:String(p.updatedAt||'')};}
  if(s.favorites.some(id=>!allIds.has(id)))throw Error('お気に入りに未登録のIDがあります。');const members=s.members.map(validateShare);if(new Set(members.map(m=>m.profile.id)).size!==members.length)throw Error('同盟員の記録が重複しています。');const accounts=validateAccounts(s.accounts||[],all,s.profile.id);pending={version:1,subAbilityCandidates:validateCandidateCatalog(s.subAbilityCandidates||{},[...all,...memoryData.records]),consumableStock:validateConsumableStock(s.consumableStock||{}),activeResearch:validateResearchActivity(s.activeResearch,mechanics.research),savedParties:validateParties(s.savedParties||[]),memoryInventory:validateMemoryInventory(s.memoryInventory||{},memoryData.records),profile:s.profile,custom,overrides,progress:normalizeEquipmentProgress(progress,all),favorites:s.favorites,members,research:validateResearch(s.research||{}),patterns:validatePatterns(s.patterns||[]),foundations:validateFoundation(s.foundations||[]),equipmentPatterns:validateEquipmentPatterns(s.equipmentPatterns||[]),buildingProgress:validateBuildingProgress(s.buildingProgress||{}),buildingEffects:validateBuildingEffects(s.buildingEffects||{}),buildingRules:validateBuildingRules(s.buildingRules||{},buildingData.buildings),abilityUser:validateAbilityUser(s.abilityUser||{}),researchSpecs:validateResearchSpecs(s.researchSpecs||{},mechanics.research),researchPlan:s.researchPlan?validatePlan(s.researchPlan,mechanics.research):null,accounts};modal('バックアップを復元',`<p>${esc(s.profile.name)}の記録を復元します。</p><div class="notice">現在の端末の記録を置き換えます。復元前の状態も自動でバックアップファイルに書き出します。</div><div class="form-actions"><button data-action="close">キャンセル</button><button class="primary" data-action="confirm-restore">現在の記録を保存して復元</button></div>`);});}
-function renderPage(){route=workspaceRoute(route,isAdminWorkspace);if(accessSession.guest&&route==='alliance'){$('#content').innerHTML='<section class="panel"><h1>同盟ルームはログイン後に利用できます</h1><p>閲覧モードでは攻略データと計算機能をご利用ください。</p><a href="./cloud-login.html">ログインへ</a></section>';return;}if(route==='alliance'&&cloudRoom){$('#content').innerHTML=cloudRoom.page();return;}if(route==='guide'){$('#content').innerHTML=tutorial.page();return;}if(route==='admin'){$('#content').innerHTML=admin();return;}$('.main').dataset.scene=['home','alliance','data'].includes(route)?'arca':route==='characters'?'ensemble':route==='raids'?'confrontation':['construction','baseAbilities','gather'].includes(route)?'city':['foundation','progress'].includes(route)?'embers':'battlefield';if(route==='memories'){$('#content').innerHTML=memoryUI.page();return;}if(route==='consumables'){$('#content').innerHTML=consumableUI.page();return;}if(route==='gather'){$('#content').innerHTML=gatherUI.page();return;}if(route==='loot'){$('#content').innerHTML=lootUI.page();return;}if(route==='attack'){$('#content').innerHTML=attackUI.page();return;}if(route==='ember-sources'){$('#content').innerHTML=sourceUI.page();}else if(route==='raids'){$('#content').innerHTML=raidPage(records,esc);}else if(route==='baseAbilities'){$('#content').innerHTML=abilityUI.page();}else if(route==='construction'){$('#content').innerHTML=construction.page();}else if(route==='equipment'||route.startsWith('equipment-')){$('#content').innerHTML=equipment.page(route);}else if(route==='foundation'){$('#content').innerHTML=foundation.page();}else if(route==='abilities'){$('#content').innerHTML=domain.corePage();}else if(route==='research'){$('#content').innerHTML=researchUI.page();}else if(route in KINDS){$('#content').innerHTML=library();renderResults();}else if(route==='sources')sourcesPage();else $('#content').innerHTML=({home,progress:progressPage,alliance:alliancePage,data:dataPage}[route]||home)();}
+const buildingPageData=lazyPageData(async()=>{
+ const data=await fetchAppData('buildings');
+ data.buildings=expandAltarBuildings(data.buildings);
+ applyGameBuildings(data,gameMasters,gameImages);
+ buildingData=data;
+});
+const simulationPageData=lazyPageData(async()=>{simulationData=await fetchAppData('game-simulation');});
+const sheetPageData=lazyPageData(async()=>{sheetData=await fetchAppData('sheets');});
+const emberSourcePageData=lazyPageData(async()=>{
+ const {loadKamigame,createKamigameUI}=await import('./kamigame-ui.js');
+ const data=await loadKamigame();
+ if(data.error)throw Error(data.error);
+ sourceUI=createKamigameUI({esc,modal,toast,save,data,state:()=>state});
+});
+const dataForRoute=new Map([
+ ['construction',[buildingPageData]],
+ ['gather',[buildingPageData,simulationPageData]],
+ ['loot',[buildingPageData,simulationPageData]],
+ ['attack',[buildingPageData,simulationPageData]],
+ ['sources',[sheetPageData]],
+ ['ember-sources',[emberSourcePageData]]
+]);
+
+function hasPageData(content){
+ const required=dataForRoute.get(route)?.filter(entry=>!entry.ready)||[];
+ if(!required.length)return true;
+
+ const requested=route;
+ content.innerHTML='<p class="loading" role="status">'+esc(labels[route])+'のデータを読み込んでいます…</p>';
+ Promise.all(required.map(entry=>entry.load())).then(()=>{
+  if(content.isConnected&&route===requested)renderPage();
+ }).catch(error=>{
+  console.error('Page data failed',requested,error);
+  if(content.isConnected&&route===requested){
+   content.innerHTML='<section class="panel"><p role="alert">このページのデータを読み込めませんでした。</p>'+
+    '<button type="button" data-action="retry-page-data">読み込みを再試行</button></section>';
+  }
+ });
+ return false;
+}
+
+function renderPage(){
+ route=workspaceRoute(route,isAdminWorkspace);
+ const content=$('#content');
+ if(!hasPageData(content))return;
+ if(accessSession.guest&&route==='alliance'){
+  content.innerHTML='<section class="panel"><h1>同盟ルームはログイン後に利用できます</h1><p>閲覧モードでは攻略データと計算機能をご利用ください。</p><a href="./cloud-login.html">ログインへ</a></section>';
+  return;
+ }
+ if(route==='alliance'&&cloudRoom){content.innerHTML=cloudRoom.page();return;}
+ if(route==='guide'){content.innerHTML=tutorial.page();return;}
+ if(route==='admin'){content.innerHTML=admin();return;}
+ $('.main').dataset.scene=['home','alliance','data'].includes(route)?'arca':route==='characters'?'ensemble':route==='raids'?'confrontation':['construction','baseAbilities','gather'].includes(route)?'city':['foundation','progress'].includes(route)?'embers':'battlefield';
+ switch(route){
+  case 'memories':content.innerHTML=memoryUI.page();break;
+  case 'consumables':content.innerHTML=consumableUI.page();break;
+  case 'gather':content.innerHTML=gatherUI.page();break;
+  case 'loot':content.innerHTML=lootUI.page();break;
+  case 'attack':content.innerHTML=attackUI.page();break;
+  case 'ember-sources':content.innerHTML=sourceUI.page();break;
+  case 'raids':content.innerHTML=raidPage(records,esc);break;
+  case 'baseAbilities':content.innerHTML=abilityUI.page();break;
+  case 'construction':content.innerHTML=construction.page();break;
+  case 'foundation':content.innerHTML=foundation.page();break;
+  case 'abilities':content.innerHTML=domain.corePage();break;
+  case 'research':content.innerHTML=researchUI.page();break;
+  case 'sources':sourcesPage();break;
+  case 'progress':content.innerHTML=progressPage();break;
+  case 'alliance':content.innerHTML=alliancePage();break;
+  case 'data':content.innerHTML=dataPage();break;
+  case 'characters':content.innerHTML=library();renderResults();break;
+  default:
+   if(route==='equipment'||route.startsWith('equipment-'))content.innerHTML=equipment.page(route);
+   else renderHome(content);
+ }
+}
+
 document.addEventListener('click',e=>{const menu=e.target.closest('[data-menu-toggle]');if(menu){const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'閉じる':'メニュー';$('.sidebar').classList.toggle('menu-open',open);return;}const button=e.target.closest('[data-nav-toggle]');if(!button)return;const key=button.dataset.navToggle,open=button.getAttribute('aria-expanded')!=='true';navigationOpen[key]=open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',labels[key]+'の下位メニューを'+(open?'折り畳む':'展開する'));document.getElementById(button.getAttribute('aria-controls')).hidden=!open;try{localStorage.setItem(navigationKey,JSON.stringify(navigationOpen));}catch{toast('開閉状態はこの画面でのみ保持されます。');}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-character-filter]');if(!b)return;const key=b.dataset.characterFilter,value=b.dataset.value;if(key==='element')element=value;else if(key==='troop')troop=value;else if(key.startsWith('skill-'))characterFilters.skills[key.slice(6)]=value;else characterFilters[key]=value;page=1;const group=b.closest('fieldset');group.querySelectorAll('button').forEach(x=>{const active=x===b;x.setAttribute('aria-pressed',String(active));x.classList.toggle('selected',active);});renderResults();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;try{switch(b.dataset.action){
+ case 'retry-page-data':renderPage();break;
  case 'utility-open':$('#dialog').close();break;case 'raid-index':$('#dialog').close();break;case 'navigate':navigate(b.dataset.route);break;case 'close':$('#dialog').close();break;case 'profile':profileForm();break;
  case 'official-roadmap':modal(OFFICIAL_ROADMAP.title,roadmapDialog(esc),true);break;
- case 'detail':details(id,Number(b.dataset.grade)||1);break;case 'progress-edit':progressForm(id);break;case 'record-add':recordForm();break;case 'record-edit':recordForm(id);break;
+ case 'detail':details(id,Number(b.dataset.grade)||1,b.dataset.characterTab);break;case 'progress-edit':progressForm(id);break;case 'record-add':recordForm();break;case 'record-edit':recordForm(id);break;
  case 'reset-source-values':{
   const r=records.find(x=>x.id===id);if(!r?.siteEvidence)break;
   if(state.overrides[id]?.skills!==undefined||state.overrides[id]?.coreEffects!==undefined){
@@ -217,15 +336,64 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
  case 'sheet-page':sheetPage+=Number(b.dataset.delta);renderSheet();break;
  }}catch(err){toast(err.message||'処理できませんでした。');}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;page=1;renderResults();}if(e.target.id==='sheet-search'){sheetQuery=e.target.value;sheetPage=1;renderSheet();}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='element'){element=t.value;page=1;renderResults();}if(t.id==='troop'){troop=t.value;page=1;renderResults();}if(t.id==='only-owned'){onlyOwned=t.checked;page=1;renderResults();}if(t.id==='only-favorite'){onlyFavorite=t.checked;page=1;renderResults();}if(t.classList.contains('compare-check')){if(t.checked){if(selected.length>=3){t.checked=false;toast('比較できるのは3件までです。');return;}selected.push(t.dataset.id);}else selected=selected.filter(id=>id!==t.dataset.id);renderTray();}if(t.id==='sheet-select'){activeSheet=t.value;sheetPage=1;renderSheet();}if(t.id==='record-kind')$('#record-fields').innerHTML=recordFields(t.value);});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='character-sort'){characterSort=t.value;page=1;renderResults();}if(t.id==='element'){element=t.value;page=1;renderResults();}if(t.id==='troop'){troop=t.value;page=1;renderResults();}if(t.id==='only-owned'){onlyOwned=t.checked;page=1;renderResults();}if(t.id==='only-favorite'){onlyFavorite=t.checked;page=1;renderResults();}if(t.classList.contains('compare-check')){if(t.checked){if(selected.length>=3){t.checked=false;toast('比較できるのは3件までです。');return;}selected.push(t.dataset.id);}else selected=selected.filter(id=>id!==t.dataset.id);renderTray();}if(t.id==='sheet-select'){activeSheet=t.value;sheetPage=1;renderSheet();}if(t.id==='record-kind')$('#record-fields').innerHTML=recordFields(t.value);});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));try{
  if(f.id==='profile-form'){if(!d.name.trim())throw Error('プレイヤー名を入力してください。');state.profile={...state.profile,name:d.name.trim(),alliance:d.alliance.trim()};save();$('#dialog').close();shell();toast('プレイヤー情報を保存しました');}
  if(f.id==='progress-form'){const r=records.find(r=>r.id===f.dataset.id),max=r.kind==='equipment'?6:100;const level=Number(d.level),target=Number(d.target);if(!Number.isInteger(level)||!Number.isInteger(target)||level<0||target<0||level>max||target>max)throw Error('レベルの入力範囲を確認してください。');const extra=r.kind==='characters'?{skills:skillLevels(Object.fromEntries(Object.keys(SKILLS).map(k=>[k,Number(d['skill-'+k])]))),targetSkills:skillLevels(Object.fromEntries(Object.keys(SKILLS).map(k=>[k,Number(d['target-'+k])])))}:{};state.progress[r.id]={...state.progress[r.id],...extra,owned:d.owned==='on',level,target,note:d.note,updatedAt:new Date().toISOString()};save();renderPage();const savedLabel=f.querySelector('.ember-save span');if(savedLabel)savedLabel.textContent='保存しました。続けて編集できます';toast('育成記録を保存しました');}
  if(f.id==='record-form'){const old=records.find(r=>r.id===f.dataset.id);d.kind=old?.kind||d.kind;d.id=old?.id||'custom-'+uid();if(old?.kind==='characters'&&(d.ability!==old.ability||d.maximum!==old.maximum))d.coreEffects=coreEffects({...d,coreEffects:undefined});const record=validateRecord({...old,...d});if(records.some(r=>r.id!==record.id&&r.kind===record.kind&&normalize(r.name)===normalize(record.name)))throw Error('同じ種類・名称のデータがあります。既存データを編集してください。');upsert(record);save();rebuild();$('#dialog').close();renderPage();toast('攻略データを保存しました');}
  }catch(err){toast(err.message);}});
-window.addEventListener('hashchange',()=>{routeScroll.set(route,window.scrollY);$('#dialog').close();route=workspaceRoute(location.hash.slice(1)||(isAdminWorkspace?'admin':'home'),isAdminWorkspace);if(!labels[route])route='home';resetFilters();shell(routeScroll.get(route)||0);});
-window.addEventListener('storage',e=>{if(!cloudStore&&e.key===STORE_KEY&&e.newValue){try{state=JSON.parse(e.newValue);persistedState=structuredClone(state);rebuild();if(!$('#dialog').open)shell();}catch{toast('別タブの変更を読み込めませんでした。');}}});
-try{const response=await fetch('data/catalog.json');if(!response.ok)throw Error();catalog=await response.json();const baseResponse=await fetch('data/builtin-base.json');if(!baseResponse.ok)throw Error();builtinBase=await baseResponse.json();const extraResponse=await fetch('data/mechanics.json');if(!extraResponse.ok)throw Error();mechanics=await extraResponse.json();mechanics.research=mechanics.research.map(n=>({...n,name:abilityName(n.name)}));const buildingResponse=await fetch('data/buildings.json');if(!buildingResponse.ok)throw Error();buildingData=await buildingResponse.json();buildingData.buildings=expandAltarBuildings(buildingData.buildings);const strategyResponse=await fetch('data/strategy-evidence.json');if(!strategyResponse.ok)throw Error();strategyEvidence=await strategyResponse.json();const masterResponse=await fetch('data/game-masters.json?v=20261128');if(!masterResponse.ok)throw Error();gameMasters=await masterResponse.json();const heroResponse=await fetch("data/game-heroes.json?v=20261128");if(!heroResponse.ok)throw Error();gameHeroes=await heroResponse.json();const memoryResponse=await fetch("data/game-memories.json?v=20261128");if(!memoryResponse.ok)throw Error();memoryBase=await memoryResponse.json();const candidatesResponse=await fetch("data/sub-candidates.json");if(!candidatesResponse.ok)throw Error();candidateCatalog=validateCandidateCatalog((await candidatesResponse.json()).records);const simulationResponse=await fetch("data/game-simulation.json");if(!simulationResponse.ok)throw Error();simulationData=await simulationResponse.json();state.memoryInventory??={};applyGameWorld(mechanics,buildingData,gameMasters,gameImages);catalog.records.push(...gameHeroes.extraRecords,...(gameMasters.extraRecords||[]));strategyEvidence.specs={...strategyEvidence.specs,...gameMasters.researchSpecs};catalog.records.push(...(mechanics.extraRecords||[]));state.research??={};state.accounts??=[];state.patterns??=[];state.foundations??=[];state.equipmentPatterns??=[];state.buildingRules??={};state.abilityUser??={manual:{},extras:[]};state.researchSpecs??={};state.researchPlan??=null;migrateNyxValues(state,sourceDatabase.characters.find(c=>c.name==='ニュクス')?.recordId,localStorage,save);rebuild();route=workspaceRoute(location.hash.slice(1)||(isAdminWorkspace?'admin':'home'),isAdminWorkspace);if(!labels[route])route='home';shell();if(storageFailed)toast('保存データを読み込めませんでした。バックアップから復元できます。');}catch{$('#app').innerHTML='<p class="loading">データベースを読み込めませんでした。アプリを起動し直してください。</p>';}
+function readRoute(){
+ const name=workspaceRoute(location.hash.slice(1)||(isAdminWorkspace?'admin':'home'),isAdminWorkspace);
+ return Object.hasOwn(labels,name)?name:'home';
+}
+window.addEventListener('hashchange',()=>{if(!$('#content'))return;routeScroll.set(route,window.scrollY);$('#dialog').close();route=readRoute();resetFilters();shell(routeScroll.get(route)||0);});
+window.addEventListener('storage',e=>{if(!cloudStore&&e.key===STORE_KEY&&e.newValue){try{state=JSON.parse(e.newValue);persistedState=structuredClone(state);if(catalog){rebuild();if(!$('#dialog').open)shell();}}catch{toast('別タブの変更を読み込めませんでした。');}}});
+async function startApp(){
+ let personalStateError;
+ try{
+  const [data]=await Promise.all([
+   loadCommonData(),
+   loadPersonalState().catch(error=>{personalStateError=error;throw error;})
+  ]);
+  catalog=data.catalog;
+  builtinBase=data['builtin-base'];
+  mechanics=data.mechanics;
+  strategyEvidence=data['strategy-evidence'];
+  gameMasters=data['game-masters'];
+  gameHeroes=data['game-heroes'];
+  memoryBase=data['game-memories'];
+  candidateCatalog=validateCandidateCatalog(data['sub-candidates'].records);
+
+  mechanics.research=mechanics.research.map(n=>({...n,name:abilityName(n.name)}));
+  applyGameResearch(mechanics,gameMasters);
+  strategyEvidence.specs={...strategyEvidence.specs,...gameMasters.researchSpecs};
+  catalog.records.push(...gameHeroes.extraRecords,...(gameMasters.extraRecords||[]),...(mechanics.extraRecords||[]));
+
+  state.memoryInventory??={};
+  state.research??={};
+  state.accounts??=[];
+  state.patterns??=[];
+  state.foundations??=[];
+  state.equipmentPatterns??=[];
+  state.buildingRules??={};
+  state.abilityUser??={manual:{},extras:[]};
+  state.researchSpecs??={};
+  state.researchPlan??=null;
+  const nyxId=Object.keys(gameHeroes.characters).find(id=>gameHeroes.characters[id].masterId===3);
+  migrateNyxValues(state,nyxId,localStorage,save);
+  rebuild();
+
+  route=readRoute();
+  shell();
+  if(storageFailed)toast('保存データを読み込めませんでした。バックアップから復元できます。');
+ }catch(error){
+  console.error('App startup failed',error);
+  $('#app').innerHTML='<p class="loading" role="alert"></p>';
+  $('#app .loading').textContent=personalStateError
+   ? personalStateError.message+' この画面を再読み込みしてください。'
+   : 'データベースを読み込めませんでした。ページを再読み込みしてください。';
+ }
+}
 
 
 function validateAccounts(accounts,all,activeId){if(!Array.isArray(accounts)||accounts.length>100)throw Error('プレイヤー情報が不正です。');const ids=new Set();return accounts.map(a=>{if(!a?.profile||a.profile.id===activeId)throw Error('プレイヤー情報が不正です。');if(ids.has(a.profile.id))throw Error('プレイヤーIDが重複しています。');ids.add(a.profile.id);validateShare({type:'ember-atlas-progress',version:1,profile:a.profile,items:[],exportedAt:new Date().toISOString()});const progress={};for(const [id,p] of Object.entries(a.progress||{})){const r=all.find(r=>r.id===id);if(!r||typeof p.note!=='string'||p.note.length>1000)throw Error('個別の育成記録が不正です。');validateShare({type:'ember-atlas-progress',version:1,profile:a.profile,exportedAt:new Date().toISOString(),items:[{id,name:r.name,kind:r.kind,...p}]});progress[id]={...(p.instances!==undefined?{instances:validateCopies(p.instances,r)}:{}),owned:p.owned,level:p.level,target:p.target,note:p.note,updatedAt:String(p.updatedAt||''),...(p.skills?{skills:skillLevels(p.skills)}:{}),...(p.targetSkills?{targetSkills:skillLevels(p.targetSkills)}:{})};}if(!Array.isArray(a.favorites)||a.favorites.some(id=>!all.some(r=>r.id===id)))throw Error('お気に入りが不正です。');return {consumableStock:validateConsumableStock(a.consumableStock||{}),activeResearch:validateResearchActivity(a.activeResearch,mechanics.research),savedParties:validateParties(a.savedParties||[]),memoryInventory:validateMemoryInventory(a.memoryInventory||{},memoryData.records),buildingProgress:validateBuildingProgress(a.buildingProgress||{}),profile:a.profile,progress:normalizeEquipmentProgress(progress,all),favorites:a.favorites,research:validateResearch(a.research||{}),abilityUser:validateAbilityUser(a.abilityUser||{}),researchPlan:a.researchPlan?validatePlan(a.researchPlan,mechanics.research):null};});}
@@ -239,3 +407,5 @@ document.querySelector('#dialog').addEventListener('click',e=>{if(dialogOutsideD
 // Also expire markers on pages kept open across the fourteen-day boundary.
 setInterval(()=>removeExpiredNewBadges(document),60_000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)removeExpiredNewBadges(document);});
+
+await startApp();

@@ -1,11 +1,17 @@
-import {materialArt} from './material-art.js';
-import {craftingData} from './equipment-crafting-data.js';
-const materialIds={115:40001,116:40002,117:40003,118:40004,218:10071,220:10072,219:10073,217:10074,216:50163};
+import {materialArt} from './material-art.js?v=release-order';
+import {craftingData} from './equipment-crafting-data.js?v=release-order';
+const materialIds={115:40001,116:40002,117:40003,118:40004,218:10071,220:10072,219:10073,217:10074,216:50163,221:50173};
 const sources={
  sea:[['選べる海中王国素材BOX','ワールドアリーナショップ','2,000pt／箱・月5箱'],['選べる海中王国素材BOX','ロイヤルコインショップ','2,000枚／箱・月20箱'],['選べる海中王国素材BOX','エンバースメダル(虹)ショップ','200枚／箱・月10箱'],['選べる海中王国素材BOX','海中王国素材オーブパック','課金パック。内容・購入上限はゲーム内で確認'],['布・珊瑚・貝殻・宝珠','選べる海中王国素材BOXを開封','1箱につき布8／珊瑚4／貝殻2／宝珠1のいずれか']],
  behemoth:[['爪・尻尾・角・触角','ゾーンⅠ～Ⅲ・集結魔獣ベヒーモス討伐','2026/11/1～11/30 23:59 JST。ドロップ報酬'],['ベヒーモス素材BOX','入手先未確認','BOX自体の獲得経路は確認でき次第追加']],
- blueprint:[['FF13コラボコイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['設計図・運命を乗り越える剣閃','専用ショップでコインと交換','ショップ：2026/12/7 23:59 JSTまで']]
+ blueprint:[['FF13コラボコイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['設計図・運命を乗り越える剣閃','専用ショップでコインと交換','ショップ：2026/12/7 23:59 JSTまで']],
+ christmas:[['ノート[聖夜]コイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['設計図・手のひらに溶ける銀花','専用ショップでコインと交換','2026/11/30 15:00～2027/1/7 14:59 JST']]
 };
+export function craftingMaterials(series,esc){
+ const materials=series.materials.map(([image,name])=>`<div>${materialArt(image)}<span>${esc(name)}</span></div>`).join('');
+ const box=series.key==='sea'?'<div><img src="assets/game/consumable-thumbnail-10129.png" alt="" loading="lazy"><span>選べる海中王国素材BOX</span></div>':'';
+ return `<div class="craft-materials">${materials}${box}</div>`;
+}
 export function craftingTables(series,esc){
  const mats=series.materials.map(([image,name])=>({image,name,id:materialIds[image]}));
  const head=mats.map(m=>`<th scope="col">${materialArt(m.image)}${esc(m.name)}</th>`).join('');

@@ -3,7 +3,7 @@ import {candidateScore,compareCandidateScores} from './candidate-score.js';
 import {attackFitness,compareFitness,matchesPartner,PARTNER_MATCHES,recommendAttackPartners,recommendAttackLoadout} from './attack-fitness.js';
 import {evaluateTerritoryTeam} from './territory-model.js';
 import {TERRITORY_COMBAT as COMBAT} from './territory-combat-data.js';
-import {newBadge} from './whats-new.js';
+import {newBadge} from './whats-new.js?v=release-order';
 import {chargeSummary} from './charge-ui.js';
 import {createTerritoryUI} from './territory-ui.js';
 import {memoryTypeKey,normalizeMemorySelection} from './memory-selection.js';
