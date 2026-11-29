@@ -18,7 +18,7 @@ import {initializeSession} from './session-ui.js';
 import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=release-order';
 import {installWorkspacePolicy,workspaceRoute} from './workspace-policy.js';
 import {dashboard} from './dashboard-ui.js?v=release-order';
-import {createMemoryUI} from './memory-ui.js?v=memory-inventory';
+import {createMemoryUI} from './memory-ui.js?v=memory-ability-groups';
 import {validateMemoryInventory} from './memory-model.js?v=memory-inventory';
 import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameResearch,applyGameBuildings,withGameHero} from './game-masters.js?v=release-order';
 import {gameImages} from './game-image-paths.js?v=20261128';

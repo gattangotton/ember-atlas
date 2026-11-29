@@ -17,6 +17,21 @@ const scopes=[
 const sourceLabels={monster:'魔獣討伐',paid:'課金パック',event:'イベント',exchange:'交換所',box:'かけらBOX',pack:'パック'};
 const number=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:4});
 const emptySub=()=>({status:'unknown',name:'',unit:'%',value:null});
+const ownedAbilityTypes=[
+ ...Object.values(MEMORY_PURPOSES),
+ {label:'防御系',pattern:/防御効率|被ダメージ/},
+ {label:'経験値・報酬系',pattern:/獲得経験値|(?:メモリ|報酬)倍化率/}
+];
+
+function groupOwnedAbilities(names){
+ const groups=Object.fromEntries(ownedAbilityTypes.map(({label})=>[label,[]]));
+ groups['その他']=[];
+ for(const name of names){
+  const type=ownedAbilityTypes.find(({pattern})=>pattern.test(name));
+  groups[type?.label??'その他'].push(name);
+ }
+ return groups;
+}
 
 export function createMemoryUI({$,esc,modal,toast,state,save,data}){
  let draft=null;
@@ -107,16 +122,16 @@ export function createMemoryUI({$,esc,modal,toast,state,save,data}){
   for(const r of data().records){
    if(view!=='owned'||copies[r.id]?.length)for(const name of memoryEffectNames(r,copies,scope))names.add(name);
   }
-  const groups={...EQUIPMENT_FILTERS},known=new Set(Object.values(groups).flat());
   const sorted=[...names].sort((a,b)=>a.localeCompare(b,'ja'));
-  const first=option('','すべて',ability);
-  if(view==='owned')return first+sorted.map(name=>option(name,name,ability)).join('');
-
-  const other=sorted.filter(name=>!known.has(name));
-  if(other.length)groups['その他の固定・登録効果']=other;
-  return first+Object.entries(groups).map(([group,labels])=>
-   `<optgroup label="${esc(group)}">${labels.map(name=>option(name,name,ability)).join('')}</optgroup>`
-  ).join('');
+  const groups=view==='owned'?groupOwnedAbilities(sorted):{...EQUIPMENT_FILTERS};
+  if(view!=='owned'){
+   const known=new Set(Object.values(groups).flat());
+   groups['その他の固定・登録効果']=sorted.filter(name=>!known.has(name));
+  }
+  return option('','すべて',ability)+Object.entries(groups)
+   .filter(([,labels])=>labels.length)
+   .map(([group,labels])=>`<optgroup label="${esc(group)}">${labels.map(name=>option(name,name,ability)).join('')}</optgroup>`)
+   .join('');
  }
 
  function pageView(){
