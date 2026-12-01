@@ -1,4 +1,4 @@
-import {OFFICIAL_ROADMAP,roadmapDialog,setRoadmapView,setRoadmapZoom} from './roadmap-ui.js?v=20261201';
+import {OFFICIAL_ROADMAP,roadmapDialog,setRoadmapView,setRoadmapFit} from './roadmap-ui.js?v=roadmap-fit';
 import {createCloudStore} from './cloud-store.js';
 import {cloudApi,setCsrf} from './cloud-api.js';
 import {createCloudRoom} from './cloud-room.js';
@@ -15,9 +15,9 @@ import {allianceOverview,memberExtras} from './alliance-view.js?v=memory-invento
 import {createPartyUI} from './party-ui.js?v=20261201';
 import {validateParties} from './party-model.js?v=20261201';
 import {initializeSession} from './session-ui.js';
-import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=20261201';
+import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=roadmap-fit';
 import {installWorkspacePolicy,workspaceRoute} from './workspace-policy.js';
-import {dashboard} from './dashboard-ui.js?v=20261201';
+import {dashboard} from './dashboard-ui.js?v=roadmap-fit';
 import {createMemoryUI} from './memory-ui.js?v=memory-ability-groups';
 import {validateMemoryInventory} from './memory-model.js?v=memory-inventory';
 import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameResearch,applyGameBuildings,withGameHero} from './game-masters.js?v=release-order';
@@ -337,7 +337,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
  case 'sheet-page':sheetPage+=Number(b.dataset.delta);renderSheet();break;
  }}catch(err){toast(err.message||'処理できませんでした。');}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;page=1;renderResults();}if(e.target.id==='sheet-search'){sheetQuery=e.target.value;sheetPage=1;renderSheet();}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='roadmap-zoom'){setRoadmapZoom($('#roadmap-image'),t.value);return;}if(t.id==='character-sort'){characterSort=t.value;page=1;renderResults();}if(t.id==='element'){element=t.value;page=1;renderResults();}if(t.id==='troop'){troop=t.value;page=1;renderResults();}if(t.id==='only-owned'){onlyOwned=t.checked;page=1;renderResults();}if(t.id==='only-favorite'){onlyFavorite=t.checked;page=1;renderResults();}if(t.classList.contains('compare-check')){if(t.checked){if(selected.length>=3){t.checked=false;toast('比較できるのは3件までです。');return;}selected.push(t.dataset.id);}else selected=selected.filter(id=>id!==t.dataset.id);renderTray();}if(t.id==='sheet-select'){activeSheet=t.value;sheetPage=1;renderSheet();}if(t.id==='record-kind')$('#record-fields').innerHTML=recordFields(t.value);});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='roadmap-fit'){setRoadmapFit($('#roadmap-image'),t.value);return;}if(t.id==='character-sort'){characterSort=t.value;page=1;renderResults();}if(t.id==='element'){element=t.value;page=1;renderResults();}if(t.id==='troop'){troop=t.value;page=1;renderResults();}if(t.id==='only-owned'){onlyOwned=t.checked;page=1;renderResults();}if(t.id==='only-favorite'){onlyFavorite=t.checked;page=1;renderResults();}if(t.classList.contains('compare-check')){if(t.checked){if(selected.length>=3){t.checked=false;toast('比較できるのは3件までです。');return;}selected.push(t.dataset.id);}else selected=selected.filter(id=>id!==t.dataset.id);renderTray();}if(t.id==='sheet-select'){activeSheet=t.value;sheetPage=1;renderSheet();}if(t.id==='record-kind')$('#record-fields').innerHTML=recordFields(t.value);});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));try{
  if(f.id==='profile-form'){if(!d.name.trim())throw Error('プレイヤー名を入力してください。');state.profile={...state.profile,name:d.name.trim(),alliance:d.alliance.trim()};save();$('#dialog').close();shell();toast('プレイヤー情報を保存しました');}
  if(f.id==='progress-form'){const r=records.find(r=>r.id===f.dataset.id),max=r.kind==='equipment'?6:100;const level=Number(d.level),target=Number(d.target);if(!Number.isInteger(level)||!Number.isInteger(target)||level<0||target<0||level>max||target>max)throw Error('レベルの入力範囲を確認してください。');const extra=r.kind==='characters'?{skills:skillLevels(Object.fromEntries(Object.keys(SKILLS).map(k=>[k,Number(d['skill-'+k])]))),targetSkills:skillLevels(Object.fromEntries(Object.keys(SKILLS).map(k=>[k,Number(d['target-'+k])])))}:{};state.progress[r.id]={...state.progress[r.id],...extra,owned:d.owned==='on',level,target,note:d.note,updatedAt:new Date().toISOString()};save();renderPage();const savedLabel=f.querySelector('.ember-save span');if(savedLabel)savedLabel.textContent='保存しました。続けて編集できます';toast('育成記録を保存しました');}

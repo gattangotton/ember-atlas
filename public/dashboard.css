@@ -14,19 +14,28 @@
 @media(prefers-reduced-motion:reduce){.command-tool{transition:none}}
 .memory-detail>.memory-identity{padding:12px;margin-bottom:12px}.memory-detail>.memory-identity .memory-art{width:56px;height:56px;flex-basis:56px}.memory-detail>h3{font-size:14px;margin:12px 0}.memory-detail>.main-abilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}.memory-detail>.main-abilities li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:0;border-radius:8px;padding:12px;background:#f5f7f5;font-size:12px}.memory-detail>.main-abilities li b{font-size:18px;color:#2b594f}.memory-detail>details{margin:10px 0;font-size:12px}.memory-detail>hr{margin:15px 0;border:0;border-top:1px solid #dce4e1}@media(max-width:500px){.memory-detail>.main-abilities{grid-template-columns:1fr}.memory-detail>.main-abilities li{flex-direction:row;justify-content:space-between;align-items:center;padding:8px 10px}.memory-detail>.main-abilities li b{font-size:15px}}
 
-.command-actions .command-roadmap{display:inline-flex;align-items:center;gap:7px;padding:11px 14px;border:1px solid #93b6a7;border-radius:10px;background:#ffffff14;color:inherit;font:inherit;font-size:13px;cursor:pointer}.command-actions .command-roadmap:hover{background:#ffffff29}#dialog:has(.roadmap-viewer){width:min(1700px,calc(100vw - 22px));max-width:none;max-height:95dvh;padding:16px;overflow:auto}
+.command-actions .command-roadmap{display:inline-flex;align-items:center;gap:7px;padding:11px 14px;border:1px solid #93b6a7;border-radius:10px;background:#ffffff14;color:inherit;font:inherit;font-size:13px;cursor:pointer}.command-actions .command-roadmap:hover{background:#ffffff29}
+#dialog:has(.roadmap-viewer){width:min(1700px,calc(100vw - 22px));max-width:none;max-height:95dvh;padding:16px;overflow:auto}
+:root:has(#dialog[open] .roadmap-image:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
+#dialog[open]:has(.roadmap-image:not([hidden])){display:flex;flex-direction:column;overflow:hidden}
+#dialog[open]:has(.roadmap-image[data-fit=height]:not([hidden])){height:95dvh}
 #dialog:has(.roadmap-viewer) .dialog-head{position:sticky;top:-16px;z-index:2;padding:5px 0;background:#fff;margin-bottom:9px}
+#dialog:has(.roadmap-image:not([hidden])) .dialog-head{position:static;flex:none}
 #dialog:has(.roadmap-viewer) .dialog-head h2{margin:0;font-size:clamp(16px,2.3vw,23px)}
+.roadmap-viewer:has(.roadmap-image:not([hidden])){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
 .roadmap-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.roadmap-toolbar,.roadmap-viewer>.hint{flex:none}
 .roadmap-toolbar p{font-size:12px;color:var(--muted);margin:0 auto 0 0}
 .roadmap-controls{display:flex;gap:3px;padding:3px;border:1px solid #d0e2e1;border-radius:9px;background:#eef6f4}
 .roadmap-controls button{border:0;background:transparent;border-radius:6px;padding:6px 10px;font-size:12px}
 .roadmap-controls button[aria-pressed=true]{background:#186a63;color:#fff}
-.roadmap-zoom{display:flex;align-items:center;gap:5px;font-size:12px}
-.roadmap-zoom select{padding:6px 8px;font-size:13px}
-.roadmap-image{max-height:calc(95dvh - 134px);overflow:auto;overscroll-behavior:contain;border-radius:10px;border:1px solid #c8dddc;background:#e8f1f2;scrollbar-color:#8fb2b4 #eaf1f3}
-.roadmap-image img{display:block;width:var(--roadmap-width,100%);max-width:none;height:auto}
-.roadmap-image[hidden],.roadmap-zoom[hidden],.roadmap-periods[hidden]{display:none}
+.roadmap-fit{display:flex;align-items:center;gap:5px;font-size:12px}
+.roadmap-fit select{padding:6px 8px;font-size:13px}
+.roadmap-image{position:relative;width:100%;min-height:0;aspect-ratio:var(--roadmap-aspect);overflow:hidden;border-radius:10px;border:1px solid #c8dddc;background:#e8f1f2}
+.roadmap-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.roadmap-image[data-fit=height]{flex:1;aspect-ratio:auto;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#8fb2b4 #eaf1f3}
+.roadmap-image[data-fit=height] img{position:static;width:auto;max-width:none;margin-inline:auto}
+.roadmap-image[hidden],.roadmap-fit[hidden]{display:none}
 .roadmap-periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:10px}
 .roadmap-periods section{background:#f1f8f7;border:1px solid #cfe2df;border-radius:10px;padding:12px}
 .roadmap-periods h3{margin:0;color:#1b625c;font-size:15px}
@@ -35,4 +44,4 @@
 .release-notices{padding:10px 12px;margin:12px 0;border:1px solid #cfe2df;border-radius:9px;background:#f4f9f8;font-size:13px}
 .release-notices summary{cursor:pointer;font-weight:650;color:#225f58}
 .release-notices ul{margin:8px 0 0;padding-left:1.25rem;line-height:1.7}
-@media(max-width:600px){#dialog:has(.roadmap-viewer){padding:10px}#dialog:has(.roadmap-viewer) .dialog-head{top:-10px}.roadmap-toolbar p{flex-basis:100%}.roadmap-zoom select{font-size:16px}.roadmap-image{max-height:calc(95dvh - 177px)}}
+@media(max-width:600px){#dialog:has(.roadmap-viewer){padding:10px}#dialog:has(.roadmap-viewer) .dialog-head{top:-10px}.roadmap-toolbar p{flex-basis:100%}.roadmap-fit select{font-size:16px}}

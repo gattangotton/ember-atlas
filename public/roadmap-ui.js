@@ -41,12 +41,11 @@ export function roadmapDialog(esc) {
     <button type="button" data-action="roadmap-view" data-view="image" aria-pressed="true">画像</button>
     <button type="button" data-action="roadmap-view" data-view="text" aria-pressed="false">予定の一覧</button>
    </div>
-   <label class="roadmap-zoom">画像の拡大<select id="roadmap-zoom" aria-controls="roadmap-image">
-    <option value="100">幅に合わせる</option><option value="150">横幅の150%</option>
-    <option value="200">横幅の200%</option><option value="250">横幅の250%</option><option value="300">横幅の300%</option>
+   <label class="roadmap-fit">画像サイズ<select id="roadmap-fit" aria-controls="roadmap-image">
+    <option value="full">全体を表示</option><option value="height">高さに合わせて拡大</option>
    </select></label>
   </div>
-  <div class="roadmap-image" id="roadmap-image" data-roadmap-panel="image" role="region" aria-label="ロードマップ画像。拡大時はスクロールできます。" tabindex="0">
+  <div class="roadmap-image" id="roadmap-image" data-roadmap-panel="image" data-fit="full" style="--roadmap-aspect:${r.width} / ${r.height}" role="region" aria-label="ロードマップ画像。拡大時は左右に移動できます。" tabindex="0">
    <img src="${esc(r.image)}" width="${r.width}" height="${r.height}" alt="${esc(r.title)}。内容は「予定の一覧」で読めます。" decoding="async">
   </div>
   <div data-roadmap-panel="text" hidden><p>期間限定イベントや利便性を高めるアップデートも随時実施予定です。</p><div class="roadmap-periods">${periods.map(([period,items])=>`<section><h3>${period}</h3><ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul></section>`).join('')}</div></div>
@@ -58,17 +57,11 @@ export function setRoadmapView(viewer, selected) {
  if (!viewer) return;
  for (const button of viewer.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed',String(button.dataset.view === selected));
  for (const panel of viewer.querySelectorAll('[data-roadmap-panel]')) panel.hidden = panel.dataset.roadmapPanel !== selected;
- viewer.querySelector('.roadmap-zoom').hidden = selected !== 'image';
+ viewer.querySelector('.roadmap-fit').hidden = selected !== 'image';
 }
 
-export function setRoadmapZoom(viewport, value) {
- if (!viewport) return;
- const zoom = Number(value);
- if (![100,150,200,250,300].includes(zoom)) return;
- const img = viewport.querySelector('img');
- const {clientWidth, clientHeight, scrollLeft, scrollTop} = viewport;
- const x = scrollLeft ? (scrollLeft + clientWidth/2)/img.clientWidth : 0;
- const y = scrollTop ? (scrollTop + clientHeight/2)/img.clientHeight : 0;
- viewport.style.setProperty('--roadmap-width',zoom+'%');
- viewport.scrollTo(Math.max(0,x*img.clientWidth-clientWidth/2),Math.max(0,y*img.clientHeight-clientHeight/2));
+export function setRoadmapFit(viewport, fit) {
+ if (!viewport || !['full','height'].includes(fit)) return;
+ viewport.dataset.fit = fit;
+ viewport.scrollLeft = 0;
 }
