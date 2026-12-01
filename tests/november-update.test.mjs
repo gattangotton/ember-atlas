@@ -19,10 +19,11 @@ test('Release sorting keeps unknown dates last in both directions and does not m
 test('Recent memory sorting uses verified dates and the first recorded date for undated additions',()=>{
  const {records}=JSON.parse(fs.readFileSync(new URL('../public/data/game-memories.json',import.meta.url)));
  const order=sortMemories(records);
- assert.deepEqual(order.slice(0,4).map(r=>r.masterId),[87,89,86,85]);
- assert.equal(order[0].releaseDate,'2026-12-02');
- assert.equal(order[1].releaseDate,null);
- assert.equal(order[1].firstSeenOn,'2026-11-28');
+ assert.deepEqual(order.slice(0,4).map(r=>r.masterId),[89,87,86,85]);
+ assert.equal(order[0].releaseDate,'2026-12-03');
+ assert.equal(order[0].releaseSource,'Announcement 988');
+ assert.equal(order[1].releaseDate,'2026-12-02');
+ assert.equal(order[2].firstSeenOn,'2026-11-28');
  assert.equal(order[3].releaseDate,'2026-11-27');
 });
 test('Character release sorting follows the game order, including old IDs added later',()=>{

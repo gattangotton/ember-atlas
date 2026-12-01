@@ -21,10 +21,12 @@ export function removeExpiredNewBadges(root,now=Date.now()){
  for(const badge of root.querySelectorAll('[data-new-expires]'))if(Number(badge.dataset.newExpires)<=now)badge.remove();
 }
 Object.assign(ROUTE_UPDATES,{characters:'2026-11-01',equipment:'2026-11-01',memories:'2026-11-01',raids:'2026-11-01',research:'2026-11-01'});
+Object.assign(ROUTE_UPDATES,{attack:'2026-12-01',memories:'2026-12-01'});
 for(const id of ['characters-game-83','memory-83','memory-84','memory-10033',...Array.from({length:5},(_,i)=>'equipment-pc-'+(40011+i)),...Array.from({length:5},(_,i)=>'equipment-pc-'+(291+i)),...Array.from({length:3},(_,i)=>'equipment-pc-'+(50701+i))])CONTENT_UPDATES[id]='2026-11-01';
 for(const id of ['characters-game-84','memory-81','memory-82'])CONTENT_UPDATES[id]='2026-11-12';
 for(let n=74;n<=80;n++)CONTENT_UPDATES['research-3-'+n]='2026-11-20';
 for(const id of ['characters-game-85','memory-85','memory-86','memory-87','memory-89','equipment-pc-50801','equipment-pc-50802','equipment-pc-50803'])CONTENT_UPDATES[id]='2026-11-28';
+for(const id of ['memory-87','memory-89'])CONTENT_UPDATES[id]='2026-12-01';
 export function releaseHighlights({hero,memories,equipment,esc}) {
  const memoryNames=memories.map(memory=>esc(memory.name)).join('・');
  const heroCard=hero
@@ -35,13 +37,18 @@ export function releaseHighlights({hero,memories,equipment,esc}) {
     '<span class="release-link-label">エンバースの詳細 →</span></span></button>'
   : '';
  return '<section class="release-highlights" aria-labelledby="latest-features">'+
-  '<div class="release-highlights-heading"><div>'+newBadge('2026-11-28')+'<h2 id="latest-features">更新情報</h2></div>'+
-  '<time datetime="2026-11-28">2026.11.28 UPDATE</time></div>'+
+  '<div class="release-highlights-heading"><div>'+newBadge('2026-12-01')+'<h2 id="latest-features">更新情報</h2></div>'+
+  '<time datetime="2026-12-01">2026.12.01 UPDATE</time></div>'+
   '<div class="release-highlight-grid">'+heroCard+
+  '<a href="#attack"><div><h3>対人部隊シミュレーター</h3><p>編成ボーナス、属性・兵種相性と武具・メモリを比較。</p><span>対人部隊を組む →</span></div></a>'+
   '<a href="#memories"><img src="assets/game/consumable/10002.png" alt="" width="44" height="44" loading="lazy"><div><h3>追加メモリ</h3>'+
   (memoryNames?'<p>'+memoryNames+'</p>':'')+'<span>メモリ図鑑へ →</span></div></a>'+
   '<a href="#research"><img src="assets/game/research/00122.png" alt="" width="44" height="44" loading="lazy"><div><h3>軍事Ⅱ・研究所Lv31の7項目</h3><p>兵士治療速度、近衛3兵種の基礎攻撃力、3兵種の防御効率。</p><span>研究ツリーへ →</span></div></a>'+
-  '</div>'+equipment+'</section>';
+  '</div><details class="release-notices"><summary>12月のゲーム内お知らせ</summary>'+
+  '<ul><li>12/1 デイリーエンバース選択オーブパックの選択対象に12人追加。</li>'+
+  '<li>12/2 15:00 「手のひらに溶ける銀花」オーブパック販売開始。生成時にサブアビリティが3枠付与されます。</li>'+
+  '<li>12/3 0:00 「フロスティレリック」開始。「師弟の雪あそび」のかけらを獲得できます。</li>'+
+  '<li>12/12 21:00 「キザハシ争奪戦」「偽神-ファルソディオ-」開催予定。</li></ul></details>'+equipment+'</section>';
 }
 
 export function consumableGuide() {

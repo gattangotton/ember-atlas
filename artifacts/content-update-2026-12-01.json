@@ -1,0 +1,95 @@
+{
+  "capturedAt": "2026-12-01",
+  "comparedTo": "2026-11-28",
+  "files": {
+    "Hero": {
+      "sha256": "5cee8385906af0afa1aa3077f4f08c3e5c90f518a08f00ff947488a716e2e8ec",
+      "changed": false
+    },
+    "Skill": {
+      "sha256": "a0a271fcdaa53feb8ea9234e837c3b1fb6e21c8abf10255e3a0663bd5edf4bdf",
+      "changed": false
+    },
+    "Equipment": {
+      "sha256": "32bcb567af977cf871f3280fa6bfd43179d85482560d8342070d284cd8a2ce3b",
+      "changed": false
+    },
+    "Enhancer": {
+      "sha256": "0b507816ec6dae6606b137863d66fa0ff6cd58c32148641ba92ba21d04caf3a5",
+      "changed": false
+    },
+    "Ability": {
+      "sha256": "c7a5f2ac9b15935cdff22e6c0bf42b0196c9243f073728d0e81c26fdd78c28ec",
+      "changed": false
+    },
+    "Research": {
+      "sha256": "8c860a4dbf5ac5cbd729ab04717537c66b220a73200a36fbe0def9d686018076",
+      "changed": false
+    },
+    "Building": {
+      "sha256": "cbe06128d853b0f29635e2d75e27248c71e1b3ca36029e9a82d08984b42e1957",
+      "changed": false
+    },
+    "DeckBonus": {
+      "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9",
+      "changed": false
+    },
+    "FieldSetting": {
+      "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c",
+      "changed": false
+    },
+    "SoldierOperationEfficiency": {
+      "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64",
+      "changed": false
+    },
+    "Help": {
+      "sha256": "4eb28ed633901ac7da17e9b08790777f7a339a6a94bbb74c954be8c32179c475",
+      "changed": false
+    },
+    "Announcement": {
+      "sha256": "c2ebcd96054e98bbf4d1fc65db094f575e49358f459b185abe24a64a0177390d",
+      "changed": true
+    },
+    "ShopPack": {
+      "sha256": "4dd444f68f998ff1b2a5d9980b43d6e4d9edd9b86c2ae7623f1dda4163ff8294",
+      "changed": true
+    },
+    "ShopPackGroup": {
+      "sha256": "cdfa4f017a2d82187bd73239f61ba073c19e5f515b3d22115def41ea195e4f3b",
+      "changed": true
+    }
+  },
+  "notices": {
+    "dailyEmberPack": 973,
+    "maintenance": 985,
+    "roadmap": 987,
+    "frostyRelic": 988,
+    "silverFlowerPack": 989,
+    "kizahashi": 990
+  },
+  "roadmap": {
+    "imageId": 694,
+    "sourceSize": [
+      720,
+      400
+    ],
+    "displaySize": [
+      2160,
+      1200
+    ],
+    "processing": "High-quality bicubic interpolation and lossless WebP. Artwork checked against the in-game expanded notice."
+  },
+  "memories": [
+    {
+      "id": 87,
+      "releaseDate": "2026-12-02",
+      "notice": 989
+    },
+    {
+      "id": 89,
+      "releaseDate": "2026-12-03",
+      "notice": 988,
+      "event": 3053
+    }
+  ]
+}

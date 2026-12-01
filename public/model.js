@@ -1,6 +1,6 @@
 import {validateBuildingProgress} from './building-progress.js';
 import {validateMemoryInventory} from './memory-model.js?v=memory-inventory';
-import {validateParties} from './party-model.js';
+import {validateParties} from './party-model.js?v=20261201';
 import {abilityName} from './ability-names.js';
 import {validateCopies} from './equipment-inventory.js';
 import {validateMechanics,skillLevels,validateResearch} from './mechanics.js';

@@ -5,6 +5,7 @@ import {lootContribution} from './loot-model.js';
 import {unlockedSlots} from './mechanics.js';
 import {gatherKind} from './gather-model.js';
 import {memoryTypeKey} from './memory-selection.js';
+import {pvpEffectWeight} from './pvp-effects.js';
 
 export const TRIGGER_KEYS=['trigger1','trigger2','trigger3'];
 export const SOURCE_LABELS={equipment:'武具',hero:'エンバース',memory:'メモリ',research:'研究',core:'コア',building:'施設',extra:'その他の拠点効果',manual:'記録した拠点合計',drop:'雫'};
@@ -13,6 +14,7 @@ const round=n=>Math.round(n*1e6)/1e6;
 export function effectWeight(name,context){
  if(context.mode==='gather')return gatherKind(name,context.resource)===(context.objective==='speed'?'速度':'量')?1:0;
  const n=effectKey(name),race=effectKey(context.race),mode=context.mode||'loot',battle=context.battle||'field';
+ if(mode==='attack'&&battle==='pvp')return pvpEffectWeight(n,context);
  const suffix=mode==='loot'?'素材倍化率':'攻撃力';
  if(n===`対${race}${suffix}`||n===`対魔獣${suffix}`)return 1;
  if(n===`対集結魔獣${suffix}`)return battle==='rally'?1:0;
@@ -44,10 +46,12 @@ export function memorySlotCount(state,data){return (state.research?.[data?.memor
 // This is an ability-bonus calculator, not a battle damage model. Core effects
 // belong to the whole base, never to a second contribution from selected heroes.
 export function simulateLoadout({context,gear=[],heroes=[],memories=[],drops=[],records=[],nodes=[],state={},evidence={},base={mode:'auto',research:true,core:true,building:true,extra:true}}){
- const entries=[],notices=[],ignored=[];
+ const entries=[],damageEntries=[],notices=[],ignored=[];
+ const pvp=context.mode==='attack'&&context.battle==='pvp';
+ const damageWeight=name=>pvp?pvpEffectWeight(effectKey(name),context,'与ダメージ'):0;
  const add=(name,value,source,label,unit='%',extra={})=>{
-  const weight=effectWeight(name,context);if(!weight||unit!=='%')return;
-  entries.push({name,source,label,value:finite(value)?round(value*weight):null,raw:finite(value)?value:null,weight,...extra});
+  const attack=effectWeight(name,context),weight=attack||damageWeight(name);if(!weight||unit!=='%')return;
+  (attack?entries:damageEntries).push({name,source,label,value:finite(value)?round(value*weight):null,raw:finite(value)?value:null,weight,...extra});
  };
  const unknown=(source,label,name)=>entries.push({name,source,label,value:null,raw:null,weight:1});
  for(const item of gear){
@@ -68,7 +72,7 @@ export function simulateLoadout({context,gear=[],heroes=[],memories=[],drops=[],
  }
  const seenHeroes=new Set();
  for(const h of heroes){
-  if(!h.record)continue;if(seenHeroes.has(h.record.id))throw Error('同じエンバースは重複して編成できません。');seenHeroes.add(h.record.id);
+  if(!h?.record)continue;if(seenHeroes.has(h.record.id))throw Error('同じエンバースは重複して編成できません。');seenHeroes.add(h.record.id);
   for(const key of TRIGGER_KEYS){
    const skill=h.record.skills?.[key];if(!skill){unknown('hero',h.record.name,'トリガー情報未確認');continue;}
    const condition=triggerCondition(h.record,key),level=h.levels?.[key]??state.progress?.[h.record.id]?.skills?.[key]??0;
@@ -89,7 +93,7 @@ export function simulateLoadout({context,gear=[],heroes=[],memories=[],drops=[],
   }
  }
  if(base.mode!=='none')for(const g of aggregateAbilities({records,nodes,state,evidence})){
-  if(!effectWeight(g.name,context)||g.unit!=='%')continue;
+  if(!(effectWeight(g.name,context)||damageWeight(g.name))||g.unit!=='%')continue;
   if(base.mode==='manual'){
    // A recorded total replaces all automatic sources for this ability.
    if(g.manual?.total!=null)add(g.name,g.manual.total,'manual',g.name+'（拠点で記録した合計）');
@@ -111,7 +115,8 @@ export function simulateLoadout({context,gear=[],heroes=[],memories=[],drops=[],
  }
  if(base.mode==='manual')notices.push('記録した拠点合計で研究・コア・施設を置き換えています。編成や雫を含まない拠点値を使ってください。');
  const rows=Object.entries(SOURCE_LABELS).map(([source,label])=>{const es=entries.filter(e=>e.source===source);return {source,label,entries:es,total:round(es.reduce((n,e)=>n+(e.value??0),0)),unknown:es.filter(e=>e.value===null).length};});
- const total=round(rows.reduce((n,r)=>n+r.total,0)),unknownCount=rows.reduce((n,r)=>n+r.unknown,0);
+ const total=round(rows.reduce((n,r)=>n+r.total,0)),unknownCount=rows.reduce((n,r)=>n+r.unknown,0)+damageEntries.filter(e=>e.value===null).length;
  const charge=context.mode==='attack'&&context.chargeEffects==='active'?chargeSkillEffects(heroes,state,context):null;
- return {charge,comparisonIndex:(1+total/100)*(charge?.factor??1),entries,rows,total,unknown:unknownCount+(charge?.unknown??0),notices,ignored,expectation:context.mode==='loot'?lootExpectation(total):null};
+ const damage=pvp?{damageEntries,damageBonus:round(damageEntries.reduce((n,e)=>n+(e.value??0),0))}:{};
+ return {charge,comparisonIndex:(1+total/100)*(charge?.factor??1),entries,rows,total,unknown:unknownCount+(charge?.unknown??0),notices,ignored,expectation:context.mode==='loot'?lootExpectation(total):null,...damage};
 }

@@ -1,0 +1,93 @@
+.attack-mode{display:inline-flex;gap:4px;padding:4px;margin:0 0 16px;border:1px solid #c5dad6;border-radius:12px;background:#e7f1ef}
+.attack-mode button,.pvp-count button,.pvp-slot-list button{min-height:38px;border:1px solid transparent;background:transparent;border-radius:8px}
+.attack-mode button[aria-pressed=true],.pvp-count button[aria-pressed=true]{background:linear-gradient(120deg,#17705e,#225b79);color:#fff;box-shadow:0 2px 5px #194e4830}
+.pvp-mode-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pvp-mode-bar .attack-mode{margin:0}
+.pvp-result-jump{display:none}
+.pvp-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,27vw,310px);gap:18px;align-items:start}
+.pvp-layout:not(:has(.pvp-result)){grid-template-columns:minmax(0,1fr)}
+.pvp-build,.pvp-result{display:grid;gap:12px;min-width:0}
+.pvp-result{position:sticky;top:16px}
+.pvp-stage.panel{padding:15px 16px;margin:0;border-radius:14px;min-width:0}
+.pvp-stage header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.pvp-stage h2{font-size:17px;line-height:1.4;margin:0}
+.pvp-stage header>b{margin-inline-start:auto;font-size:13px;color:#186c62}
+.pvp-stage header>a{margin-inline-start:auto;font-size:12px}
+.pvp-stage .hint{margin:8px 0 0}
+.pvp-fields{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin:0 0 8px}
+.pvp-fields .field{min-width:0;margin:0;gap:4px;font-size:11px}
+.pvp-fields select{min-height:36px;max-width:100%;padding:6px 24px 6px 8px;font-size:13px}
+.pvp-fields .check{min-height:36px;margin:0;white-space:normal}
+.pvp-carousel{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:6px}
+.pvp-scroll{width:32px;height:40px;padding:0;display:grid;place-items:center;border-radius:9px;color:#1c6470;background:#f2f9fa;font-size:22px}
+.pvp-rail{display:grid;grid-auto-flow:column;grid-auto-columns:104px;align-items:stretch;gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:4px 3px 8px;scrollbar-width:thin;scrollbar-color:#91b5b0 transparent}
+.pvp-hero-card{display:grid;justify-items:center;align-content:start;gap:3px;background:linear-gradient(160deg,#fafdfd,#eaf5f3);border:1px solid #cfe1df;border-radius:10px;color:#20484c;padding:6px 4px;scroll-snap-align:start;min-width:0;text-align:center}
+.pvp-hero-card:hover,.pvp-hero-card[aria-pressed=true]{background:#e4f5ef;border-color:#299477}
+.pvp-hero-card[aria-pressed=true]{box-shadow:inset 0 0 0 1px #299477}
+.pvp-hero-card strong{font-size:11px;overflow-wrap:anywhere;line-height:1.35}
+.pvp-hero-card small{color:#41666d;font-size:10px}
+.pvp-portrait{position:relative;display:grid;place-items:center;width:74px;height:74px;border-radius:10px;background:#d7e8ea}
+.pvp-face{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pvp-corner{position:absolute;bottom:-1px;object-fit:contain;filter:drop-shadow(0 1px 2px #173039)}
+.pvp-corner.left{left:-2px}.pvp-corner.right{right:-2px}
+.pvp-card-score{display:grid;width:100%;align-self:end;border-top:1px solid #c9dfdc;color:#14655b;padding-top:3px;margin-top:2px;font-size:13px;line-height:1.35}
+.pvp-match-detail{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0 0;color:#21564f;font-size:12px}
+.pvp-match-detail span{color:var(--muted)}
+.pvp-setup summary,.pvp-result summary,.pvp-equipped summary{color:#215954;font-weight:650;cursor:pointer}
+.pvp-setup details>div:first-of-type{margin-top:12px}
+.pvp-setup fieldset{min-width:0;border:1px solid #cedfdf;border-radius:9px;padding:8px;margin:10px 0 0}
+.pvp-setup legend{padding:0 4px;font-size:12px;font-weight:650;color:#215954}
+.pvp-setup .pvp-fields>div{min-width:0}
+.pvp-setup .pvp-fields>div select{max-width:min(100%,210px)}
+.pvp-count{display:grid;gap:4px;font-size:11px;font-weight:650}
+.pvp-count>div{display:inline-flex;gap:3px;border:1px solid #d6e5e2;padding:2px;border-radius:9px;background:#f3f9f7}
+.pvp-count button{font-size:12px;min-height:30px;padding:4px 13px}
+.pvp-slot-list{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin}
+.pvp-slot-list button{display:grid;min-width:86px;flex:1;align-content:center;text-align:left;min-height:45px;padding:4px 7px;border:1px solid #d4e4e0;background:#f7fbfa;color:#244957}
+.pvp-slot-list button[aria-pressed=true]{border-color:#2d8c72;background:#e3f4ed;color:#175b50}
+.pvp-slot-list small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:#526e76;font-size:10px}
+.pvp-items{display:grid;gap:5px;margin-top:8px}
+.pvp-item,.pvp-equipped>div:first-child{display:grid;width:100%;grid-template-columns:46px minmax(0,1fr) auto;gap:9px;align-items:center;min-height:51px;padding:4px 8px;text-align:left;border:1px solid #dce9e7;border-radius:9px;background:#f9fcfb;color:#203d4c}
+.pvp-item:hover,.pvp-item[aria-pressed=true]{background:#e6f5ef;border-color:#68a994;color:#193d40}
+.pvp-item-art{width:46px;height:46px;display:grid;place-items:center}
+.pvp-item img,.pvp-equipped img{display:block;object-fit:contain;border-radius:7px}
+.pvp-item .game-equipment-art,.pvp-equipped .game-equipment-art{width:46px;height:46px}
+.pvp-item .game-grade,.pvp-equipped .game-grade{display:none}
+.pvp-item-title{display:grid;font-size:12px;line-height:1.3;gap:2px}
+.pvp-item-title small{color:#516e78;font-size:10px}
+.pvp-item-values{display:grid;gap:2px;text-align:right;color:#41606c;font-size:10px;white-space:nowrap}
+.pvp-item-values b{color:#11665d;font-size:12px;font-variant-numeric:tabular-nums}
+.pvp-equipped{margin:8px 0 0;padding:0 0 8px;background:#eff8f5;border:1px solid #9ccbbd;border-radius:10px}
+.pvp-equipped>div:first-child{grid-template-columns:auto minmax(0,1fr) auto auto;background:none;border:0}
+.pvp-equipped>div>b{font-size:12px}
+.pvp-equipped details{margin:4px 8px 0;font-size:12px}
+.pvp-item-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.pvp-item-breakdown h3,.pvp-result-details h3{margin:10px 0 3px;font-size:12px}
+.pvp-item-breakdown ul,.pvp-result-details ul{margin:0;padding:0;list-style:none}
+.pvp-item-breakdown li,.pvp-result-details li{display:flex;justify-content:space-between;align-items:start;gap:10px;font-size:11px;padding:2px 0}
+.pvp-item-breakdown li b,.pvp-result-details li b{flex-shrink:0;color:#1c6558}
+.pvp-more{margin-top:5px}
+.pvp-score{display:grid;gap:3px;padding:11px 13px;border-radius:10px;background:linear-gradient(120deg,#185f54,#245a83);color:#ecfcff}
+.pvp-score span{font-size:12px}.pvp-score strong{font-size:34px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pvp-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0}
+.pvp-metrics>div{background:#f0f7f7;border-radius:7px;padding:5px 7px}
+.pvp-metrics dt{font-size:10px;color:#3b6069}.pvp-metrics dd{font-size:15px;font-weight:750;margin:0;color:#174f62;font-variant-numeric:tabular-nums}
+.pvp-result .actions{gap:7px;margin:10px 0;font-size:11px}
+.pvp-result .actions button{font-size:12px}
+.pvp-result details{font-size:12px}
+@media(max-width:980px){
+ .pvp-layout{grid-template-columns:minmax(0,1fr)}
+ .pvp-result{position:static}
+ .pvp-result-jump{display:inline-block;margin-inline-start:auto}
+ #pvp-result-title{scroll-margin-top:65px}
+}
+@media(max-width:600px){
+ .pvp-stage.panel{padding:11px}
+ .pvp-rail{grid-auto-columns:94px;gap:5px}
+ .pvp-carousel{grid-template-columns:24px minmax(0,1fr) 24px;gap:3px}
+ .pvp-scroll{width:24px}
+ .pvp-fields{gap:6px 8px}
+ .pvp-fields select{font-size:16px}
+ .pvp-item,.pvp-equipped>div:first-child{padding-inline:5px;gap:6px}
+ .pvp-item-values b{font-size:11px}
+}

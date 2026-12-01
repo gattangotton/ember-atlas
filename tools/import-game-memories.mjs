@@ -29,6 +29,7 @@ const records=source.filter(m=>m[3]?.trim()).map(m=>{
  const effects=(m[7]||[]).map(e=>{const a=abilities.get(e[0]);if(e[-1]!==1||!a||![0,1].includes(a[1]??0)||!Number.isFinite(e[1]))throw Error('Unsupported memory effect '+m[0]);return {abilityId:e[0],name:abilityName(a[3]),unit:a[1]===1?'%':/\(秒\)$/.test(a[3])?'秒':'',value:e[1]/(a[1]===1?100:1)};});
  const imageFile='enhancer-thumbnail-'+String(m[2]).padStart(5,'0')+'.png';
  let image='';if(fs.existsSync('.work/game-images/'+imageFile)){fs.copyFileSync('.work/game-images/'+imageFile,'public/assets/game/'+imageFile);image='assets/game/'+imageFile;}
+ if(!image&&fs.existsSync('public/assets/game/'+imageFile))image='assets/game/'+imageFile;
  const acquisition=memoryAcquisition(m[0],acquisitionMasters);
  const announcement=memoryAnnouncementSources[m[0]];
  if(announcement){
@@ -41,6 +42,13 @@ const records=source.filter(m=>m[3]?.trim()).map(m=>{
  const notices=datedAnnouncements.filter(a=>tokens.some(token=>a.text.includes(token)||a.title.includes(token)));
  const packReleases=acquisition.map(a=>Number(a.master.match(/^ShopPack (\d+)$/)?.[1])).map(id=>packDates.get(id)).filter(Boolean);
  const release=[...notices,...packReleases].sort((a,b)=>a.date.localeCompare(b.date))[0];
+ if(m[0]===87&&notices.some(n=>n.source==='Announcement 989'&&n.text.includes('確定で3スロット目までサブアビリティ'))){
+  for(const a of acquisition.filter(a=>a.type==='paid'))a.detail+='。生成時にサブアビリティが3枠付与（お知らせ989）';
+ }
+ if(m[0]===89&&notices.some(n=>n.source==='Announcement 988')){
+  const event=acquisition.find(a=>a.master==='Event 3053');
+  if(event)event.detail+='。12/3・10・17・24の各0:00から翌日23:59まで（JST、お知らせ988）';
+ }
  const firstSeenOn=previous.get(m[0])?.firstSeenOn||reviewedFirstSeen.get(m[0])||(previous.size&&!previous.has(m[0])?capturedAt:null);
  const piece=pieces.find(p=>p[-1]===2&&p[7]===m[0]);
  const generation=piece?{fragments:piece[4],ether:piece[5]?.find(c=>c[-1]===1&&c[0]===8)?.[1]??null,source:'Piece '+piece[0]}:null;

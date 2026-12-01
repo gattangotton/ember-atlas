@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "capturedAt": "2026-11-28",
+  "capturedAt": "2026-12-01",
   "files": {
     "Enhancer": {
       "sha256": "0b507816ec6dae6606b137863d66fa0ff6cd58c32148641ba92ba21d04caf3a5",
@@ -11,8 +11,8 @@
       "bytes": 26785
     },
     "ShopPack": {
-      "sha256": "9b4475f545bef89995fb283d3b34d3f2d3a511b9cdfe78ffe1eae9aa9c92647f",
-      "bytes": 369340
+      "sha256": "4dd444f68f998ff1b2a5d9980b43d6e4d9edd9b86c2ae7623f1dda4163ff8294",
+      "bytes": 374966
     },
     "ShopItem": {
       "sha256": "eeab10d3bc6050b71400bb92d70c6f128507aecea0f6b8de36e581ace0b549a4",
@@ -31,16 +31,16 @@
       "bytes": 92403
     },
     "ShopPackGroup": {
-      "sha256": "d299d2e208e16410b949050a58640a171dd2dfad99c48020cc70e27b332e09d7",
-      "bytes": 129497
+      "sha256": "cdfa4f017a2d82187bd73239f61ba073c19e5f515b3d22115def41ea195e4f3b",
+      "bytes": 130265
     },
     "Piece": {
       "sha256": "994de56a7a11cafe99c88be79079cd567b60013d1d99bd17f31ee74ab6437370",
       "bytes": 24291
     },
     "Announcement": {
-      "sha256": "2c1257f53d673fc152999b48005537fe4d403a2b2950d038c981a4e2318e286b",
-      "bytes": 3694693
+      "sha256": "c2ebcd96054e98bbf4d1fc65db094f575e49358f459b185abe24a64a0177390d",
+      "bytes": 3708844
     }
   },
   "records": [
@@ -97,7 +97,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 2（2026-11-28取得）"
+      "source": "PC版 Enhancer 2（2026-12-01取得）"
     },
     {
       "id": "memory-3",
@@ -146,7 +146,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 3（2026-11-28取得）"
+      "source": "PC版 Enhancer 3（2026-12-01取得）"
     },
     {
       "id": "memory-8",
@@ -195,7 +195,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 8（2026-11-28取得）"
+      "source": "PC版 Enhancer 8（2026-12-01取得）"
     },
     {
       "id": "memory-10",
@@ -250,7 +250,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10（2026-11-28取得）"
+      "source": "PC版 Enhancer 10（2026-12-01取得）"
     },
     {
       "id": "memory-13",
@@ -305,7 +305,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 13（2026-11-28取得）"
+      "source": "PC版 Enhancer 13（2026-12-01取得）"
     },
     {
       "id": "memory-14",
@@ -360,7 +360,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 14（2026-11-28取得）"
+      "source": "PC版 Enhancer 14（2026-12-01取得）"
     },
     {
       "id": "memory-15",
@@ -415,7 +415,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 15（2026-11-28取得）"
+      "source": "PC版 Enhancer 15（2026-12-01取得）"
     },
     {
       "id": "memory-16",
@@ -470,7 +470,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 16（2026-11-28取得）"
+      "source": "PC版 Enhancer 16（2026-12-01取得）"
     },
     {
       "id": "memory-17",
@@ -525,7 +525,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 17（2026-11-28取得）"
+      "source": "PC版 Enhancer 17（2026-12-01取得）"
     },
     {
       "id": "memory-18",
@@ -580,7 +580,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 18（2026-11-28取得）"
+      "source": "PC版 Enhancer 18（2026-12-01取得）"
     },
     {
       "id": "memory-19",
@@ -635,7 +635,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 19（2026-11-28取得）"
+      "source": "PC版 Enhancer 19（2026-12-01取得）"
     },
     {
       "id": "memory-20",
@@ -690,7 +690,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 20（2026-11-28取得）"
+      "source": "PC版 Enhancer 20（2026-12-01取得）"
     },
     {
       "id": "memory-21",
@@ -745,7 +745,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 21（2026-11-28取得）"
+      "source": "PC版 Enhancer 21（2026-12-01取得）"
     },
     {
       "id": "memory-25",
@@ -800,7 +800,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 25（2026-11-28取得）"
+      "source": "PC版 Enhancer 25（2026-12-01取得）"
     },
     {
       "id": "memory-26",
@@ -855,7 +855,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 26（2026-11-28取得）"
+      "source": "PC版 Enhancer 26（2026-12-01取得）"
     },
     {
       "id": "memory-27",
@@ -910,7 +910,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 27（2026-11-28取得）"
+      "source": "PC版 Enhancer 27（2026-12-01取得）"
     },
     {
       "id": "memory-30",
@@ -965,7 +965,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 30（2026-11-28取得）"
+      "source": "PC版 Enhancer 30（2026-12-01取得）"
     },
     {
       "id": "memory-31",
@@ -1020,7 +1020,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 31（2026-11-28取得）"
+      "source": "PC版 Enhancer 31（2026-12-01取得）"
     },
     {
       "id": "memory-32",
@@ -1075,7 +1075,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 32（2026-11-28取得）"
+      "source": "PC版 Enhancer 32（2026-12-01取得）"
     },
     {
       "id": "memory-33",
@@ -1130,7 +1130,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 33（2026-11-28取得）"
+      "source": "PC版 Enhancer 33（2026-12-01取得）"
     },
     {
       "id": "memory-34",
@@ -1185,7 +1185,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 34（2026-11-28取得）"
+      "source": "PC版 Enhancer 34（2026-12-01取得）"
     },
     {
       "id": "memory-35",
@@ -1240,7 +1240,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 35（2026-11-28取得）"
+      "source": "PC版 Enhancer 35（2026-12-01取得）"
     },
     {
       "id": "memory-36",
@@ -1295,7 +1295,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 36（2026-11-28取得）"
+      "source": "PC版 Enhancer 36（2026-12-01取得）"
     },
     {
       "id": "memory-44",
@@ -1350,7 +1350,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 44（2026-11-28取得）"
+      "source": "PC版 Enhancer 44（2026-12-01取得）"
     },
     {
       "id": "memory-45",
@@ -1399,7 +1399,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 45（2026-11-28取得）"
+      "source": "PC版 Enhancer 45（2026-12-01取得）"
     },
     {
       "id": "memory-46",
@@ -1454,7 +1454,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 46（2026-11-28取得）"
+      "source": "PC版 Enhancer 46（2026-12-01取得）"
     },
     {
       "id": "memory-47",
@@ -1503,7 +1503,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 47（2026-11-28取得）"
+      "source": "PC版 Enhancer 47（2026-12-01取得）"
     },
     {
       "id": "memory-48",
@@ -1558,7 +1558,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 48（2026-11-28取得）"
+      "source": "PC版 Enhancer 48（2026-12-01取得）"
     },
     {
       "id": "memory-49",
@@ -1601,7 +1601,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 49（2026-11-28取得）"
+      "source": "PC版 Enhancer 49（2026-12-01取得）"
     },
     {
       "id": "memory-54",
@@ -1656,7 +1656,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 54（2026-11-28取得）"
+      "source": "PC版 Enhancer 54（2026-12-01取得）"
     },
     {
       "id": "memory-55",
@@ -1711,7 +1711,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 55（2026-11-28取得）"
+      "source": "PC版 Enhancer 55（2026-12-01取得）"
     },
     {
       "id": "memory-56",
@@ -1766,7 +1766,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 56（2026-11-28取得）"
+      "source": "PC版 Enhancer 56（2026-12-01取得）"
     },
     {
       "id": "memory-57",
@@ -1821,7 +1821,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 57（2026-11-28取得）"
+      "source": "PC版 Enhancer 57（2026-12-01取得）"
     },
     {
       "id": "memory-58",
@@ -1870,7 +1870,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 58（2026-11-28取得）"
+      "source": "PC版 Enhancer 58（2026-12-01取得）"
     },
     {
       "id": "memory-59",
@@ -1925,7 +1925,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 59（2026-11-28取得）"
+      "source": "PC版 Enhancer 59（2026-12-01取得）"
     },
     {
       "id": "memory-60",
@@ -1968,7 +1968,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 60（2026-11-28取得）"
+      "source": "PC版 Enhancer 60（2026-12-01取得）"
     },
     {
       "id": "memory-61",
@@ -2023,7 +2023,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 61（2026-11-28取得）"
+      "source": "PC版 Enhancer 61（2026-12-01取得）"
     },
     {
       "id": "memory-62",
@@ -2072,7 +2072,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 62（2026-11-28取得）"
+      "source": "PC版 Enhancer 62（2026-12-01取得）"
     },
     {
       "id": "memory-63",
@@ -2127,7 +2127,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 63（2026-11-28取得）"
+      "source": "PC版 Enhancer 63（2026-12-01取得）"
     },
     {
       "id": "memory-64",
@@ -2182,7 +2182,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 64（2026-11-28取得）"
+      "source": "PC版 Enhancer 64（2026-12-01取得）"
     },
     {
       "id": "memory-65",
@@ -2237,7 +2237,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 65（2026-11-28取得）"
+      "source": "PC版 Enhancer 65（2026-12-01取得）"
     },
     {
       "id": "memory-66",
@@ -2286,7 +2286,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 66（2026-11-28取得）"
+      "source": "PC版 Enhancer 66（2026-12-01取得）"
     },
     {
       "id": "memory-67",
@@ -2341,7 +2341,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 67（2026-11-28取得）"
+      "source": "PC版 Enhancer 67（2026-12-01取得）"
     },
     {
       "id": "memory-68",
@@ -2396,7 +2396,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 68（2026-11-28取得）"
+      "source": "PC版 Enhancer 68（2026-12-01取得）"
     },
     {
       "id": "memory-69",
@@ -2451,7 +2451,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 69（2026-11-28取得）"
+      "source": "PC版 Enhancer 69（2026-12-01取得）"
     },
     {
       "id": "memory-70",
@@ -2506,7 +2506,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 70（2026-11-28取得）"
+      "source": "PC版 Enhancer 70（2026-12-01取得）"
     },
     {
       "id": "memory-71",
@@ -2549,7 +2549,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 71（2026-11-28取得）"
+      "source": "PC版 Enhancer 71（2026-12-01取得）"
     },
     {
       "id": "memory-72",
@@ -2604,7 +2604,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 72（2026-11-28取得）"
+      "source": "PC版 Enhancer 72（2026-12-01取得）"
     },
     {
       "id": "memory-73",
@@ -2665,7 +2665,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 73（2026-11-28取得）"
+      "source": "PC版 Enhancer 73（2026-12-01取得）"
     },
     {
       "id": "memory-74",
@@ -2720,7 +2720,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 74（2026-11-28取得）"
+      "source": "PC版 Enhancer 74（2026-12-01取得）"
     },
     {
       "id": "memory-75",
@@ -2775,7 +2775,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 75（2026-11-28取得）"
+      "source": "PC版 Enhancer 75（2026-12-01取得）"
     },
     {
       "id": "memory-76",
@@ -2836,7 +2836,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 76（2026-11-28取得）"
+      "source": "PC版 Enhancer 76（2026-12-01取得）"
     },
     {
       "id": "memory-77",
@@ -2891,7 +2891,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 77（2026-11-28取得）"
+      "source": "PC版 Enhancer 77（2026-12-01取得）"
     },
     {
       "id": "memory-78",
@@ -2952,7 +2952,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 78（2026-11-28取得）"
+      "source": "PC版 Enhancer 78（2026-12-01取得）"
     },
     {
       "id": "memory-79",
@@ -3007,7 +3007,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 79（2026-11-28取得）"
+      "source": "PC版 Enhancer 79（2026-12-01取得）"
     },
     {
       "id": "memory-80",
@@ -3050,7 +3050,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 80（2026-11-28取得）"
+      "source": "PC版 Enhancer 80（2026-12-01取得）"
     },
     {
       "id": "memory-81",
@@ -3105,7 +3105,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 81（2026-11-28取得）"
+      "source": "PC版 Enhancer 81（2026-12-01取得）"
     },
     {
       "id": "memory-82",
@@ -3160,7 +3160,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 82（2026-11-28取得）"
+      "source": "PC版 Enhancer 82（2026-12-01取得）"
     },
     {
       "id": "memory-83",
@@ -3209,7 +3209,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 83（2026-11-28取得）"
+      "source": "PC版 Enhancer 83（2026-12-01取得）"
     },
     {
       "id": "memory-84",
@@ -3264,7 +3264,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 84（2026-11-28取得）"
+      "source": "PC版 Enhancer 84（2026-12-01取得）"
     },
     {
       "id": "memory-85",
@@ -3320,7 +3320,7 @@
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 85（2026-11-28取得）"
+      "source": "PC版 Enhancer 85（2026-12-01取得）"
     },
     {
       "id": "memory-86",
@@ -3363,13 +3363,13 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 86（2026-11-28取得）"
+      "source": "PC版 Enhancer 86（2026-12-01取得）"
     },
     {
       "id": "memory-87",
       "masterId": 87,
       "releaseDate": "2026-12-02",
-      "releaseSource": "ShopPackGroup 24121 / ShopPack 14281",
+      "releaseSource": "Announcement 989",
       "firstSeenOn": "2026-11-28",
       "name": "手のひらに溶ける銀花",
       "rarity": 5,
@@ -3408,24 +3408,24 @@
           "type": "paid",
           "name": "手のひらに溶ける銀花メモリ オーブパック(初回)",
           "master": "ShopPack 14281",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ989）"
         },
         {
           "type": "paid",
           "name": "手のひらに溶ける銀花メモリ オーブパック",
           "master": "ShopPack 14282",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ989）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 87（2026-11-28取得）"
+      "source": "PC版 Enhancer 87（2026-12-01取得）"
     },
     {
       "id": "memory-89",
       "masterId": 89,
-      "releaseDate": null,
-      "releaseSource": null,
+      "releaseDate": "2026-12-03",
+      "releaseSource": "Announcement 988",
       "firstSeenOn": "2026-11-28",
       "name": "師弟の雪あそび",
       "rarity": 4,
@@ -3458,12 +3458,12 @@
           "type": "event",
           "name": "フロスティレリック",
           "master": "Event 3053",
-          "detail": "イベント報酬のメモリのかけら"
+          "detail": "イベント報酬のメモリのかけら。12/3・10・17・24の各0:00から翌日23:59まで（JST、お知らせ988）"
         }
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 89（2026-11-28取得）"
+      "source": "PC版 Enhancer 89（2026-12-01取得）"
     },
     {
       "id": "memory-10001",
@@ -3506,7 +3506,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10001（2026-11-28取得）"
+      "source": "PC版 Enhancer 10001（2026-12-01取得）"
     },
     {
       "id": "memory-10002",
@@ -3549,7 +3549,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10002（2026-11-28取得）"
+      "source": "PC版 Enhancer 10002（2026-12-01取得）"
     },
     {
       "id": "memory-10003",
@@ -3592,7 +3592,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10003（2026-11-28取得）"
+      "source": "PC版 Enhancer 10003（2026-12-01取得）"
     },
     {
       "id": "memory-10004",
@@ -3635,7 +3635,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10004（2026-11-28取得）"
+      "source": "PC版 Enhancer 10004（2026-12-01取得）"
     },
     {
       "id": "memory-10005",
@@ -3684,7 +3684,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10005（2026-11-28取得）"
+      "source": "PC版 Enhancer 10005（2026-12-01取得）"
     },
     {
       "id": "memory-10006",
@@ -3733,7 +3733,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10006（2026-11-28取得）"
+      "source": "PC版 Enhancer 10006（2026-12-01取得）"
     },
     {
       "id": "memory-10007",
@@ -3763,7 +3763,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10007（2026-11-28取得）"
+      "source": "PC版 Enhancer 10007（2026-12-01取得）"
     },
     {
       "id": "memory-10008",
@@ -3806,7 +3806,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10008（2026-11-28取得）"
+      "source": "PC版 Enhancer 10008（2026-12-01取得）"
     },
     {
       "id": "memory-10009",
@@ -3836,7 +3836,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10009（2026-11-28取得）"
+      "source": "PC版 Enhancer 10009（2026-12-01取得）"
     },
     {
       "id": "memory-10010",
@@ -3879,7 +3879,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10010（2026-11-28取得）"
+      "source": "PC版 Enhancer 10010（2026-12-01取得）"
     },
     {
       "id": "memory-10011",
@@ -3922,7 +3922,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10011（2026-11-28取得）"
+      "source": "PC版 Enhancer 10011（2026-12-01取得）"
     },
     {
       "id": "memory-10012",
@@ -3995,7 +3995,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10012（2026-11-28取得）"
+      "source": "PC版 Enhancer 10012（2026-12-01取得）"
     },
     {
       "id": "memory-10013",
@@ -4062,7 +4062,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10013（2026-11-28取得）"
+      "source": "PC版 Enhancer 10013（2026-12-01取得）"
     },
     {
       "id": "memory-10014",
@@ -4111,7 +4111,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10014（2026-11-28取得）"
+      "source": "PC版 Enhancer 10014（2026-12-01取得）"
     },
     {
       "id": "memory-10015",
@@ -4184,7 +4184,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10015（2026-11-28取得）"
+      "source": "PC版 Enhancer 10015（2026-12-01取得）"
     },
     {
       "id": "memory-10016",
@@ -4221,7 +4221,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10016（2026-11-28取得）"
+      "source": "PC版 Enhancer 10016（2026-12-01取得）"
     },
     {
       "id": "memory-10017",
@@ -4251,7 +4251,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10017（2026-11-28取得）"
+      "source": "PC版 Enhancer 10017（2026-12-01取得）"
     },
     {
       "id": "memory-10018",
@@ -4281,7 +4281,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10018（2026-11-28取得）"
+      "source": "PC版 Enhancer 10018（2026-12-01取得）"
     },
     {
       "id": "memory-10019",
@@ -4311,7 +4311,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10019（2026-11-28取得）"
+      "source": "PC版 Enhancer 10019（2026-12-01取得）"
     },
     {
       "id": "memory-10020",
@@ -4384,7 +4384,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10020（2026-11-28取得）"
+      "source": "PC版 Enhancer 10020（2026-12-01取得）"
     },
     {
       "id": "memory-10021",
@@ -4421,7 +4421,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10021（2026-11-28取得）"
+      "source": "PC版 Enhancer 10021（2026-12-01取得）"
     },
     {
       "id": "memory-10022",
@@ -4458,7 +4458,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10022（2026-11-28取得）"
+      "source": "PC版 Enhancer 10022（2026-12-01取得）"
     },
     {
       "id": "memory-10023",
@@ -4488,7 +4488,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10023（2026-11-28取得）"
+      "source": "PC版 Enhancer 10023（2026-12-01取得）"
     },
     {
       "id": "memory-10027",
@@ -4525,7 +4525,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10027（2026-11-28取得）"
+      "source": "PC版 Enhancer 10027（2026-12-01取得）"
     },
     {
       "id": "memory-10028",
@@ -4622,7 +4622,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10028（2026-11-28取得）"
+      "source": "PC版 Enhancer 10028（2026-12-01取得）"
     },
     {
       "id": "memory-10029",
@@ -4652,7 +4652,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10029（2026-11-28取得）"
+      "source": "PC版 Enhancer 10029（2026-12-01取得）"
     },
     {
       "id": "memory-10030",
@@ -4689,7 +4689,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10030（2026-11-28取得）"
+      "source": "PC版 Enhancer 10030（2026-12-01取得）"
     },
     {
       "id": "memory-10031",
@@ -4732,7 +4732,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10031（2026-11-28取得）"
+      "source": "PC版 Enhancer 10031（2026-12-01取得）"
     },
     {
       "id": "memory-10032",
@@ -4768,7 +4768,7 @@
       "acquisition": [],
       "paidAvailable": false,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10032（2026-11-28取得）"
+      "source": "PC版 Enhancer 10032（2026-12-01取得）"
     },
     {
       "id": "memory-10033",
@@ -4817,7 +4817,7 @@
       ],
       "paidAvailable": false,
       "nonPaidAvailable": true,
-      "source": "PC版 Enhancer 10033（2026-11-28取得）"
+      "source": "PC版 Enhancer 10033（2026-12-01取得）"
     }
   ],
   "abilityNames": [

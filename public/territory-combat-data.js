@@ -1,6 +1,6 @@
 // Generated from local game masters; see artifacts/territory-combat-audit.json.
 export const TERRITORY_COMBAT={
-  "capturedAt": "2026-10-17",
+  "capturedAt": "2026-12-01",
   "bonuses": {
     "second": {
       "troop": 10,
@@ -28,7 +28,8 @@ export const TERRITORY_COMBAT={
       11,
       12,
       13,
-      14
+      14,
+      15
     ]
   ],
   "birthplaces": {
@@ -46,7 +47,8 @@ export const TERRITORY_COMBAT={
     "11": "異世界 (NieRシリーズコラボ)",
     "12": "異世界 (ロマサガRSコラボ)",
     "13": "パラデイア (FFBEコラボ)",
-    "14": "異世界 (FF10コラボ)"
+    "14": "異世界 (FF10コラボ)",
+    "15": "異世界 (FF13コラボ)"
   },
   "heroes": {
     "2": {
@@ -705,6 +707,33 @@ export const TERRITORY_COMBAT={
         "弓兵": 1,
         "騎兵": 0.8
       }
+    },
+    "83": {
+      "name": "ライトニング",
+      "birthplace": 15,
+      "efficiency": {
+        "歩兵": 0.8,
+        "弓兵": 0.8,
+        "騎兵": 1
+      }
+    },
+    "84": {
+      "name": "ヴァニラ",
+      "birthplace": 15,
+      "efficiency": {
+        "歩兵": 1,
+        "弓兵": 0.8,
+        "騎兵": 0.8
+      }
+    },
+    "85": {
+      "name": "ノート[聖夜]",
+      "birthplace": 7,
+      "efficiency": {
+        "歩兵": 0.8,
+        "弓兵": 1,
+        "騎兵": 0.8
+      }
     }
   },
   "bosses": {
@@ -758,5 +787,22 @@ export const TERRITORY_COMBAT={
       "monster": 1.3,
       "troop": 1.15
     }
-  ]
+  ],
+  "troopAffinities": {
+    "歩兵": {
+      "歩兵": 1,
+      "弓兵": 1,
+      "騎兵": 1.2
+    },
+    "弓兵": {
+      "歩兵": 1.2,
+      "弓兵": 1,
+      "騎兵": 1
+    },
+    "騎兵": {
+      "歩兵": 1,
+      "弓兵": 1.2,
+      "騎兵": 1
+    }
+  }
 };
