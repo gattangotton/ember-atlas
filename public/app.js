@@ -1,4 +1,4 @@
-import {OFFICIAL_ROADMAP,roadmapDialog,setRoadmapView,setRoadmapFit} from './roadmap-ui.js?v=roadmap-fit';
+import {OFFICIAL_ROADMAP,roadmapDialog,openRoadmapLightbox,setRoadmapView,setRoadmapFit} from './roadmap-ui.js?v=roadmap-lightbox';
 import {createCloudStore} from './cloud-store.js';
 import {cloudApi,setCsrf} from './cloud-api.js';
 import {createCloudRoom} from './cloud-room.js';
@@ -15,9 +15,9 @@ import {allianceOverview,memberExtras} from './alliance-view.js?v=memory-invento
 import {createPartyUI} from './party-ui.js?v=20261201';
 import {validateParties} from './party-model.js?v=20261201';
 import {initializeSession} from './session-ui.js';
-import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=roadmap-fit';
+import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=roadmap-lightbox';
 import {installWorkspacePolicy,workspaceRoute} from './workspace-policy.js';
-import {dashboard} from './dashboard-ui.js?v=roadmap-fit';
+import {dashboard} from './dashboard-ui.js?v=roadmap-lightbox';
 import {createMemoryUI} from './memory-ui.js?v=memory-ability-groups';
 import {validateMemoryInventory} from './memory-model.js?v=memory-inventory';
 import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameResearch,applyGameBuildings,withGameHero} from './game-masters.js?v=release-order';
@@ -312,6 +312,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
  case 'retry-page-data':renderPage();break;
  case 'utility-open':$('#dialog').close();break;case 'raid-index':$('#dialog').close();break;case 'navigate':navigate(b.dataset.route);break;case 'close':$('#dialog').close();break;case 'profile':profileForm();break;
  case 'official-roadmap':modal(OFFICIAL_ROADMAP.title,roadmapDialog(esc),true);break;
+ case 'roadmap-image-open':openRoadmapLightbox(b);break;
+ case 'roadmap-image-close':b.closest('dialog')?.close();break;
  case 'roadmap-view':setRoadmapView(b.closest('.roadmap-viewer'),b.dataset.view);break;
  case 'detail':details(id,Number(b.dataset.grade)||1,b.dataset.characterTab);break;case 'progress-edit':progressForm(id);break;case 'record-add':recordForm();break;case 'record-edit':recordForm(id);break;
  case 'reset-source-values':{
@@ -404,6 +406,7 @@ let dialogOutsideDown=false;
 const outsideDialog=e=>{const d=document.querySelector('#dialog'),r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
 document.querySelector('#dialog').addEventListener('pointerdown',e=>{dialogOutsideDown=outsideDialog(e);});
 document.querySelector('#dialog').addEventListener('click',e=>{if(dialogOutsideDown&&outsideDialog(e))e.currentTarget.close();dialogOutsideDown=false;});
+document.querySelector('#dialog').addEventListener('close',e=>{if(!e.currentTarget.open)e.currentTarget.querySelector('#roadmap-lightbox[open]')?.close();});
 
 // Also expire markers on pages kept open across the fourteen-day boundary.
 setInterval(()=>removeExpiredNewBadges(document),60_000);

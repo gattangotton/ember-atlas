@@ -34,6 +34,7 @@ export function roadmapButton() {
 
 export function roadmapDialog(esc) {
  const r = OFFICIAL_ROADMAP;
+ const image = `<img src="${esc(r.image)}" width="${r.width}" height="${r.height}" alt="${esc(r.title)}" decoding="async">`;
  return `<div class="roadmap-viewer">
   <div class="roadmap-toolbar">
    <p><time datetime="${r.publishedAt}">2026年12月1日公開</time><span> · ${esc(r.source)}</span></p>
@@ -46,11 +47,22 @@ export function roadmapDialog(esc) {
    </select></label>
   </div>
   <div class="roadmap-image" id="roadmap-image" data-roadmap-panel="image" data-fit="full" style="--roadmap-aspect:${r.width} / ${r.height}" role="region" aria-label="ロードマップ画像。拡大時は左右に移動できます。" tabindex="0">
-   <img src="${esc(r.image)}" width="${r.width}" height="${r.height}" alt="${esc(r.title)}。内容は「予定の一覧」で読めます。" decoding="async">
+   <button type="button" class="roadmap-image-trigger" data-action="roadmap-image-open" aria-haspopup="dialog" aria-controls="roadmap-lightbox" aria-label="ロードマップ画像を画面いっぱいに表示">${image}</button>
   </div>
   <div data-roadmap-panel="text" hidden><p>期間限定イベントや利便性を高めるアップデートも随時実施予定です。</p><div class="roadmap-periods">${periods.map(([period,items])=>`<section><h3>${period}</h3><ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul></section>`).join('')}</div></div>
   <p class="hint">開催時期・内容は変更される場合があります。</p>
+  <dialog id="roadmap-lightbox" aria-label="ロードマップ画像の拡大表示">
+   <button type="button" class="roadmap-lightbox-image" data-action="roadmap-image-close" aria-label="ロードマップの拡大表示を閉じる" autofocus>${image}</button>
+  </dialog>
  </div>`;
+}
+
+export function openRoadmapLightbox(trigger) {
+ const lightbox = trigger.closest('.roadmap-viewer')?.querySelector('#roadmap-lightbox');
+ if (!lightbox || lightbox.open) return;
+ trigger.focus({preventScroll:true});
+ lightbox.showModal();
+ lightbox.scrollLeft = 0;
 }
 
 export function setRoadmapView(viewer, selected) {

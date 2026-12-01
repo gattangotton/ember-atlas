@@ -1,6 +1,6 @@
 import {equipmentRoadmap,recentEquipmentSeries} from './equipment-roadmap.js?v=release-order';
 import {sortCharactersByRelease,sortMemories} from './content-order.js';
-import {roadmapButton} from './roadmap-ui.js?v=roadmap-fit';
+import {roadmapButton} from './roadmap-ui.js?v=roadmap-lightbox';
 import {releaseHighlights} from './whats-new.js?v=20261201';
 import {equipmentCopies} from './equipment-inventory.js';
 export function dashboardSummary(records,state,nodes){
