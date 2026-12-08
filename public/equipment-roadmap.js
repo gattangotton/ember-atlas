@@ -1,7 +1,16 @@
-import {japanDate} from './content-order.js';
+import {releaseLabel} from './content-order.js?v=20261209';
 
 const shownReleaseDates=3;
 const series=[
+ {
+  key:'geryon',
+  title:'ゲーリュオーンのレイド武具',
+  releaseDate:'2026-12-19',
+  ids:[20071,20072,20073,20074],
+  materials:[[193,'ゲーリュオーンの爪'],[194,'ゲーリュオーンの肩甲'],[195,'ゲーリュオーンの翼'],[196,'ゲーリュオーンの尾羽']],
+  note:'各武具はG5でサブアビリティの2枠目、G6で3枠目が解放されます。',
+  source:'PC版ゲーム設定 ／ Equipment 20071～20074、Material 20131～20134、Consumable 16033・16035～16038、RaidStage 10066'
+ },
  {
   key:'christmas',
   title:'聖夜イベント武具',
@@ -74,9 +83,8 @@ function artwork(record,esc) {
 
 export function equipmentRoadmap(groups,esc) {
  if(!groups.length)return '';
- const today=japanDate();
  const rows=groups.map(group=>{
-  const status=group.releaseDate?group.releaseDate+(group.releaseDate>today?' 追加予定':' 実装'):'実装日未確認';
+  const status=releaseLabel({releaseDate:group.releaseDate,releaseAt:group.records[0]?.releaseAt});
   return '<details class="craft-series" data-craft-series="'+esc(group.key)+'"><summary>'+
    artwork(group.records[0],esc)+'<span><strong>'+esc(group.title)+'</strong><small>'+esc([status,group.date].filter(Boolean).join(' · '))+'</small></span>'+
    '<b>'+group.records.length+'種 <span aria-hidden="true">＋</span></b></summary>'+
@@ -111,7 +119,7 @@ export function mountEquipmentRoadmap(root,groups,esc) {
    panel.innerHTML='<p class="hint" role="status">素材データを読み込んでいます…</p>';
    body.append(panel);
    try {
-    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=release-order');
+    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=20261209');
     const note=group.note?'<p class="craft-note">'+esc(group.note)+'</p>':'';
     panel.innerHTML=craftingMaterials(group,esc)+craftingTables(group,esc)+note+
      '<details class="craft-source"><summary>確認資料</summary><p>'+esc(group.source)+'</p></details>';

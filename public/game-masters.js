@@ -5,8 +5,8 @@ import {gameBuildingRules} from './building-prerequisites.js';
 export function withGameEquipment(record,data){
  const source=data.equipment?.[record.id];
  if(record.kind!=='equipment'||!source)return record;
- const {name,slot,raid,unlockGrades,power,powerGrades,mainAbilities,equipmentEvidence,masterId,releaseDate,firstSeenOn}=source;
- return {...record,name,slot:slot||record.slot,raid:raid??record.raid,...(unlockGrades?{unlockGrades:[...unlockGrades]}:{}),power,powerGrades:[...powerGrades],mainAbilities:structuredClone(mainAbilities),equipmentEvidence,masterId,releaseDate,firstSeenOn};
+ const {name,slot,raid,unlockGrades,power,powerGrades,mainAbilities,equipmentEvidence,masterId,releaseDate,releaseAt,firstSeenOn}=source;
+ return {...record,name,slot:slot||record.slot,raid:raid??record.raid,...(unlockGrades?{unlockGrades:[...unlockGrades]}:{}),power,powerGrades:[...powerGrades],mainAbilities:structuredClone(mainAbilities),equipmentEvidence,masterId,releaseDate,releaseAt,firstSeenOn};
 }
 
 // Older saved edits often contain only G5/G6. Fill their unknown cells from the
@@ -60,7 +60,8 @@ export function applyGameWorld(mechanics,buildingData,data,images={}){
 // ownership, growth progress and memos live separately and are never changed.
 export function withGameHero(record,data,override){
  const source=data.characters?.[record.id];if(!source)return record;
- const result={...record,...structuredClone(source),commonRevision:'pc-'+(data.capturedAt||'2026-10-03')};
+ const commonRevision=source.commonRevision||data.commonRevision||'pc-'+(data.capturedAt||'2026-10-03');
+ const result={...record,...structuredClone(source),commonRevision};
  return override?.commonRevision===result.commonRevision?{...result,...override}:result;
 }
 

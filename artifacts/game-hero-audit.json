@@ -682,5 +682,14 @@
     "charge": "buff",
     "active": "debuff",
     "levels": 33
+  },
+  {
+    "id": "characters-game-86",
+    "masterId": 86,
+    "previousName": "白幽姫[夜宴]",
+    "name": "白幽姫[夜宴]",
+    "charge": "none",
+    "active": "none",
+    "levels": 33
   }
 ]

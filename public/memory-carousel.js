@@ -1,4 +1,4 @@
-import {japanDate,releaseLabel} from './content-order.js';
+import {japanDate,releaseLabel} from './content-order.js?v=20261209';
 
 export {sortMemories} from './content-order.js';
 export function carouselView(records,esc){

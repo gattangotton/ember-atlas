@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {sortMemories,carouselView} from '../public/memory-carousel.js';
-import {sortCharactersByRelease} from '../public/content-order.js';
+import {releaseLabel,sortCharactersByRelease} from '../public/content-order.js';
 import {SEA_KINGDOM_GEAR} from '../public/raid-data.js';
 import {normalizeAbilityRecord} from '../public/ability-names.js';
 import {unlockedSlots} from '../public/mechanics.js';
@@ -19,17 +19,19 @@ test('Release sorting keeps unknown dates last in both directions and does not m
 test('Recent memory sorting uses verified dates and the first recorded date for undated additions',()=>{
  const {records}=JSON.parse(fs.readFileSync(new URL('../public/data/game-memories.json',import.meta.url)));
  const order=sortMemories(records);
- assert.deepEqual(order.slice(0,4).map(r=>r.masterId),[89,87,86,85]);
- assert.equal(order[0].releaseDate,'2026-12-03');
- assert.equal(order[0].releaseSource,'Announcement 988');
- assert.equal(order[1].releaseDate,'2026-12-02');
- assert.equal(order[2].firstSeenOn,'2026-11-28');
- assert.equal(order[3].releaseDate,'2026-11-27');
+ assert.deepEqual(order.slice(0,5).map(r=>r.masterId),[86,88,89,87,85]);
+ assert.equal(order[0].releaseDate,'2026-12-14');
+ assert.equal(order[1].releaseDate,'2026-12-12');
+ assert.equal(order[2].releaseSource,'Announcement 988');
+ assert.equal(order[3].releaseDate,'2026-12-02');
+ assert.equal(order[4].releaseDate,'2026-11-27');
+ assert.equal(releaseLabel(order[1],'2026-12-12',Date.parse('2026-12-12T14:59:59+09:00')),'2026-12-12 15:00 追加予定');
+ assert.equal(releaseLabel(order[1],'2026-12-12',Date.parse(order[1].releaseAt)),'2026-12-12 実装');
 });
 test('Character release sorting follows the game order, including old IDs added later',()=>{
  const {characters}=JSON.parse(fs.readFileSync(new URL('../public/data/game-heroes.json',import.meta.url)));
  const rows=Object.values(characters);
- assert.deepEqual(sortCharactersByRelease(rows).slice(0,3).map(r=>r.masterId),[85,84,83]);
+ assert.deepEqual(sortCharactersByRelease(rows).slice(0,4).map(r=>r.masterId),[86,85,84,83]);
  assert.equal(sortCharactersByRelease(rows,'oldest')[0].name,'ニュクス');
  const later=sortCharactersByRelease(rows).map(r=>r.name);
  assert.ok(later.indexOf('朱天\u00a0残夜')<later.indexOf('エプレ[情夏]'));

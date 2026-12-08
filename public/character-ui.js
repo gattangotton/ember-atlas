@@ -1,7 +1,7 @@
 import {SKILLS,ROMAN,coreThresholds,coreUnlockText,skillLevels,coreStage,coreEffects,inferCharge} from './mechanics.js';
 import {gameIcon} from './game-icons.js';
-import {contentNewBadge} from './whats-new.js?v=release-order';
-import {releaseLabel} from './content-order.js';
+import {contentNewBadge} from './whats-new.js?v=20261209';
+import {releaseLabel} from './content-order.js?v=20261209';
 
 const tones={火:'#ed795c',水:'#55b8e9',風:'#60c5a0',雷:'#d9b655',土:'#c49a66',光:'#d8c37c',闇:'#a68cde'};
 export function characterCard(r,p,{esc,portrait,favorite,compared}){

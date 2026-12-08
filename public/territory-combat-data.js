@@ -1,6 +1,6 @@
 // Generated from local game masters; see artifacts/territory-combat-audit.json.
 export const TERRITORY_COMBAT={
-  "capturedAt": "2026-12-01",
+  "capturedAt": "2026-12-09",
   "bonuses": {
     "second": {
       "troop": 10,
@@ -734,6 +734,15 @@ export const TERRITORY_COMBAT={
         "弓兵": 1,
         "騎兵": 0.8
       }
+    },
+    "86": {
+      "name": "白幽姫[夜宴]",
+      "birthplace": 4,
+      "efficiency": {
+        "歩兵": 1,
+        "弓兵": 0.8,
+        "騎兵": 0.8
+      }
     }
   },
   "bosses": {
@@ -742,7 +751,8 @@ export const TERRITORY_COMBAT={
     "eclipse": "闇",
     "magatsu": "土",
     "malboro": "風",
-    "jormungand": "水"
+    "jormungand": "水",
+    "geryon": "光"
   },
   "affinities": [
     {

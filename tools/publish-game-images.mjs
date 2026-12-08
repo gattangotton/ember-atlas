@@ -13,7 +13,7 @@ for(const id of new Set(Object.values(game.buildings).flatMap(b=>b.levels.map(l=
 // MonsterOrigin[7] is the artwork reference, distinct from the origin ID.
 // Resolve by the exact boss name so a visually similar monster cannot replace it.
 const originBytes=fs.readFileSync('.work/game-master/MonsterOrigin'),origins=decodeMessagePack(originBytes),raidEvidence=[];
-for(const [key,name] of Object.entries({malacoda:'マラコーダ',chiliat:'チリアット',eclipse:'エクリプス',magatsu:'禍ツ神千刃',malboro:'モルボル',jormungand:'ヨルムンガンド'})){
+for(const [key,name] of Object.entries({malacoda:'マラコーダ',chiliat:'チリアット',eclipse:'エクリプス',magatsu:'禍ツ神千刃',malboro:'モルボル',jormungand:'ヨルムンガンド',geryon:'ゲーリュオーン'})){
  const rows=origins.filter(r=>r[1]===name&&r[0]<10000),ids=[...new Set(rows.map(r=>r[7]?.[0]))];
  if(!rows.length||ids.length!==1||!Number.isInteger(ids[0])||rows.some(r=>r[7]?.[-1]!==2))throw Error('Unverified boss image: '+name);
  out.raids[key]=choose('monster',ids[0],['fullscreen']);

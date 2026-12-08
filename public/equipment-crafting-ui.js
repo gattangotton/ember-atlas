@@ -1,15 +1,18 @@
-import {materialArt} from './material-art.js?v=release-order';
-import {craftingData} from './equipment-crafting-data.js?v=release-order';
-const materialIds={115:40001,116:40002,117:40003,118:40004,218:10071,220:10072,219:10073,217:10074,216:50163,221:50173};
+import {materialArt} from './material-art.js?v=20261209';
+import {craftingData} from './equipment-crafting-data.js?v=20261209';
+const materialIds={115:40001,116:40002,117:40003,118:40004,193:20131,194:20132,195:20133,196:20134,218:10071,220:10072,219:10073,217:10074,216:50163,221:50173};
 const sources={
+ geryon:[['爪・肩甲・翼・尾羽','レイド武具の強化素材','対応する「レイドボス素材BOX v5」などから選択'],['選べるゲーリュオーン素材BOX','配布経路は確認中','1箱につき爪8／肩甲4／翼2／尾羽1のいずれか'],['選べるG1～G4レイドボス素材BOX v5','深淵ゲーリュオーンのクリア条件報酬','G1から順に90秒・80秒・70秒・60秒以内のクリアで各5箱']],
  sea:[['選べる海中王国素材BOX','ワールドアリーナショップ','2,000pt／箱・月5箱'],['選べる海中王国素材BOX','ロイヤルコインショップ','2,000枚／箱・月20箱'],['選べる海中王国素材BOX','エンバースメダル(虹)ショップ','200枚／箱・月10箱'],['選べる海中王国素材BOX','海中王国素材オーブパック','課金パック。内容・購入上限はゲーム内で確認'],['布・珊瑚・貝殻・宝珠','選べる海中王国素材BOXを開封','1箱につき布8／珊瑚4／貝殻2／宝珠1のいずれか']],
  behemoth:[['爪・尻尾・角・触角','ゾーンⅠ～Ⅲ・集結魔獣ベヒーモス討伐','2026/11/1～11/30 23:59 JST。ドロップ報酬'],['ベヒーモス素材BOX','入手先未確認','BOX自体の獲得経路は確認でき次第追加']],
  blueprint:[['FF13コラボコイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['設計図・運命を乗り越える剣閃','専用ショップでコインと交換','ショップ：2026/12/7 23:59 JSTまで']],
- christmas:[['ノート[聖夜]コイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['設計図・手のひらに溶ける銀花','専用ショップでコインと交換','2026/11/30 15:00～2027/1/7 14:59 JST']]
+ christmas:[['ノート[聖夜]コイン','スペシャルクエスト対象の魔獣討伐','基本：通常10枚／集結50枚。コア効果等で増加'],['ノート[聖夜]コイン','「ノート[聖夜]からの討伐依頼」のポイント報酬','2026/12/13 0:00～23:59 JST'],['設計図・手のひらに溶ける銀花','専用ショップでコインと交換','2026/11/30 15:00～2027/1/7 14:59 JST']]
 };
+const choiceBoxArt={sea:[10129,'選べる海中王国素材BOX'],geryon:[10130,'選べるゲーリュオーン素材BOX']};
 export function craftingMaterials(series,esc){
  const materials=series.materials.map(([image,name])=>`<div>${materialArt(image)}<span>${esc(name)}</span></div>`).join('');
- const box=series.key==='sea'?'<div><img src="assets/game/consumable-thumbnail-10129.png" alt="" loading="lazy"><span>選べる海中王国素材BOX</span></div>':'';
+ const art=choiceBoxArt[series.key];
+ const box=art?`<div><img src="assets/game/consumable-thumbnail-${art[0]}.png" alt="" loading="lazy"><span>${esc(art[1])}</span></div>`:'';
  return `<div class="craft-materials">${materials}${box}</div>`;
 }
 export function craftingTables(series,esc){

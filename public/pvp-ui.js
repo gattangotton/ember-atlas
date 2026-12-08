@@ -1,11 +1,11 @@
-import {evaluatePvp, pvpContext, pvpItemChoices, pvpMemoryOptions, rankPvpItems, rankPvpSeconds} from './pvp-model.js';
+import {evaluatePvp, pvpContext, pvpItemChoices, pvpMemoryOptions, rankPvpItems, rankPvpSeconds} from './pvp-model.js?v=20261209';
 import {PVP_ELEMENTS, PVP_TROOPS, pvpEffectWeight} from './pvp-effects.js';
 import {equipmentArt} from './game-art.js';
 import {GAME_ICONS} from './game-icons.js';
 import {gameImages} from './game-image-paths.js';
-import {japanDate, sortCharactersByRelease} from './content-order.js';
+import {japanDate, sortCharactersByRelease} from './content-order.js?v=20261209';
 import {LOOT_SLOTS} from './loot-model.js';
-import {effectWeight, memorySlotCount, SOURCE_LABELS, TRIGGER_KEYS, triggerCondition} from './loadout-model.js?v=20261201';
+import {effectWeight, memorySlotCount, SOURCE_LABELS, TRIGGER_KEYS, triggerCondition} from './loadout-model.js?v=20261209';
 import {effectKey} from './equipment-model.js';
 import {normalizeMemorySelection} from './memory-selection.js';
 import {chargeSummary} from './charge-ui.js';

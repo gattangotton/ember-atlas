@@ -1,21 +1,21 @@
-import {createGoalPlannerUI} from './goal-planner-ui.js';
-import {candidateScore,compareCandidateScores} from './candidate-score.js';
-import {attackFitness,compareFitness,matchesPartner,PARTNER_MATCHES,recommendAttackPartners,recommendAttackLoadout} from './attack-fitness.js';
-import {evaluateTerritoryTeam} from './territory-model.js';
-import {TERRITORY_COMBAT as COMBAT} from './territory-combat-data.js?v=20261201';
-import {newBadge} from './whats-new.js?v=20261201';
+import {createGoalPlannerUI} from './goal-planner-ui.js?v=20261209';
+import {candidateScore,compareCandidateScores} from './candidate-score.js?v=20261209';
+import {attackFitness,compareFitness,matchesPartner,PARTNER_MATCHES,recommendAttackPartners,recommendAttackLoadout} from './attack-fitness.js?v=20261209';
+import {evaluateTerritoryTeam} from './territory-model.js?v=20261209';
+import {TERRITORY_COMBAT as COMBAT} from './territory-combat-data.js?v=20261209';
+import {newBadge} from './whats-new.js?v=20261209';
 import {chargeSummary} from './charge-ui.js';
-import {createTerritoryUI} from './territory-ui.js';
+import {createTerritoryUI} from './territory-ui.js?v=20261209';
 import {memoryTypeKey,normalizeMemorySelection} from './memory-selection.js';
 import {GATHER_DROPS} from './gather-drop-data.js';
 import {LOOT_RACES,LOOT_SLOTS} from './loot-model.js';
 import {equipmentCopies} from './equipment-inventory.js';
-import {simulateLoadout,effectWeight,triggerCondition,memorySlotCount,TRIGGER_KEYS} from './loadout-model.js';
+import {simulateLoadout,effectWeight,triggerCondition,memorySlotCount,TRIGGER_KEYS} from './loadout-model.js?v=20261209';
 import {equipmentArt} from './game-art.js';
-import {ownedCandidates,recommendLoadout} from './loadout-optimizer.js';
+import {ownedCandidates,recommendLoadout} from './loadout-optimizer.js?v=20261209';
 import {calculateGather,RESOURCES} from './gather-model.js';
 import {validatePartySettings} from './party-model.js?v=20261201';
-import {createPvpUI} from './pvp-ui.js';
+import {createPvpUI} from './pvp-ui.js?v=20261209';
 
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ja-JP');
 const gatherResource=n=>n>=1_000_000?(n/1_000_000).toFixed(2)+'M':n.toLocaleString('ja-JP',{maximumFractionDigits:2});
@@ -32,6 +32,7 @@ export function createLoadoutUI(dependencies,mode='loot'){
  const check=(name,label,value,disabled=false)=>`<label class="check"><input type="checkbox" data-sim="${name}" ${value?'checked':''} ${disabled?'disabled':''}>${label}</label>`;
  const button=(action,text,cls='')=>`<button type="button" class="${cls}" data-sim-action="${action}">${text}</button>`;
  const heroCount=()=>mode==='gather'?2:v.battle==='raid'||v.thirdHero?3:2;
+ const availableBosses=()=> (simulation().bosses||[]).filter(b=>!b.raidOnly||v.battle==='raid');
  const memCount=()=>memorySlotCount(state(),simulation())===3||v.thirdMemory?3:2;
  const heroChoices=()=>records().filter(r=>r.kind==='characters'&&(!v.owned||state().progress[r.id]?.owned));
  const heroRecord=id=>heroChoices().find(r=>r.id===id);
@@ -100,7 +101,7 @@ export function createLoadoutUI(dependencies,mode='loot'){
  }
  function attackResult(t){const f=t.factors;return '<section class="panel fitness-result"><h3>編成の適性スコア</h3><div class="territory-metrics"><div><small>比較スコア</small><b>'+(heroRecord(v.heroes[0])?fmt(t.fitness):'—')+'</b></div><div><small>編成ボーナス</small><b>+'+fmt(f.bonus.total)+'%</b></div><div><small>属性相性</small><b>×'+fmt(f.affinity)+'</b></div></div><p class="hint">'+(heroRecord(v.heroes[0])?'兵種効率 '+fmt(f.efficiency*100)+'%。':'リーダーを選択すると適性を評価します。')+(f.attributeUnknown?'敵属性未設定。属性倍率は仮置き。':!f.attributeApplied?'今回の攻撃種類では属性倍率を使用しません。':'')+'比較値であり、実ダメージ・時間平均ではありません。</p><details><summary>各枠のステータス補正</summary>'+f.bonus.rows.map(r=>'<p>'+esc(r.name)+' / '+({second:'セカンド',third:'サード',support:'サポート'}[r.slot])+'：+'+fmt(r.total)+'%（兵種 '+fmt(r.parts.troop)+'・属性 '+fmt(r.parts.element)+'・出身 '+fmt(r.parts.birthplace)+'・Lv '+fmt(r.parts.level)+'）</p>').join('')+'</details></section>';}
  function singlePage(){
-  const bosses=simulation().bosses||[];return `<div data-simulator="${prefix}"><div class="page-heading"><div><div class="eyebrow">TACTICAL UTILITY / LOADOUT LAB</div><h1>${mode==='gather'?'採集プランナー':(mode==='loot'?'素材倍化率':'種族別攻撃力')+'シミュレーター'}</h1><p class="subtitle">${mode==='gather'?'所持品の採集量・速度を比較し、組み合わせを保存。':mode==='loot'?'編成・武具・メモリ・拠点の効果を合わせて、素材収集を比較。':'領域改稿に向けて、所持品の組み合わせと有効な攻撃力補正を比較。'}</p></div><a class="button-link" href="#${mode==='loot'?'attack':'loot'}">${mode==='loot'?'攻撃力':'素材倍化率'}を試算 →</a></div><div class="loot-controls panel sim-controls">${mode==='gather'?gatherControls():select('battle','戦闘場所',Object.entries(BATTLES).filter(([key])=>mode==='attack'||key!=='fieldBoss'),v.battle)}${mode==='gather'?'':select('boss','対象ボス',[['','種族を指定'],...bosses.map(b=>[b.id,b.name+' · '+b.race])],v.boss)}${mode==='gather'?'':select('race','対象種族',LOOT_RACES.map(x=>[x,x]),v.race,v.boss?'disabled':'')}${select('owned','選択するデータ',[['owned','所持品から選ぶ'],['catalog','図鑑から試算']],v.owned?'owned':'catalog')}${mode==='attack'?select('troop','兵種（100%編成）',['歩兵','弓兵','騎兵'].map(x=>[x,x]),v.troop)+select('attackType','攻撃の種類',[['all','共通補正'],['normal','通常攻撃'],['counter','反撃'],['charge','チャージ'],...(v.battle==='raid'?[['active','アクティブ']]:[])],v.attackType)+select('enemyElement','敵の属性',[['auto','対象ボスから自動'],...['火','水','風','土','雷','光','闇'].map(x=>[x,x+'属性'])],v.enemyElement)+select('chargeEffects','チャージスキルの効果',[['off','考慮しない'],['active','バフ・デバフの発動中を比較']],v.chargeEffects):''}</div><div class="panel sim-auto"><div class="actions">${button('auto','所持品から自動編成','primary')}${button('save','編成を保存')}<a href="#progress">保存した編成 →</a></div><p class="hint">${esc(autoNote||'現在の条件と登録済みLv・個体のサブ効果から選びます。自動編成後も入れ替えできます。')}</p></div>${v.battle==='fieldBoss'?'<p class="hint">領域改稿では集結効果を適用しません。雫はフィールドの条件で反映します。</p>':v.battle==='raid'?'<p class="hint">レイドでは雫を適用しません。</p>':''}<div class="loot-layout sim-layout"><section class="sim-builder"><div class="sim-tabs" role="tablist" aria-label="編成する種類">${[['hero','エンバース'],['gear','武具'],['memory','メモリ']].map(([key,name])=>`<button type="button" role="tab" id="${prefix}-tab-${key}" aria-selected="${v.tab===key}" aria-controls="${prefix}-loadout" tabindex="${v.tab===key?0:-1}" data-sim-action="tab-${key}">${name}</button>`).join('')}</div><div class="loot-loadout sim-loadout" role="tabpanel" id="${prefix}-loadout" aria-labelledby="${prefix}-tab-${v.tab}">${v.tab==='hero'?heroesPanel():v.tab==='gear'?gearPanel():memoriesPanel()}</div><div class="sim-clear">${button('clear','編成をクリア','quiet small')}<small class="hint">所持・育成の記録は変更しません</small></div>${sourcesPanel()}</section><section class="loot-results" id="${prefix}-results" aria-label="計算結果">${results()}</section></div>${mode!=='gather'?goalPlanner.panel():''}<details class="panel sim-method"><summary>計算方法・ゲームデータの参照元</summary><p>ゲーム設定の効果値と、登録済みのトリガーLv・武具G・サブ効果を使います。未確認は0と確定せず、判明分と未確認件数を分けます。所持するだけの武具・メモリは加算しません。所持コアは編成に関わらず拠点側へ加算します。</p><p>素材倍化率は条件に合う効果を加算。100%ごとに最低獲得倍率が1増え、端数%でさらに1倍増えます。ミッション報酬は対象外です。</p><p>攻撃力は共通・兵種・リーダー属性・有効な特効の加算値です。チャージの一時効果は選択時に別枠の比較指数へ反映します。アクティブの一時バフ、敵防御、兵士の基礎攻撃力は未計算です。チャージの与ダメージ補正・属性相性・編成ボーナスは適性スコアへ別枠で反映し、この%合計には含めません。スコア＝100×(1＋攻撃力補正÷100)×(1＋編成ボーナス÷100)×得意兵種効率×属性倍率×チャージ与ダメージ倍率。有利属性は通常攻撃・反撃で対魔獣1.3倍。チャージの威力・回転率・回復や防御低下のダメージ換算は未確定で採点外。サポートは編成ボーナスのみです。確率効果のチェックは発動中の試算で、時間平均ではありません。サードとメモリ3枠目の解放後試算は、解放条件を満たした場合の比較です。</p><p>拠点の「その他」は、武具・メモリ・雫と重複しない記録を使います。「ゲーム内の拠点合計」モードは未入力を自動値で補完しません。比較元は画面を開いている間の控えで、種族・戦闘場所の変更で解除します。</p><p class="hint">適性評価の出典：DeckBonus / SoldierOperationEfficiency / FieldSetting、Help 3・4・7・61（2026-10-12再照合）。PC版設定：Hero / Skill / Equipment / Enhancer / Research / FieldArtifact / MonsterOrigin / TroopAbilityAggregation。ヘルプ：3・21・51・61・62・123。雫とボス種族の照合：${esc(simulation().capturedAt||'未確認')}。</p></details></div>`;
+  const bosses=availableBosses();return `<div data-simulator="${prefix}"><div class="page-heading"><div><div class="eyebrow">TACTICAL UTILITY / LOADOUT LAB</div><h1>${mode==='gather'?'採集プランナー':(mode==='loot'?'素材倍化率':'種族別攻撃力')+'シミュレーター'}</h1><p class="subtitle">${mode==='gather'?'所持品の採集量・速度を比較し、組み合わせを保存。':mode==='loot'?'編成・武具・メモリ・拠点の効果を合わせて、素材収集を比較。':'領域改稿に向けて、所持品の組み合わせと有効な攻撃力補正を比較。'}</p></div><a class="button-link" href="#${mode==='loot'?'attack':'loot'}">${mode==='loot'?'攻撃力':'素材倍化率'}を試算 →</a></div><div class="loot-controls panel sim-controls">${mode==='gather'?gatherControls():select('battle','戦闘場所',Object.entries(BATTLES).filter(([key])=>mode==='attack'||key!=='fieldBoss'),v.battle)}${mode==='gather'?'':select('boss','対象ボス',[['','種族を指定'],...bosses.map(b=>[b.id,b.name+' · '+b.race])],v.boss)}${mode==='gather'?'':select('race','対象種族',LOOT_RACES.map(x=>[x,x]),v.race,v.boss?'disabled':'')}${select('owned','選択するデータ',[['owned','所持品から選ぶ'],['catalog','図鑑から試算']],v.owned?'owned':'catalog')}${mode==='attack'?select('troop','兵種（100%編成）',['歩兵','弓兵','騎兵'].map(x=>[x,x]),v.troop)+select('attackType','攻撃の種類',[['all','共通補正'],['normal','通常攻撃'],['counter','反撃'],['charge','チャージ'],...(v.battle==='raid'?[['active','アクティブ']]:[])],v.attackType)+select('enemyElement','敵の属性',[['auto','対象ボスから自動'],...['火','水','風','土','雷','光','闇'].map(x=>[x,x+'属性'])],v.enemyElement)+select('chargeEffects','チャージスキルの効果',[['off','考慮しない'],['active','バフ・デバフの発動中を比較']],v.chargeEffects):''}</div><div class="panel sim-auto"><div class="actions">${button('auto','所持品から自動編成','primary')}${button('save','編成を保存')}<a href="#progress">保存した編成 →</a></div><p class="hint">${esc(autoNote||'現在の条件と登録済みLv・個体のサブ効果から選びます。自動編成後も入れ替えできます。')}</p></div>${v.battle==='fieldBoss'?'<p class="hint">領域改稿では集結効果を適用しません。雫はフィールドの条件で反映します。</p>':v.battle==='raid'?'<p class="hint">レイドでは雫を適用しません。</p>':''}<div class="loot-layout sim-layout"><section class="sim-builder"><div class="sim-tabs" role="tablist" aria-label="編成する種類">${[['hero','エンバース'],['gear','武具'],['memory','メモリ']].map(([key,name])=>`<button type="button" role="tab" id="${prefix}-tab-${key}" aria-selected="${v.tab===key}" aria-controls="${prefix}-loadout" tabindex="${v.tab===key?0:-1}" data-sim-action="tab-${key}">${name}</button>`).join('')}</div><div class="loot-loadout sim-loadout" role="tabpanel" id="${prefix}-loadout" aria-labelledby="${prefix}-tab-${v.tab}">${v.tab==='hero'?heroesPanel():v.tab==='gear'?gearPanel():memoriesPanel()}</div><div class="sim-clear">${button('clear','編成をクリア','quiet small')}<small class="hint">所持・育成の記録は変更しません</small></div>${sourcesPanel()}</section><section class="loot-results" id="${prefix}-results" aria-label="計算結果">${results()}</section></div>${mode!=='gather'?goalPlanner.panel():''}<details class="panel sim-method"><summary>計算方法・ゲームデータの参照元</summary><p>ゲーム設定の効果値と、登録済みのトリガーLv・武具G・サブ効果を使います。未確認は0と確定せず、判明分と未確認件数を分けます。所持するだけの武具・メモリは加算しません。所持コアは編成に関わらず拠点側へ加算します。</p><p>素材倍化率は条件に合う効果を加算。100%ごとに最低獲得倍率が1増え、端数%でさらに1倍増えます。ミッション報酬は対象外です。</p><p>攻撃力は共通・兵種・リーダー属性・有効な特効の加算値です。チャージの一時効果は選択時に別枠の比較指数へ反映します。アクティブの一時バフ、敵防御、兵士の基礎攻撃力は未計算です。チャージの与ダメージ補正・属性相性・編成ボーナスは適性スコアへ別枠で反映し、この%合計には含めません。スコア＝100×(1＋攻撃力補正÷100)×(1＋編成ボーナス÷100)×得意兵種効率×属性倍率×チャージ与ダメージ倍率。有利属性は通常攻撃・反撃で対魔獣1.3倍。チャージの威力・回転率・回復や防御低下のダメージ換算は未確定で採点外。サポートは編成ボーナスのみです。確率効果のチェックは発動中の試算で、時間平均ではありません。サードとメモリ3枠目の解放後試算は、解放条件を満たした場合の比較です。</p><p>拠点の「その他」は、武具・メモリ・雫と重複しない記録を使います。「ゲーム内の拠点合計」モードは未入力を自動値で補完しません。比較元は画面を開いている間の控えで、種族・戦闘場所の変更で解除します。</p><p class="hint">適性評価の出典：DeckBonus / SoldierOperationEfficiency / FieldSetting、Help 3・4・7・61（2026-10-12再照合）。PC版設定：Hero / Skill / Equipment / Enhancer / Research / FieldArtifact / MonsterOrigin / TroopAbilityAggregation。ヘルプ：3・21・51・61・62・123。雫とボス種族の照合：${esc(simulation().capturedAt||'未確認')}。</p></details></div>`;
  }
  function page(){
   if(profile!==state().profile.id){
@@ -129,7 +130,15 @@ export function createLoadoutUI(dependencies,mode='loot'){
   else if(['resource','objective'].includes(key)){v[key]=val;baseline=null;autoNote='';}
   else if(['resourceLevel','droplet'].includes(key))v[key]=Number(val);
   else if(key==='gatherItem')v.gatherItem=t.checked;
-  else if(['battle','race','boss'].includes(key)){v[key]=val;if(key==='boss'&&val)v.race=simulation().bosses.find(b=>b.id===val).race;if(heroCount()===2)v.heroes[2]='';if(v.battle!=='raid'&&v.attackType==='active')v.attackType='all';baseline=null;}
+  else if(['battle','race','boss'].includes(key)){
+   v[key]=val;
+   const boss=availableBosses().find(b=>b.id===v.boss);
+   if(v.boss&&!boss)v.boss='';
+   if(key==='boss'&&boss)v.race=boss.race;
+   if(heroCount()===2)v.heroes[2]='';
+   if(v.battle!=='raid'&&v.attackType==='active')v.attackType='all';
+   baseline=null;
+  }
   else if(key==='owned'){v.owned=val==='owned';v.gear={};v.heroes=['','',''];v.memories=['','',''];v.heroSettings={};v.supports=['',''];}
   else if(key==='grade')v.grade=Number(val);
   else if(['troop','attackType','chargeEffects','enemyElement','heroSort','partnerMatch'].includes(key))v[key]=val;

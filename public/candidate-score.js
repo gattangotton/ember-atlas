@@ -1,4 +1,4 @@
-import {simulateLoadout} from './loadout-model.js';
+import {simulateLoadout} from './loadout-model.js?v=20261209';
 const sum=rows=>rows.reduce((n,e)=>n+(e.value??0),0);
 export function candidateScore(item,type,context,state={}){
  const args={context:{...context,chargeEffects:'off'},base:{mode:'none'},state};

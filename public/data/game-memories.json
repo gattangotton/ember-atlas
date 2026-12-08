@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "capturedAt": "2026-12-01",
+  "capturedAt": "2026-12-09",
   "files": {
     "Enhancer": {
-      "sha256": "0b507816ec6dae6606b137863d66fa0ff6cd58c32148641ba92ba21d04caf3a5",
-      "bytes": 78950
+      "sha256": "2168af277a16094a610ff2681f322bbed47ab14703601f2e72cc2f91c04e3030",
+      "bytes": 79999
     },
     "Ability": {
-      "sha256": "c7a5f2ac9b15935cdff22e6c0bf42b0196c9243f073728d0e81c26fdd78c28ec",
-      "bytes": 26785
+      "sha256": "00c6033b89aa72795955faad04f620f527a9bdbfb85dff6284d4cc16136efd68",
+      "bytes": 26918
     },
     "ShopPack": {
-      "sha256": "4dd444f68f998ff1b2a5d9980b43d6e4d9edd9b86c2ae7623f1dda4163ff8294",
-      "bytes": 374966
+      "sha256": "ad164d8d9d44dabb6615ffbe4efab3afd476782271a7ce01bb6f8c40240e3ac5",
+      "bytes": 383158
     },
     "ShopItem": {
-      "sha256": "eeab10d3bc6050b71400bb92d70c6f128507aecea0f6b8de36e581ace0b549a4",
-      "bytes": 43224
+      "sha256": "b26ec236107fec5ba21e1ce112a8f138fbfb52c473a21c6398ac5ce2cac66314",
+      "bytes": 43296
     },
     "Shop": {
-      "sha256": "56e2db382eb45c751c78c25b518988d0dc7a356adddfd8f6f12eee19a6df9ded",
-      "bytes": 41927
+      "sha256": "3a483295f0f2e8f847b2a5a703ca0fc3cb38646d851e5a991f555e5efef5294d",
+      "bytes": 41967
     },
     "Event": {
-      "sha256": "100cead45627c025f5d777735f5f9c28c2f0b399acdf8cb65d82e7dee9b53268",
-      "bytes": 661918
+      "sha256": "24b22ff5c0d15bb8204a169ee911133f6d9802add4dfc0f4f9954abcc606be62",
+      "bytes": 665414
     },
     "Consumable": {
-      "sha256": "241c675192d9f5affe1254648ac1a4960c8d03ec4d1e231f5c9d9c8a51c4a789",
-      "bytes": 92403
+      "sha256": "b23dc3b5243a123ad7dbb5921107b81e6aef989181138bbe8ebac0492e76f087",
+      "bytes": 93783
     },
     "ShopPackGroup": {
-      "sha256": "cdfa4f017a2d82187bd73239f61ba073c19e5f515b3d22115def41ea195e4f3b",
-      "bytes": 130265
+      "sha256": "4386719f7d49080115f0472fa47cc67eec7ff2a72f5381443650a638e9fb3a31",
+      "bytes": 133372
     },
     "Piece": {
-      "sha256": "994de56a7a11cafe99c88be79079cd567b60013d1d99bd17f31ee74ab6437370",
-      "bytes": 24291
+      "sha256": "06bfea616504251bf3890c6bf035d190775abbc68a9bf9103521ccba8f681103",
+      "bytes": 24547
     },
     "Announcement": {
-      "sha256": "c2ebcd96054e98bbf4d1fc65db094f575e49358f459b185abe24a64a0177390d",
-      "bytes": 3708844
+      "sha256": "c1d1fcc1c0b6fddd9c5390b677158e1e8b7c190e60aa96d023a2c29a61c49995",
+      "bytes": 3765832
     }
   },
   "records": [
@@ -86,18 +86,18 @@
           "type": "paid",
           "name": "盤上の師弟対決メモリ オーブパック (初回)",
           "master": "ShopPack 11521",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ487）"
         },
         {
           "type": "paid",
           "name": "盤上の師弟対決メモリ オーブパック",
           "master": "ShopPack 11522",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ487）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 2（2026-12-01取得）"
+      "source": "PC版 Enhancer 2（2026-12-09取得）"
     },
     {
       "id": "memory-3",
@@ -135,18 +135,18 @@
           "type": "paid",
           "name": "青いバラの花言葉メモリ オーブパック (初回)",
           "master": "ShopPack 10511",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ243）"
         },
         {
           "type": "paid",
           "name": "青いバラの花言葉メモリ オーブパック",
           "master": "ShopPack 10512",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ243）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 3（2026-12-01取得）"
+      "source": "PC版 Enhancer 3（2026-12-09取得）"
     },
     {
       "id": "memory-8",
@@ -184,18 +184,18 @@
           "type": "paid",
           "name": "茶道も武人の嗜みメモリ オーブパック (初回)",
           "master": "ShopPack 10541",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ258）"
         },
         {
           "type": "paid",
           "name": "茶道も武人の嗜みメモリ オーブパック",
           "master": "ShopPack 10542",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ258）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 8（2026-12-01取得）"
+      "source": "PC版 Enhancer 8（2026-12-09取得）"
     },
     {
       "id": "memory-10",
@@ -239,18 +239,18 @@
           "type": "paid",
           "name": "氷の枷メモリ オーブパック(初回)",
           "master": "ShopPack 12921",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ743）"
         },
         {
           "type": "paid",
           "name": "氷の枷メモリ オーブパック",
           "master": "ShopPack 12922",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ743）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 10（2026-12-01取得）"
+      "source": "PC版 Enhancer 10（2026-12-09取得）"
     },
     {
       "id": "memory-13",
@@ -294,18 +294,18 @@
           "type": "paid",
           "name": "スカベンジャーハントの季節メモリ オーブパック(初回)",
           "master": "ShopPack 12721",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ718）"
         },
         {
           "type": "paid",
           "name": "スカベンジャーハントの季節メモリ オーブパック",
           "master": "ShopPack 12722",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ718）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 13（2026-12-01取得）"
+      "source": "PC版 Enhancer 13（2026-12-09取得）"
     },
     {
       "id": "memory-14",
@@ -349,18 +349,18 @@
           "type": "paid",
           "name": "新しい絵本メモリ オーブパック (初回)",
           "master": "ShopPack 11201",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ439）"
         },
         {
           "type": "paid",
           "name": "新しい絵本メモリ オーブパック",
           "master": "ShopPack 11202",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ439）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 14（2026-12-01取得）"
+      "source": "PC版 Enhancer 14（2026-12-09取得）"
     },
     {
       "id": "memory-15",
@@ -459,18 +459,18 @@
           "type": "paid",
           "name": "楽しい夢を見ていって!メモリ オーブパック (初回)",
           "master": "ShopPack 11511",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ489）"
         },
         {
           "type": "paid",
           "name": "楽しい夢を見ていって!メモリ オーブパック",
           "master": "ShopPack 11512",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ489）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 16（2026-12-01取得）"
+      "source": "PC版 Enhancer 16（2026-12-09取得）"
     },
     {
       "id": "memory-17",
@@ -514,18 +514,18 @@
           "type": "paid",
           "name": "ぬいぐる眠(みん)メモリ オーブパック (初回)",
           "master": "ShopPack 11401",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ477）"
         },
         {
           "type": "paid",
           "name": "ぬいぐる眠(みん)メモリ オーブパック",
           "master": "ShopPack 11402",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ477）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 17（2026-12-01取得）"
+      "source": "PC版 Enhancer 17（2026-12-09取得）"
     },
     {
       "id": "memory-18",
@@ -569,18 +569,18 @@
           "type": "paid",
           "name": "美しき覚悟メモリ オーブパック (初回)",
           "master": "ShopPack 10641",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ289）"
         },
         {
           "type": "paid",
           "name": "美しき覚悟メモリ オーブパック",
           "master": "ShopPack 10642",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ289）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 18（2026-12-01取得）"
+      "source": "PC版 Enhancer 18（2026-12-09取得）"
     },
     {
       "id": "memory-19",
@@ -624,18 +624,18 @@
           "type": "paid",
           "name": "明日、ここで、あなたとメモリ オーブパック (初回)",
           "master": "ShopPack 11061",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ415）"
         },
         {
           "type": "paid",
           "name": "明日、ここで、あなたとメモリ オーブパック",
           "master": "ShopPack 11062",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ415）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 19（2026-12-01取得）"
+      "source": "PC版 Enhancer 19（2026-12-09取得）"
     },
     {
       "id": "memory-20",
@@ -679,18 +679,18 @@
           "type": "paid",
           "name": "とある昼下がりの対話篇メモリ オーブパック (初回)",
           "master": "ShopPack 10711",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ303）"
         },
         {
           "type": "paid",
           "name": "とある昼下がりの対話篇メモリ オーブパック",
           "master": "ShopPack 10712",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ303）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 20（2026-12-01取得）"
+      "source": "PC版 Enhancer 20（2026-12-09取得）"
     },
     {
       "id": "memory-21",
@@ -734,18 +734,18 @@
           "type": "paid",
           "name": "発展を支える力メモリ オーブパック(初回)",
           "master": "ShopPack 12461",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ649）"
         },
         {
           "type": "paid",
           "name": "発展を支える力メモリ オーブパック",
           "master": "ShopPack 12462",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ649）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 21（2026-12-01取得）"
+      "source": "PC版 Enhancer 21（2026-12-09取得）"
     },
     {
       "id": "memory-25",
@@ -789,18 +789,18 @@
           "type": "paid",
           "name": "同盟の真価メモリ オーブパック (初回)",
           "master": "ShopPack 11611",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ503）"
         },
         {
           "type": "paid",
           "name": "同盟の真価メモリ オーブパック",
           "master": "ShopPack 11612",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ503）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 25（2026-12-01取得）"
+      "source": "PC版 Enhancer 25（2026-12-09取得）"
     },
     {
       "id": "memory-26",
@@ -844,18 +844,18 @@
           "type": "paid",
           "name": "残火の七重奏メモリ オーブパック(初回)",
           "master": "ShopPack 11941",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ567）"
         },
         {
           "type": "paid",
           "name": "残火の七重奏メモリ オーブパック",
           "master": "ShopPack 11942",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ567）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 26（2026-12-01取得）"
+      "source": "PC版 Enhancer 26（2026-12-09取得）"
     },
     {
       "id": "memory-27",
@@ -1229,18 +1229,18 @@
           "type": "paid",
           "name": "NieRシリーズメモリ オーブパック (初回)",
           "master": "ShopPack 70741",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ543）"
         },
         {
           "type": "paid",
           "name": "NieRシリーズメモリ オーブパック",
           "master": "ShopPack 70742",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ543）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 35（2026-12-01取得）"
+      "source": "PC版 Enhancer 35（2026-12-09取得）"
     },
     {
       "id": "memory-36",
@@ -1284,18 +1284,18 @@
           "type": "paid",
           "name": "NieRシリーズ違う空、新たな試練メモリ オーブパック (初回)",
           "master": "ShopPack 70631",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ525）"
         },
         {
           "type": "paid",
           "name": "NieRシリーズ違う空、新たな試練メモリ オーブパック",
           "master": "ShopPack 70632",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ525）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 36（2026-12-01取得）"
+      "source": "PC版 Enhancer 36（2026-12-09取得）"
     },
     {
       "id": "memory-44",
@@ -1339,18 +1339,18 @@
           "type": "paid",
           "name": "夏の日差しは水面に弾けメモリ オーブパック (初回)",
           "master": "ShopPack 11281",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ455）"
         },
         {
           "type": "paid",
           "name": "夏の日差しは水面に弾けメモリ オーブパック",
           "master": "ShopPack 11282",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ455）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 44（2026-12-01取得）"
+      "source": "PC版 Enhancer 44（2026-12-09取得）"
     },
     {
       "id": "memory-45",
@@ -1443,18 +1443,18 @@
           "type": "paid",
           "name": "蒼炎いまだ燃え尽きずメモリ オーブパック(初回)",
           "master": "ShopPack 12011",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ584）"
         },
         {
           "type": "paid",
           "name": "蒼炎いまだ燃え尽きずメモリ オーブパック",
           "master": "ShopPack 12012",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ584）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 46（2026-12-01取得）"
+      "source": "PC版 Enhancer 46（2026-12-09取得）"
     },
     {
       "id": "memory-47",
@@ -1547,18 +1547,18 @@
           "type": "paid",
           "name": "黄金の旋律に乗せてメモリ オーブパック(初回)",
           "master": "ShopPack 12281",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ621）"
         },
         {
           "type": "paid",
           "name": "黄金の旋律に乗せてメモリ オーブパック",
           "master": "ShopPack 12282",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ621）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 48（2026-12-01取得）"
+      "source": "PC版 Enhancer 48（2026-12-09取得）"
     },
     {
       "id": "memory-49",
@@ -1700,18 +1700,18 @@
           "type": "paid",
           "name": "SaGaシリーズEmber Frontierメモリ オーブパック (初回)",
           "master": "ShopPack 70991",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ669）"
         },
         {
           "type": "paid",
           "name": "SaGaシリーズEmber Frontierメモリ オーブパック",
           "master": "ShopPack 70992",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ669）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 55（2026-12-01取得）"
+      "source": "PC版 Enhancer 55（2026-12-09取得）"
     },
     {
       "id": "memory-56",
@@ -1755,18 +1755,18 @@
           "type": "paid",
           "name": "甘い秘密を召し上がれメモリ オーブパック(初回)",
           "master": "ShopPack 12371",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ637）"
         },
         {
           "type": "paid",
           "name": "甘い秘密を召し上がれメモリ オーブパック",
           "master": "ShopPack 12372",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ637）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 56（2026-12-01取得）"
+      "source": "PC版 Enhancer 56（2026-12-09取得）"
     },
     {
       "id": "memory-57",
@@ -1810,18 +1810,18 @@
           "type": "paid",
           "name": "一年で一番特別な日メモリ オーブパック(初回)",
           "master": "ShopPack 12251",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ605）"
         },
         {
           "type": "paid",
           "name": "一年で一番特別な日メモリ オーブパック",
           "master": "ShopPack 12252",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ605）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 57（2026-12-01取得）"
+      "source": "PC版 Enhancer 57（2026-12-09取得）"
     },
     {
       "id": "memory-58",
@@ -1914,18 +1914,18 @@
           "type": "paid",
           "name": "満天の星に思いを馳せメモリ オーブパック(初回)",
           "master": "ShopPack 12621",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ702）"
         },
         {
           "type": "paid",
           "name": "満天の星に思いを馳せメモリ オーブパック",
           "master": "ShopPack 12622",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ702）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 59（2026-12-01取得）"
+      "source": "PC版 Enhancer 59（2026-12-09取得）"
     },
     {
       "id": "memory-60",
@@ -2012,18 +2012,18 @@
           "type": "paid",
           "name": "たおやかなる黒い翼メモリ オーブパック(初回)",
           "master": "ShopPack 12881",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ733）"
         },
         {
           "type": "paid",
           "name": "たおやかなる黒い翼メモリ オーブパック",
           "master": "ShopPack 12882",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ733）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 61（2026-12-01取得）"
+      "source": "PC版 Enhancer 61（2026-12-09取得）"
     },
     {
       "id": "memory-62",
@@ -2116,18 +2116,18 @@
           "type": "paid",
           "name": "FFBE 相対する信念メモリ オーブパック (初回)",
           "master": "ShopPack 71351",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ762）"
         },
         {
           "type": "paid",
           "name": "FFBE 相対する信念メモリ オーブパック",
           "master": "ShopPack 71352",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ762）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 63（2026-12-01取得）"
+      "source": "PC版 Enhancer 63（2026-12-09取得）"
     },
     {
       "id": "memory-64",
@@ -2171,18 +2171,18 @@
           "type": "paid",
           "name": "FFBE 『想い』が織りなす物語メモリ オーブパック (初回)",
           "master": "ShopPack 71441",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ779）"
         },
         {
           "type": "paid",
           "name": "FFBE 『想い』が織りなす物語メモリ オーブパック",
           "master": "ShopPack 71442",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ779）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 64（2026-12-01取得）"
+      "source": "PC版 Enhancer 64（2026-12-09取得）"
     },
     {
       "id": "memory-65",
@@ -2226,18 +2226,18 @@
           "type": "paid",
           "name": "FFBE 魔人と異界のモーグリ王メモリ オーブパック (初回)",
           "master": "ShopPack 71371",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ764）"
         },
         {
           "type": "paid",
           "name": "FFBE 魔人と異界のモーグリ王メモリ オーブパック",
           "master": "ShopPack 71372",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ764）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 65（2026-12-01取得）"
+      "source": "PC版 Enhancer 65（2026-12-09取得）"
     },
     {
       "id": "memory-66",
@@ -2330,18 +2330,18 @@
           "type": "paid",
           "name": "FF10 聖なる泉にてメモリ オーブパック (初回)",
           "master": "ShopPack 71691",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ794）"
         },
         {
           "type": "paid",
           "name": "FF10 聖なる泉にてメモリ オーブパック",
           "master": "ShopPack 71692",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ794）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 67（2026-12-01取得）"
+      "source": "PC版 Enhancer 67（2026-12-09取得）"
     },
     {
       "id": "memory-68",
@@ -2385,18 +2385,18 @@
           "type": "paid",
           "name": "FF10 歴戦のガードメモリ オーブパック(初回)",
           "master": "ShopPack 71831",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ817）"
         },
         {
           "type": "paid",
           "name": "FF10 歴戦のガードメモリ オーブパック",
           "master": "ShopPack 71832",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ817）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 68（2026-12-01取得）"
+      "source": "PC版 Enhancer 68（2026-12-09取得）"
     },
     {
       "id": "memory-69",
@@ -2440,18 +2440,18 @@
           "type": "paid",
           "name": "FF10 召喚士の旅路と夢メモリ オーブパック (初回)",
           "master": "ShopPack 71751",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ809）"
         },
         {
           "type": "paid",
           "name": "FF10 召喚士の旅路と夢メモリ オーブパック",
           "master": "ShopPack 71752",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ809）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 69（2026-12-01取得）"
+      "source": "PC版 Enhancer 69（2026-12-09取得）"
     },
     {
       "id": "memory-70",
@@ -2495,18 +2495,18 @@
           "type": "paid",
           "name": "祝!出航1.5周年♪メモリ オーブパック(初回)",
           "master": "ShopPack 12981",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ783）"
         },
         {
           "type": "paid",
           "name": "祝!出航1.5周年♪メモリ オーブパック",
           "master": "ShopPack 12982",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ783）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 70（2026-12-01取得）"
+      "source": "PC版 Enhancer 70（2026-12-09取得）"
     },
     {
       "id": "memory-71",
@@ -2593,18 +2593,18 @@
           "type": "paid",
           "name": "プールサイドの午睡メモリ オーブパック(初回)",
           "master": "ShopPack 13231",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ834）"
         },
         {
           "type": "paid",
           "name": "プールサイドの午睡メモリ オーブパック",
           "master": "ShopPack 13232",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ834）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 72（2026-12-01取得）"
+      "source": "PC版 Enhancer 72（2026-12-09取得）"
     },
     {
       "id": "memory-73",
@@ -2654,18 +2654,18 @@
           "type": "paid",
           "name": "赤くて甘くてジューシーメモリ オーブパック(初回)",
           "master": "ShopPack 13321",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ851）"
         },
         {
           "type": "paid",
           "name": "赤くて甘くてジューシーメモリ オーブパック",
           "master": "ShopPack 13322",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ851）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 73（2026-12-01取得）"
+      "source": "PC版 Enhancer 73（2026-12-09取得）"
     },
     {
       "id": "memory-74",
@@ -2709,18 +2709,18 @@
           "type": "paid",
           "name": "しあわせを頬張ってメモリ オーブパック(初回)",
           "master": "ShopPack 13571",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ873）"
         },
         {
           "type": "paid",
           "name": "しあわせを頬張ってメモリ オーブパック",
           "master": "ShopPack 13572",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ873）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 74（2026-12-01取得）"
+      "source": "PC版 Enhancer 74（2026-12-09取得）"
     },
     {
       "id": "memory-75",
@@ -2764,18 +2764,18 @@
           "type": "paid",
           "name": "最後の“真剣”勝負メモリ オーブパック(初回)",
           "master": "ShopPack 13621",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ888）"
         },
         {
           "type": "paid",
           "name": "最後の“真剣”勝負メモリ オーブパック",
           "master": "ShopPack 13622",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ888）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 75（2026-12-01取得）"
+      "source": "PC版 Enhancer 75（2026-12-09取得）"
     },
     {
       "id": "memory-76",
@@ -2825,18 +2825,18 @@
           "type": "paid",
           "name": "月より団子メモリ オーブパック(初回)",
           "master": "ShopPack 13661",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ891）"
         },
         {
           "type": "paid",
           "name": "月より団子メモリ オーブパック",
           "master": "ShopPack 13662",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ891）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 76（2026-12-01取得）"
+      "source": "PC版 Enhancer 76（2026-12-09取得）"
     },
     {
       "id": "memory-77",
@@ -2880,18 +2880,18 @@
           "type": "paid",
           "name": "屍の姫に扮してメモリ オーブパック(初回)",
           "master": "ShopPack 13921",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ904）"
         },
         {
           "type": "paid",
           "name": "屍の姫に扮してメモリ オーブパック",
           "master": "ShopPack 13922",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ904）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 77（2026-12-01取得）"
+      "source": "PC版 Enhancer 77（2026-12-09取得）"
     },
     {
       "id": "memory-78",
@@ -2941,18 +2941,18 @@
           "type": "paid",
           "name": "書庫の奥の吸血鬼メモリ オーブパック(初回)",
           "master": "ShopPack 14041",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ927）"
         },
         {
           "type": "paid",
           "name": "書庫の奥の吸血鬼メモリ オーブパック",
           "master": "ShopPack 14042",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ927）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 78（2026-12-01取得）"
+      "source": "PC版 Enhancer 78（2026-12-09取得）"
     },
     {
       "id": "memory-79",
@@ -2996,18 +2996,18 @@
           "type": "paid",
           "name": "エンバース対抗大運動会メモリ オーブパック(初回)",
           "master": "ShopPack 13951",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ911）"
         },
         {
           "type": "paid",
           "name": "エンバース対抗大運動会メモリ オーブパック",
           "master": "ShopPack 13952",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ911）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 79（2026-12-01取得）"
+      "source": "PC版 Enhancer 79（2026-12-09取得）"
     },
     {
       "id": "memory-80",
@@ -3094,18 +3094,18 @@
           "type": "paid",
           "name": "FF13 新天地グラン=パルスメモリ オーブパック (初回)",
           "master": "ShopPack 72201",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ956）"
         },
         {
           "type": "paid",
           "name": "FF13 新天地グラン=パルスメモリ オーブパック",
           "master": "ShopPack 72202",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ956）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 81（2026-12-01取得）"
+      "source": "PC版 Enhancer 81（2026-12-09取得）"
     },
     {
       "id": "memory-82",
@@ -3149,18 +3149,18 @@
           "type": "paid",
           "name": "FF13 使命を課せられた者たちメモリ オーブパック (初回)",
           "master": "ShopPack 72131",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ955）"
         },
         {
           "type": "paid",
           "name": "FF13 使命を課せられた者たちメモリ オーブパック",
           "master": "ShopPack 72132",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ955）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 82（2026-12-01取得）"
+      "source": "PC版 Enhancer 82（2026-12-09取得）"
     },
     {
       "id": "memory-83",
@@ -3253,18 +3253,18 @@
           "type": "paid",
           "name": "FF13 運命を乗り越える剣閃メモリ オーブパック (初回)",
           "master": "ShopPack 71981",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ946）"
         },
         {
           "type": "paid",
           "name": "FF13 運命を乗り越える剣閃メモリ オーブパック",
           "master": "ShopPack 71982",
-          "detail": "メモリのかけらを含むパック"
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ946）"
         }
       ],
       "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 84（2026-12-01取得）"
+      "source": "PC版 Enhancer 84（2026-12-09取得）"
     },
     {
       "id": "memory-85",
@@ -3325,8 +3325,8 @@
     {
       "id": "memory-86",
       "masterId": 86,
-      "releaseDate": null,
-      "releaseSource": null,
+      "releaseDate": "2026-12-14",
+      "releaseSource": "Announcement 1004",
       "firstSeenOn": "2026-11-28",
       "name": "２周年のサプライズ",
       "rarity": 5,
@@ -3360,10 +3360,24 @@
         "ether": 50000,
         "source": "Piece 86"
       },
-      "acquisition": [],
-      "paidAvailable": false,
+      "acquisition": [
+        {
+          "type": "paid",
+          "name": "2周年のサプライズメモリ オーブパック(初回)",
+          "master": "ShopPack 14381",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1004）"
+        },
+        {
+          "type": "paid",
+          "name": "2周年のサプライズメモリ オーブパック",
+          "master": "ShopPack 14382",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1004）"
+        }
+      ],
+      "paidAvailable": true,
       "nonPaidAvailable": false,
-      "source": "PC版 Enhancer 86（2026-12-01取得）"
+      "source": "PC版 Enhancer 86（2026-12-09取得）",
+      "releaseAt": "2026-12-14T15:00:00+09:00"
     },
     {
       "id": "memory-87",
@@ -3420,6 +3434,69 @@
       "paidAvailable": true,
       "nonPaidAvailable": false,
       "source": "PC版 Enhancer 87（2026-12-01取得）"
+    },
+    {
+      "id": "memory-88",
+      "masterId": 88,
+      "releaseDate": "2026-12-12",
+      "releaseSource": "Announcement 1003",
+      "firstSeenOn": "2026-12-09",
+      "name": "祝宴の前に",
+      "rarity": 5,
+      "description": "「……ふふ。これが、今宵のわたくしなのですね」\n\n聖夜の宴を前に、白幽姫は鏡台に向かっていた。\n燭台の灯りに照らされた深紅のドレス。髪の先の小さな白蛇まで、今夜はサンタの衣装でおめかしをしている。\n\n耳飾りを留め、首飾りの傾きを指先で整える。\nいつもの白い着物とはまるで違う装い。鏡に映る自分の佇まいをまじまじと見つめる。\n鏡の中の自分が満足げに笑っていた。\n\n「曇りなき白こそがわたくしの色と思っていましたが……なるほど、紅い装いも悪くありません」\n\n慣れ親しんだ姿の外に、新しい自分の美しさを見つける思いは、殊のほか心地よかった。\n\n「さて……そろそろ参りましょう」\n\n鏡の中で、満足げに微笑んだ自分を見届け、白幽姫はドレスルームの扉を開いた。",
+      "mainEffects": [
+        {
+          "abilityId": 1108,
+          "name": "対精霊攻撃力",
+          "unit": "%",
+          "value": 80
+        },
+        {
+          "abilityId": 508,
+          "name": "対精霊素材倍化率",
+          "unit": "%",
+          "value": 20
+        },
+        {
+          "abilityId": 1011,
+          "name": "闇属性リーダー攻撃力",
+          "unit": "%",
+          "value": 30
+        },
+        {
+          "abilityId": 3301,
+          "name": "スタン時間短縮(秒)",
+          "unit": "秒",
+          "value": 1
+        }
+      ],
+      "mainEffectsKnown": true,
+      "image": "assets/game/enhancer-thumbnail-00088.png",
+      "imageId": 88,
+      "maxSubSlots": 3,
+      "generation": {
+        "fragments": 100,
+        "ether": 50000,
+        "source": "Piece 88"
+      },
+      "acquisition": [
+        {
+          "type": "paid",
+          "name": "祝宴の前にメモリ オーブパック(初回)",
+          "master": "ShopPack 14371",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1003）"
+        },
+        {
+          "type": "paid",
+          "name": "祝宴の前にメモリ オーブパック",
+          "master": "ShopPack 14372",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1003）"
+        }
+      ],
+      "paidAvailable": true,
+      "nonPaidAvailable": false,
+      "source": "PC版 Enhancer 88（2026-12-09取得）",
+      "releaseAt": "2026-12-12T15:00:00+09:00"
     },
     {
       "id": "memory-89",
@@ -5168,6 +5245,7 @@
     "反撃時与ダメージ",
     "反撃被ダメージ",
     "反撃防御効率",
+    "秘宝庫制圧不可短縮(秒)",
     "秘宝庫報酬倍化率",
     "秘宝庫報酬枠追加",
     "被ダメージ",
@@ -5206,6 +5284,7 @@
     "歩兵被ダメージ",
     "歩兵防御効率",
     "歩兵与ダメージ",
+    "宝庫制圧時間短縮(秒)",
     "宝庫制圧不可短縮(秒)",
     "宝庫報酬倍化率",
     "宝庫報酬枠追加",

@@ -45,6 +45,13 @@ for(const h of heroes){
    const effectIds=[...new Set(s[13].flatMap(l=>l[5].map(a=>a[0])))];
    effects=effectIds.map(id=>{const e=effect(id,0);return {name:e.name,unit:e.unit,values:s[13].map(l=>effect(id,l[5].find(a=>a[0]===id)?.[1]??0).value),pattern:''};});
   }
+  if(id===108632){
+   // The passive table contains the permanent bonus. The attack proc has its
+   // own value in the descriptions and must use the proc toggle independently.
+   const proc=textEffects(descriptions).find(e=>e.name==='通常攻撃攻撃力'&&e.unit==='%');
+   if(!proc||proc.values.some(v=>!Number.isFinite(v)))throw Error('Missing normal attack proc '+id);
+   effects.push({...proc,condition:'proc'});
+  }
   record.skills[key]={name:s[1],target:/範囲|周囲|複数|領域/.test(text)?'multiple':/単体/.test(text)?'single':'unknown',shape:/扇形/.test(text)?'fan':/円形/.test(text)?'circle':/長方形/.test(text)?'rectangle':/単体/.test(text)?'none':'unknown',extra:key.startsWith('trigger')?'none':buff&&debuff?'both':buff?'buff':debuff?'debuff':'none',effects:effects.slice(0,20),note:'PC版 Skill '+id+'。各Lvの説明を下に収録。条件付き効果はその条件でのみ適用。'};
   if(effects.length>20)throw Error('Effect overflow '+id);
   record.skillDescriptions[key]=descriptions;record[key]=text.split('\n\n')[0];

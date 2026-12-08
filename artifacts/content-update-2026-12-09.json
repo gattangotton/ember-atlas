@@ -1,0 +1,192 @@
+{
+  "capturedAt": "2026-12-09",
+  "added": {
+    "heroes": [
+      {
+        "masterId": 86,
+        "name": "白幽姫[夜宴]"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "equipment-pc-20071",
+        "masterId": 20071,
+        "name": "サジタリウス・レクス"
+      },
+      {
+        "id": "equipment-pc-20072",
+        "masterId": 20072,
+        "name": "ゲーリュオーンヘルム"
+      },
+      {
+        "id": "equipment-pc-20073",
+        "masterId": 20073,
+        "name": "ゲーリュオーンアーマー"
+      },
+      {
+        "id": "equipment-pc-20074",
+        "masterId": 20074,
+        "name": "ゲーリュオーンブーツ"
+      }
+    ],
+    "memories": [
+      {
+        "masterId": 88,
+        "name": "祝宴の前に"
+      }
+    ]
+  },
+  "changedEquipment": [],
+  "files": {
+    "Ability": {
+      "sha256": "00c6033b89aa72795955faad04f620f527a9bdbfb85dff6284d4cc16136efd68",
+      "changed": true
+    },
+    "Equipment": {
+      "sha256": "1347f27e0fe94dc4efea8ff48827bc5c2e96ecf4a96dabc35a98985378383b4a",
+      "changed": true
+    },
+    "Research": {
+      "sha256": "8c860a4dbf5ac5cbd729ab04717537c66b220a73200a36fbe0def9d686018076",
+      "changed": false
+    },
+    "Building": {
+      "sha256": "82fe4aa9a374138b08776b86156326031537d5424ecc8c55d26040c07d018570",
+      "changed": true
+    },
+    "Hero": {
+      "sha256": "69189498391cce9894b8ed8fe0b538381ed405679dd53145ba97a703fddf9a6c",
+      "changed": true
+    },
+    "Skill": {
+      "sha256": "516b1cef490339d489efc068d6ebe535b12a190793d30c16ffe5ca377ca2a0ae",
+      "changed": true
+    },
+    "HeroActiveSkillLevel": {
+      "sha256": "1ff7d888e6f3fdcb8f9011afc773ed43dae16b5cff5bbd3b4a7a44270a9ae7b8",
+      "changed": null
+    },
+    "CoreAbility": {
+      "sha256": "140fe18cffd29320d337c1b543ed171d7dedd49993ff4c795a4a5f770c73fe1d",
+      "changed": null
+    },
+    "Enhancer": {
+      "sha256": "2168af277a16094a610ff2681f322bbed47ab14703601f2e72cc2f91c04e3030",
+      "changed": true
+    },
+    "ShopPack": {
+      "sha256": "ad164d8d9d44dabb6615ffbe4efab3afd476782271a7ce01bb6f8c40240e3ac5",
+      "changed": true
+    },
+    "ShopPackGroup": {
+      "sha256": "4386719f7d49080115f0472fa47cc67eec7ff2a72f5381443650a638e9fb3a31",
+      "changed": true
+    },
+    "ShopItem": {
+      "sha256": "b26ec236107fec5ba21e1ce112a8f138fbfb52c473a21c6398ac5ce2cac66314",
+      "changed": null
+    },
+    "Shop": {
+      "sha256": "3a483295f0f2e8f847b2a5a703ca0fc3cb38646d851e5a991f555e5efef5294d",
+      "changed": null
+    },
+    "Event": {
+      "sha256": "24b22ff5c0d15bb8204a169ee911133f6d9802add4dfc0f4f9954abcc606be62",
+      "changed": null
+    },
+    "Consumable": {
+      "sha256": "b23dc3b5243a123ad7dbb5921107b81e6aef989181138bbe8ebac0492e76f087",
+      "changed": null
+    },
+    "Piece": {
+      "sha256": "06bfea616504251bf3890c6bf035d190775abbc68a9bf9103521ccba8f681103",
+      "changed": null
+    },
+    "Announcement": {
+      "sha256": "c1d1fcc1c0b6fddd9c5390b677158e1e8b7c190e60aa96d023a2c29a61c49995",
+      "changed": true
+    },
+    "DeckBonus": {
+      "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9",
+      "changed": false
+    },
+    "SoldierOperationEfficiency": {
+      "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64",
+      "changed": false
+    },
+    "HeroBirthplace": {
+      "sha256": "2fc003a5c6386aa4bfcf4b027b486976229167739bdc5e5b4dea5e39920f3169",
+      "changed": null
+    },
+    "FieldSetting": {
+      "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c",
+      "changed": false
+    },
+    "MonsterOrigin": {
+      "sha256": "acd5e1ee252bdde948afd36d3437655bfbc986835114b076f287b9961a2b0d59",
+      "changed": null
+    },
+    "Help": {
+      "sha256": "d34d5752314bcce430d51a830571c28b6da9e84caa5ecfa6e21e2e855df36939",
+      "changed": true
+    },
+    "TroopAbilityAggregation": {
+      "sha256": "f0f250285eaf7e19f7741c013ebeb320ab46fb0951d85248051701beb5d4a639",
+      "changed": null
+    },
+    "EnhancerSetting": {
+      "sha256": "62f9fe1cf7fca8a4c326c6d091d40364fe0139579909f023442f5278fab0e1ba",
+      "changed": null
+    },
+    "FieldArtifact": {
+      "sha256": "ebb67ba4d982c64ba259ff7419c0d7ff4825ec45cd8ae705f4ee5efce50a2ea8",
+      "changed": null
+    }
+  },
+  "comparisonDate": "2026-12-01",
+  "notices": {
+    "maintenance": 995,
+    "conquest": 992,
+    "raidChallenge": 997,
+    "heroPickup": 999,
+    "christmasHunt": 1002,
+    "memoryPack": 1003,
+    "anniversaryMemoryPack": 1004,
+    "research": {
+      "id": 991,
+      "name": "叡智",
+      "availability": "2026-12-11T11:00:00+09:00",
+      "minimumSeason": 4,
+      "minimumLabLevel": 23,
+      "individualNodesInCache": false
+    }
+  },
+  "raid": {
+    "boss": "ゲーリュオーン",
+    "raidIds": [
+      13,
+      14
+    ],
+    "origin": 2020,
+    "element": "光",
+    "race": "精霊",
+    "imageId": 50,
+    "equipmentAvailableAt": "2026-12-19T22:00:00+09:00",
+    "stageObjectives": {
+      "stage": 10066,
+      "boxes": [
+        16035,
+        16036,
+        16037,
+        16038
+      ],
+      "clearWithinSeconds": [
+        90,
+        80,
+        70,
+        60
+      ],
+      "each": 5
+    }
+  }
+}

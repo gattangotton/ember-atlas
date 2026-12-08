@@ -4,8 +4,12 @@ export function japanDate(now=Date.now()) {
  return japanCalendar.format(now);
 }
 
-export function releaseLabel(record,today=japanDate()) {
- if(record.releaseDate)return record.releaseDate+(record.releaseDate>today?' 追加予定':' 実装');
+export function releaseLabel(record,today=japanDate(),now=Date.now()) {
+ if(record.releaseDate){
+  const pending=record.releaseDate>today||record.releaseDate===today&&Date.parse(record.releaseAt)>now;
+  const time=record.releaseAt?.slice(11,16);
+  return record.releaseDate+(pending&&time?' '+time:'')+(pending?' 追加予定':' 実装');
+ }
  if(record.firstSeenOn)return record.firstSeenOn+' 収録（実装日未確認）';
  return '実装日未確認';
 }

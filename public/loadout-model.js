@@ -35,6 +35,7 @@ export function effectWeight(name,context){
 }
 export function lootExpectation(percent){const p=Math.max(0,percent),minimum=1+Math.floor(p/100),chance=round(p%100);return {minimum,maximum:minimum+(chance>0?1:0),chance,expected:round(1+p/100)};}
 export function triggerCondition(record,key){
+ if(record.skills?.[key]?.effects?.some(effect=>effect.condition==='proc'))return 'proc';
  const text=(record.skillDescriptions?.[key]?.[0]||record.skills?.[key]?.note||'').split('※')[0];
  if(/15[％%]減少/.test(text))return 'loss';
  if(/攻撃時に\d+[％%]の確率/.test(text))return 'proc';
@@ -75,10 +76,17 @@ export function simulateLoadout({context,gear=[],heroes=[],memories=[],drops=[],
   if(!h?.record)continue;if(seenHeroes.has(h.record.id))throw Error('同じエンバースは重複して編成できません。');seenHeroes.add(h.record.id);
   for(const key of TRIGGER_KEYS){
    const skill=h.record.skills?.[key];if(!skill){unknown('hero',h.record.name,'トリガー情報未確認');continue;}
-   const condition=triggerCondition(h.record,key),level=h.levels?.[key]??state.progress?.[h.record.id]?.skills?.[key]??0;
+   const effects=skill.effects||[],condition=triggerCondition(h.record,key),level=h.levels?.[key]??state.progress?.[h.record.id]?.skills?.[key]??0;
    const count=condition==='loss'?Math.max(0,Math.min(6,h.stacks||0)):1;
-   if(condition&&((condition==='loss'&&!count)||(condition!=='loss'&&!h.enabled?.[key]))){if(context.mode==='attack')ignored.push(h.record.name+' / '+skill.name+'：条件未発動');continue;}
-   for(const e of skill.effects||[]){const name=condition==='loss'&&/15[％%]減少するたびに攻撃力/.test(e.name)?'攻撃力':e.name;const v=level>0?e.values?.[level-1]:null;add(name,finite(v)?v*count:null,'hero',h.record.name+' / '+skill.name+(level?' Lv.'+level:' Lv未確認'),e.unit);}
+   const inactive=condition&&(condition==='loss'?!count:!h.enabled?.[key]);
+   const scoped=effects.some(e=>e.condition===condition);
+   if(inactive&&context.mode==='attack')ignored.push(h.record.name+' / '+skill.name+'：条件未発動');
+   for(const e of effects){
+    if(inactive&&(!scoped||e.condition===condition))continue;
+    const name=condition==='loss'&&/15[％%]減少するたびに攻撃力/.test(e.name)?'攻撃力':e.name;
+    const v=level>0?e.values?.[level-1]:null;
+    add(name,finite(v)?v*count:null,'hero',h.record.name+' / '+skill.name+(level?' Lv.'+level:' Lv未確認'),e.unit);
+   }
   }
  }
  const seenMemories=new Set();

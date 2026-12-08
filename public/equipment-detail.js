@@ -1,6 +1,6 @@
 import {equipmentPower} from './equipment-model.js';
 import {equipmentArt} from './game-art.js';
-import {raidBadge} from './raid-data.js';
+import {raidBadge} from './raid-data.js?v=20261209';
 export function equipmentDetail(r,esc,inventorySummary,grade=1){
  grade=Math.max(1,Math.min(6,Math.trunc(grade)||1));
  const value=v=>v==null?'未確認':Number(v).toLocaleString('ja-JP',{maximumFractionDigits:3});

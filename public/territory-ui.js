@@ -1,8 +1,8 @@
 import {chargeSummary} from './charge-ui.js';
 import {equipmentCopies} from './equipment-inventory.js';
-import {ownedCandidates} from './loadout-optimizer.js';
-import {recommendTerritory,evaluateTerritoryTeam} from './territory-model.js';
-import {TERRITORY_COMBAT as DATA} from './territory-combat-data.js';
+import {ownedCandidates} from './loadout-optimizer.js?v=20261209';
+import {recommendTerritory,evaluateTerritoryTeam} from './territory-model.js?v=20261209';
+import {TERRITORY_COMBAT as DATA} from './territory-combat-data.js?v=20261209';
 import {equipmentArt} from './game-art.js';
 import {newBadge} from './whats-new.js?v=release-order';
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ja-JP');

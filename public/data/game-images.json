@@ -1,6 +1,10 @@
 {
-  "source": "PC版 Unity AssetBundle（2026-10-03取得）",
+  "source": "PC版 Unity AssetBundle（2026-12-09照合）",
   "equipment": {
+    "equipment-pc-20071": "assets/game/equipment-largethumbnail-00159.png",
+    "equipment-pc-20072": "assets/game/equipment-largethumbnail-00160.png",
+    "equipment-pc-20073": "assets/game/equipment-largethumbnail-00161.png",
+    "equipment-pc-20074": "assets/game/equipment-largethumbnail-00162.png",
     "equipment-fddcd261f5e3ae": "assets/game/equipment-largethumbnail-00248.png",
     "equipment-8520c5b600e28e": "assets/game/equipment-largethumbnail-00304.png",
     "equipment-26d3a583962f3a": "assets/game/equipment-largethumbnail-00103.png",
@@ -227,6 +231,7 @@
     "equipment-pc-50803": "assets/game/equipment-largethumbnail-00342.png"
   },
   "heroes": {
+    "characters-game-86": "assets/game/hero-thumbnail-00086.png",
     "characters-440a28ef782ea8": "assets/game/hero-thumbnail-00002.png",
     "characters-5c52e5ab9a0445": "assets/game/hero-thumbnail-00003.png",
     "characters-8db88140429d09": "assets/game/hero-thumbnail-00004.png",
@@ -427,7 +432,8 @@
     "eclipse": "assets/game/monster-fullscreen-00015.png",
     "magatsu": "assets/game/monster-fullscreen-00022.png",
     "malboro": "assets/game/monster-fullscreen-00024.png",
-    "jormungand": "assets/game/monster-fullscreen-00026.png"
+    "jormungand": "assets/game/monster-fullscreen-00026.png",
+    "geryon": "assets/game/monster-fullscreen-00050.png"
   },
   "icons": {
     "fire": "assets/game/commander-elementaltype-01.png",

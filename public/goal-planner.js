@@ -2,7 +2,7 @@ import {aggregateAbilities,researchSpec,planResearch} from './strategy-model.js'
 import {calculateBuilding} from './building-calculator.js';
 import {BUILDINGS} from './building-definitions.js';
 import {coreEffects,coreStage,coreThresholds,unlockedSlots} from './mechanics.js';
-import {effectWeight,simulateLoadout,TRIGGER_KEYS,triggerCondition} from './loadout-model.js';
+import {effectWeight,simulateLoadout,TRIGGER_KEYS,triggerCondition} from './loadout-model.js?v=20261209';
 
 const finite=Number.isFinite;
 const round=n=>Math.round(n*1e6)/1e6;
@@ -97,7 +97,9 @@ export function createGoalCandidates(args,{buildings={buildings:[]}}={}){
  for(const [i,h] of (args.heroes||[]).entries()){
   if(!h.record||h.support)continue;
   for(const key of TRIGGER_KEYS){const skill=h.record.skills?.[key],current=h.levels?.[key]??state.progress?.[h.record.id]?.skills?.[key]??0,condition=triggerCondition(h.record,key);
-   if(!skill||!current||condition&&(condition==='loss'?!h.stacks:!h.enabled?.[key]))continue;
+   if(!skill||!current)continue;
+   const scoped=skill.effects?.some(effect=>effect.condition===condition);
+   if(condition&&!scoped&&(condition==='loss'?!h.stacks:!h.enabled?.[key]))continue;
    for(let lv=current+1;lv<=7;lv++){
     const p=empty(),before=simulateLoadout({...args,heroes:[h],gear:[],memories:[],drops:[],base:{mode:'none'}}),after=simulateLoadout({...args,heroes:[{...h,levels:{...h.levels,[key]:lv}}],gear:[],memories:[],drops:[],base:{mode:'none'}});
     if(before.unknown||after.unknown)continue;

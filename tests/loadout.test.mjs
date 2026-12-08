@@ -95,9 +95,23 @@ test('Loot thresholds 0, 100 and 200 preserve guaranteed multipliers and fractio
  assert.deepEqual(lootExpectation(250.5),{minimum:3,maximum:4,chance:50.5,expected:3.505});
 });
 test('Shipped simulation data has source-linked drops, verified races and research unlock',()=>{
- const d=JSON.parse(fs.readFileSync('public/data/game-simulation.json'));assert.equal(d.drops.length,50);assert.equal(d.bosses.length,6);
+ const d=JSON.parse(fs.readFileSync('public/data/game-simulation.json'));assert.equal(d.drops.length,50);assert.equal(d.bosses.length,7);
  assert.equal(d.bosses.find(b=>b.id==='chiliat').race,'超獣');assert.equal(d.bosses.find(b=>b.id==='jormungand').race,'龍');
+ const geryon=d.bosses.find(b=>b.id==='geryon');
+ assert.equal(geryon.race,'精霊');assert.deepEqual(geryon.masterIds,[2020]);assert.equal(geryon.raidOnly,true);
  assert.equal(d.drops.find(d=>d.id==='3116').value,9);assert.equal(d.drops.find(d=>d.id==='3026').value,60);
  assert.ok(d.drops.every(x=>Number.isFinite(x.value)&&x.source&&x.duration===3600));
  assert.equal(memorySlotCount({},d),2);assert.equal(memorySlotCount({research:{[d.memorySlots.researchId]:1}},d),3);
+});
+test('White Phantom Night Feast keeps its spirit bonus while the normal-attack proc is off',()=>{
+ const {characters}=JSON.parse(fs.readFileSync('public/data/game-heroes.json'));
+ const record={...characters['characters-game-86'],id:'characters-game-86'};
+ const target={mode:'attack',race:'精霊',battle:'raid',troop:'歩兵',attackType:'normal'};
+ const selected={record,levels:{trigger1:7,trigger2:7,trigger3:7}};
+ const trigger2=(ctx,enabled)=>simulateLoadout({context:ctx,heroes:[{...selected,enabled:{trigger2:enabled}}],base:none})
+  .entries.filter(e=>e.label.includes('華麗なる装い')).map(e=>[e.name,e.value]);
+ assert.deepEqual(trigger2(target,false),[['対精霊攻撃力',189]]);
+ assert.deepEqual(trigger2(target,true),[['対精霊攻撃力',189],['通常攻撃攻撃力',1050]]);
+ assert.deepEqual(trigger2({...target,attackType:'charge'},true),[['対精霊攻撃力',189]]);
+ assert.deepEqual(trigger2({...target,battle:'pvp',race:''},false),[]);
 });

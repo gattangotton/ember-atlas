@@ -8,11 +8,11 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  const read=n=>JSON.parse(fs.readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
  const masters=read('game-masters'),images=read('game-images');
  const records=masters.extraRecords.map(r=>({...r,...masters.equipment[r.id],portrait:images.equipment[r.id]}));
- const hero={id:'characters-game-85',name:'ノート[聖夜]',kind:'characters',portrait:images.heroes['characters-game-85'],releaseOrder:924};
+ const hero={...read('game-heroes').extraRecords.find(r=>r.masterId===86),portrait:images.heroes['characters-game-86']};
  records.push(hero);
  const series=recentEquipmentSeries(records);
  const html=dashboard({records,state:{profile:{name:'test'}},nodes:[],memories:[],esc:String,icon:()=>'',progressRow:()=>''});
- assert.deepEqual(series.map(s=>s.key),['christmas','behemoth','blueprint','sea']);
+ assert.deepEqual(series.map(s=>s.key),['geryon','christmas','behemoth','blueprint']);
  for(const group of series){
   assert.ok(html.includes('<details class="craft-series" data-craft-series="'+group.key+'"'));
   for(const record of group.records)assert.ok(equipmentSeriesItems(group,String).includes('src="'+record.portrait+'"'));
@@ -20,8 +20,9 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  assert.ok(html.includes('data-action="detail" data-id="'+hero.id+'"'));
  assert.ok(!html.includes('craft-costs'));
  assert.ok(!html.includes('src=""'));
- const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-05'}]);
- assert.deepEqual(next.map(s=>s.key),['release-2026-12-05','christmas','behemoth','blueprint']);
+ assert.match(html,/2026\.12\.09 UPDATE/);
+ const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-20'}]);
+ assert.deepEqual(next.map(s=>s.key),['release-2026-12-20','geryon','christmas']);
  assert.deepEqual([50801,50802,50803].map(id=>craftingData[id].total[50173]),[68,74,60]);
 });
 test('Dashboard counts owned copies, researched nodes and actionable skill goals without seeding progress',()=>{

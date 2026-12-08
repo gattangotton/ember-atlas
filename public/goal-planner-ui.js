@@ -1,5 +1,5 @@
 import {plannerBetaAccess} from './planner-beta-access.js';
-import {createGoalCandidates,recommendGoalPlans,mergePackages,subAbilityHeadroom} from './goal-planner.js';
+import {createGoalCandidates,recommendGoalPlans,mergePackages,subAbilityHeadroom} from './goal-planner.js?v=20261209';
 import {formatDuration,formatBuildingResource} from './building-model.js';
 import {newBadge,PLANNER_DATE} from './whats-new.js?v=release-order';
 

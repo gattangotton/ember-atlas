@@ -1,8 +1,8 @@
-import {contentNewBadge} from './whats-new.js?v=release-order';
+import {contentNewBadge} from './whats-new.js?v=20261209';
 import {equipmentArt} from './game-art.js';
 import {equipmentCopies} from './equipment-inventory.js';
 import {equipmentCurves,abilityFamily} from './growth-patterns.js';
-import {raidBadge,raidBossFor} from './raid-data.js';
+import {raidBadge,raidBossFor} from './raid-data.js?v=20261209';
 import {EQUIPMENT_SLOTS,EQUIPMENT_FILTERS,equipmentPower,sortEquipment,equipmentMatches,effectKey,validateEquipmentPatterns} from './equipment-model.js';
 import {validateMechanics} from './mechanics.js';
 export function createEquipmentUI(ctx){

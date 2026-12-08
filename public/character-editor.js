@@ -1,4 +1,4 @@
-import {SKILLS,coreEffects,coreThresholds,coreUnlockText,inferCharge,validateMechanics} from './mechanics.js';
+import {SKILLS,coreEffects,coreThresholds,coreUnlockText,inferCharge,validateMechanics} from './mechanics.js?v=20261209';
 
 export function createCharacterEditor({esc,modal,records,upsert,save,rebuild,render,toast,growth}){
  let serial=0;
