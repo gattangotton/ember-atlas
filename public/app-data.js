@@ -5,7 +5,7 @@ const commonDataFiles=[
 const updatedDataFiles=new Set(['game-masters','game-heroes','game-memories','game-simulation']);
 
 export async function fetchAppData(name) {
- const revision=updatedDataFiles.has(name)?'?v=20261209':'';
+ const revision=['mechanics','game-masters'].includes(name)?'?v=20261212':updatedDataFiles.has(name)?'?v=20261209':'';
  const response=await fetch('data/'+name+'.json'+revision);
  if(!response.ok)throw Error('データを読み込めませんでした。');
  return response.json();

@@ -1,4 +1,4 @@
-import {GAME_RESEARCH_ICONS} from './game-research-icons.js';
+import {GAME_RESEARCH_ICONS} from './game-research-icons.js?v=20261212';
 import {abilityName} from './ability-names.js';
 import {RESEARCH_ICON_DATA} from './research-icon-data.js';
 const canonicalIcons=Object.fromEntries(Object.entries(RESEARCH_ICON_DATA).map(([name,icon])=>[abilityName(name),icon]));

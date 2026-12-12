@@ -4,7 +4,8 @@ export const NEW_ROUTES = new Set(['characters', 'raids', 'consumables', 'resear
 export const NEW_DURATION_MS=14*24*60*60*1000;
 export const RELEASE_DATE='2026-10-17';
 export const PLANNER_DATE='2026-10-28';
-export const CONTENT_CAPTURED_ON='2026-12-09';
+export const CONTENT_CAPTURED_ON='2026-12-12';
+export const WISDOM_RELEASE_DATE='2026-12-11';
 const releaseTime=date=>Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(date)?date+'T00:00:00+09:00':date);
 export function isNew(updatedAt,now=Date.now()) {
  const start=releaseTime(updatedAt);
@@ -28,7 +29,7 @@ for(const id of ['characters-game-84','memory-81','memory-82'])CONTENT_UPDATES[i
 for(let n=74;n<=80;n++)CONTENT_UPDATES['research-3-'+n]='2026-11-20';
 for(const id of ['characters-game-85','memory-85','memory-86','memory-87','memory-89','equipment-pc-50801','equipment-pc-50802','equipment-pc-50803'])CONTENT_UPDATES[id]='2026-11-28';
 for(const id of ['memory-87','memory-89'])CONTENT_UPDATES[id]='2026-12-01';
-for(const route of ['characters','equipment','raids','memories','research'])ROUTE_UPDATES[route]=CONTENT_CAPTURED_ON;
+for(const route of ['characters','equipment','raids','memories','research'])ROUTE_UPDATES[route]=route==='research'?WISDOM_RELEASE_DATE:'2026-12-09';
 Object.assign(CONTENT_UPDATES,{
  'characters-game-86':'2026-12-10T15:00:00+09:00',
  'memory-88':'2026-12-12T15:00:00+09:00',
@@ -51,7 +52,7 @@ export function releaseHighlights({hero,memories,equipment,esc}) {
   '<a href="#raids"><img src="assets/game/monster-thumbnail-00050.png" alt="" width="44" height="44" loading="lazy"><div><h3>ゲーリュオーン</h3><p>光属性・精霊。討伐素材で作るレイド武具4種を追加。</p><span>レイド武具を見る →</span></div></a>'+
   '<a href="#memories"><img src="assets/game/enhancer-thumbnail-00088.png" alt="" width="44" height="44" loading="lazy"><div><h3>メモリの追加・販売情報</h3>'+
   (memoryNames?'<p>'+memoryNames+'</p>':'')+'<span>メモリ図鑑へ →</span></div></a>'+
-  '<a href="#research"><img src="assets/game/research/00122.png" alt="" width="44" height="44" loading="lazy"><div><h3>新研究系統「叡智」</h3><p>12/11 11:00頃に追加予定。シーズン4以降・研究所Lv23以上。</p><span>研究ツリーへ →</span></div></a>'+
+  '<a href="#research" data-lab="group" data-id="叡智"><img src="assets/game/research/00074.png" alt="" width="44" height="44" loading="lazy"><div><h3>新研究系統「叡智」</h3><p>51項目の効果・資源・基本時間・前提条件を収録。研究所Lv23から。</p><span>研究ツリーへ →</span></div></a>'+
   '</div><details class="release-notices"><summary>12月のゲーム内お知らせ</summary>'+
   '<ul><li>12/8 v3.0.20。宝庫・秘宝庫の制圧制限解除通知と、集結準備を自動で5分に設定するオプションを追加。</li>'+
   '<li>12/10 15:00 白幽姫[夜宴]のピックアップ召喚開始。</li>'+

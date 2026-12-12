@@ -20,7 +20,8 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  assert.ok(html.includes('data-action="detail" data-id="'+hero.id+'"'));
  assert.ok(!html.includes('craft-costs'));
  assert.ok(!html.includes('src=""'));
- assert.match(html,/2026\.12\.09 UPDATE/);
+ assert.match(html,/2026\.12\.12 UPDATE/);
+ assert.match(html,/href="#research" data-lab="group" data-id="叡智"/);
  const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-20'}]);
  assert.deepEqual(next.map(s=>s.key),['release-2026-12-20','geryon','christmas']);
  assert.deepEqual([50801,50802,50803].map(id=>craftingData[id].total[50173]),[68,74,60]);

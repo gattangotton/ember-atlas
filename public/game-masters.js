@@ -39,7 +39,7 @@ export function seedGameResearch(state,data,legacySpecs={}){
 }
 
 export function applyGameResearch(mechanics,data){
- mechanics.research=mechanics.research.map(n=>data.researchCosts?.[n.id]?{...n,levels:structuredClone(data.researchCosts[n.id]),costSource:data.source}:n);
+ mechanics.research=mechanics.research.map(n=>data.researchCosts?.[n.id]?{...n,levels:structuredClone(data.researchCosts[n.id]),costSource:n.costSource||data.source}:n);
 }
 
 export function applyGameBuildings(buildingData,data,images={}){

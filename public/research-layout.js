@@ -9,6 +9,15 @@ export const GAME_TREE_COLUMNS = [
 ];
 
 export function gameTreeLayout(nodes, groupIndex) {
+ if(groupIndex===5){
+  const masterNodes=nodes.filter(n=>n.masterPosition);
+  const positions=new Map(masterNodes.map(n=>{
+   const column=n.masterPosition.x/100,lane=(300-n.masterPosition.y)/300;
+   return [n.id,{x:28+column*266,y:46+lane*112,column,lane}];
+  }));
+  const edges=masterNodes.flatMap(n=>n.parents.filter(id=>positions.has(id)).map(id=>({from:id,to:n.id})));
+  return {positions,edges,width:(Math.max(0,...masterNodes.map(n=>positions.get(n.id).column))+1)*266+20,height:380};
+ }
  const columns=GAME_TREE_COLUMNS[groupIndex]||[],byId=new Map(nodes.map(n=>[n.id,n])),positions=new Map(),edges=[];
  const key=n=>`research-${groupIndex}-${n}`;
  const lanes=column=>column.map((n,i)=>({id:n?key(n):null,lane:(3-column.length)/2+i}));

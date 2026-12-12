@@ -14,9 +14,8 @@
       "versionHex": "3431376130316539373262306434613439666331333061613736663230313261"
     },
     "Research": {
-      "sha256": "8c860a4dbf5ac5cbd729ab04717537c66b220a73200a36fbe0def9d686018076",
-      "bytes": 198243,
-      "versionHex": "6166326331643335326338646266623739346462353530373565316533633634"
+      "sha256": "43cb652c1d9765afae38db6fc8fd38997dcbaa06508ba8b20f233238fbc488c1",
+      "bytes": 227945
     },
     "Building": {
       "sha256": "82fe4aa9a374138b08776b86156326031537d5424ecc8c55d26040c07d018570",
@@ -20511,6 +20510,986 @@
         }
       ],
       "note": "PC版ゲーム設定（2026-11-01取得） / Research 4:317 / Ability 2003。各Lvの合計値。研究所Lv.31、前提研究Lv.5。"
+    },
+    "research-5-231": {
+      "ability": "対魔獣攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:231 / Ability 1100。各Lv到達時の累計値。"
+    },
+    "research-5-232": {
+      "ability": "対魔獣獲得経験値",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-231",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:232 / Ability 700。各Lv到達時の累計値。"
+    },
+    "research-5-233": {
+      "ability": "装備製作エーテル効率",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-231",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:233 / Ability 216。各Lv到達時の累計値。"
+    },
+    "research-5-241": {
+      "ability": "対超獣攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-232",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:241 / Ability 1102。各Lv到達時の累計値。"
+    },
+    "research-5-242": {
+      "ability": "対精霊攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-232",
+          "level": 5
+        },
+        {
+          "id": "research-5-233",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:242 / Ability 1108。各Lv到達時の累計値。"
+    },
+    "research-5-243": {
+      "ability": "対堕天攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-233",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:243 / Ability 1105。各Lv到達時の累計値。"
+    },
+    "research-5-244": {
+      "ability": "対不浄攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-241",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:244 / Ability 1107。各Lv到達時の累計値。"
+    },
+    "research-5-245": {
+      "ability": "対龍攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-242",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:245 / Ability 1103。各Lv到達時の累計値。"
+    },
+    "research-5-246": {
+      "ability": "対機甲攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-243",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:246 / Ability 1106。各Lv到達時の累計値。"
+    },
+    "research-5-247": {
+      "ability": "対妖魔攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-244",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:247 / Ability 1104。各Lv到達時の累計値。"
+    },
+    "research-5-248": {
+      "ability": "対悪魔攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-246",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:248 / Ability 1101。各Lv到達時の累計値。"
+    },
+    "research-5-249": {
+      "ability": "宝庫制圧時間短縮(秒)",
+      "unit": "秒",
+      "values": [
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-245",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:249 / Ability 15。各Lv到達時の累計値。"
+    },
+    "research-5-251": {
+      "ability": "攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-247",
+          "level": 5
+        },
+        {
+          "id": "research-5-248",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:251 / Ability 1000。各Lv到達時の累計値。"
+    },
+    "research-5-252": {
+      "ability": "宝庫制圧不可短縮(秒)",
+      "unit": "秒",
+      "values": [
+        60,
+        180,
+        360,
+        600,
+        900
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-251",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:252 / Ability 13。各Lv到達時の累計値。"
+    },
+    "research-5-253": {
+      "ability": "秘宝庫制圧不可短縮(秒)",
+      "unit": "秒",
+      "values": [
+        60,
+        180,
+        360,
+        600,
+        900
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-251",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:253 / Ability 14。各Lv到達時の累計値。"
+    },
+    "research-5-261": {
+      "ability": "火属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-252",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:261 / Ability 1004。各Lv到達時の累計値。"
+    },
+    "research-5-262": {
+      "ability": "水属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-252",
+          "level": 5
+        },
+        {
+          "id": "research-5-253",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:262 / Ability 1005。各Lv到達時の累計値。"
+    },
+    "research-5-263": {
+      "ability": "風属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-253",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:263 / Ability 1006。各Lv到達時の累計値。"
+    },
+    "research-5-264": {
+      "ability": "雷属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-261",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:264 / Ability 1008。各Lv到達時の累計値。"
+    },
+    "research-5-265": {
+      "ability": "装備サブアビリティ強化",
+      "unit": "",
+      "values": [
+        1
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-262",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:265 / Ability 19。各Lv到達時の累計値。"
+    },
+    "research-5-266": {
+      "ability": "土属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-263",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:266 / Ability 1007。各Lv到達時の累計値。"
+    },
+    "research-5-267": {
+      "ability": "闇属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-264",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:267 / Ability 1011。各Lv到達時の累計値。"
+    },
+    "research-5-268": {
+      "ability": "メモリサブアビリティ強化",
+      "unit": "",
+      "values": [
+        1
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-265",
+          "level": 1
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:268 / Ability 20。各Lv到達時の累計値。"
+    },
+    "research-5-269": {
+      "ability": "光属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-266",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:269 / Ability 1010。各Lv到達時の累計値。"
+    },
+    "research-5-271": {
+      "ability": "最大病院収容兵士数",
+      "unit": "",
+      "values": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-267",
+          "level": 5
+        },
+        {
+          "id": "research-5-269",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:271 / Ability 209。各Lv到達時の累計値。"
+    },
+    "research-5-272": {
+      "ability": "兵士治療速度",
+      "unit": "%",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-271",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:272 / Ability 220。各Lv到達時の累計値。"
+    },
+    "research-5-273": {
+      "ability": "兵士治療資源効率",
+      "unit": "%",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-271",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:273 / Ability 211。各Lv到達時の累計値。"
+    },
+    "research-5-281": {
+      "ability": "食料生産量",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-272",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:281 / Ability 106。各Lv到達時の累計値。"
+    },
+    "research-5-282": {
+      "ability": "木材生産量",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-272",
+          "level": 5
+        },
+        {
+          "id": "research-5-273",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:282 / Ability 108。各Lv到達時の累計値。"
+    },
+    "research-5-283": {
+      "ability": "金属生産量",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-273",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:283 / Ability 110。各Lv到達時の累計値。"
+    },
+    "research-5-284": {
+      "ability": "最大歩兵収容数",
+      "unit": "",
+      "values": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-281",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:284 / Ability 200。各Lv到達時の累計値。"
+    },
+    "research-5-285": {
+      "ability": "最大弓兵収容数",
+      "unit": "",
+      "values": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-282",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:285 / Ability 201。各Lv到達時の累計値。"
+    },
+    "research-5-286": {
+      "ability": "最大騎兵収容数",
+      "unit": "",
+      "values": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-283",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:286 / Ability 202。各Lv到達時の累計値。"
+    },
+    "research-5-287": {
+      "ability": "建設速度",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-284",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:287 / Ability 228。各Lv到達時の累計値。"
+    },
+    "research-5-288": {
+      "ability": "研究速度",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-286",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:288 / Ability 229。各Lv到達時の累計値。"
+    },
+    "research-5-289": {
+      "ability": "アクティブスキル攻撃力",
+      "unit": "%",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-285",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:289 / Ability 1031。各Lv到達時の累計値。"
+    },
+    "research-5-291": {
+      "ability": "エーテル生産量",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-287",
+          "level": 5
+        },
+        {
+          "id": "research-5-288",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:291 / Ability 112。各Lv到達時の累計値。"
+    },
+    "research-5-292": {
+      "ability": "宝庫制圧不可短縮(秒)",
+      "unit": "秒",
+      "values": [
+        60,
+        180,
+        360,
+        600,
+        900
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-291",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:292 / Ability 13。各Lv到達時の累計値。"
+    },
+    "research-5-293": {
+      "ability": "秘宝庫制圧不可短縮(秒)",
+      "unit": "秒",
+      "values": [
+        60,
+        180,
+        360,
+        600,
+        900
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-291",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:293 / Ability 14。各Lv到達時の累計値。"
+    },
+    "research-5-301": {
+      "ability": "火属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-292",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:301 / Ability 1004。各Lv到達時の累計値。"
+    },
+    "research-5-302": {
+      "ability": "水属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-292",
+          "level": 5
+        },
+        {
+          "id": "research-5-293",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:302 / Ability 1005。各Lv到達時の累計値。"
+    },
+    "research-5-303": {
+      "ability": "風属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-293",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:303 / Ability 1006。各Lv到達時の累計値。"
+    },
+    "research-5-304": {
+      "ability": "雷属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-301",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:304 / Ability 1008。各Lv到達時の累計値。"
+    },
+    "research-5-305": {
+      "ability": "装備サブアビリティ強化",
+      "unit": "",
+      "values": [
+        1
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-302",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:305 / Ability 19。各Lv到達時の累計値。"
+    },
+    "research-5-306": {
+      "ability": "土属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-303",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:306 / Ability 1007。各Lv到達時の累計値。"
+    },
+    "research-5-307": {
+      "ability": "闇属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-304",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:307 / Ability 1011。各Lv到達時の累計値。"
+    },
+    "research-5-308": {
+      "ability": "メモリサブアビリティ強化",
+      "unit": "",
+      "values": [
+        1
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-305",
+          "level": 1
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:308 / Ability 20。各Lv到達時の累計値。"
+    },
+    "research-5-309": {
+      "ability": "光属性リーダー攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-306",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:309 / Ability 1010。各Lv到達時の累計値。"
+    },
+    "research-5-311": {
+      "ability": "集結部隊時攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        20
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-307",
+          "level": 5
+        },
+        {
+          "id": "research-5-309",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:311 / Ability 1015。各Lv到達時の累計値。"
+    },
+    "research-5-312": {
+      "ability": "対施設攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-311",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:312 / Ability 1219。各Lv到達時の累計値。"
+    },
+    "research-5-313": {
+      "ability": "施設防衛時攻撃力",
+      "unit": "%",
+      "values": [
+        2,
+        6,
+        12,
+        20,
+        30
+      ],
+      "requirementsKnown": true,
+      "requirements": [
+        {
+          "id": "research-5-311",
+          "level": 5
+        }
+      ],
+      "note": "PC版ゲーム設定（2026-12-12取得） / Research 6:313 / Ability 1020。各Lv到達時の累計値。"
     }
   },
   "researchMapping": {
@@ -23927,12 +24906,420 @@
       "lab": 31,
       "kind": "ability",
       "abilityId": 2003
+    },
+    "research-5-231": {
+      "groupId": 6,
+      "masterId": 231,
+      "name": "対魔獣攻撃力",
+      "lab": 23,
+      "kind": "ability",
+      "abilityId": 1100
+    },
+    "research-5-232": {
+      "groupId": 6,
+      "masterId": 232,
+      "name": "対魔獣獲得経験値",
+      "lab": 23,
+      "kind": "ability",
+      "abilityId": 700
+    },
+    "research-5-233": {
+      "groupId": 6,
+      "masterId": 233,
+      "name": "装備製作エーテル効率",
+      "lab": 23,
+      "kind": "ability",
+      "abilityId": 216
+    },
+    "research-5-241": {
+      "groupId": 6,
+      "masterId": 241,
+      "name": "対超獣攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1102
+    },
+    "research-5-242": {
+      "groupId": 6,
+      "masterId": 242,
+      "name": "対精霊攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1108
+    },
+    "research-5-243": {
+      "groupId": 6,
+      "masterId": 243,
+      "name": "対堕天攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1105
+    },
+    "research-5-244": {
+      "groupId": 6,
+      "masterId": 244,
+      "name": "対不浄攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1107
+    },
+    "research-5-245": {
+      "groupId": 6,
+      "masterId": 245,
+      "name": "対龍攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1103
+    },
+    "research-5-246": {
+      "groupId": 6,
+      "masterId": 246,
+      "name": "対機甲攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1106
+    },
+    "research-5-247": {
+      "groupId": 6,
+      "masterId": 247,
+      "name": "対妖魔攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1104
+    },
+    "research-5-248": {
+      "groupId": 6,
+      "masterId": 248,
+      "name": "対悪魔攻撃力",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 1101
+    },
+    "research-5-249": {
+      "groupId": 6,
+      "masterId": 249,
+      "name": "宝庫制圧時間短縮(秒)",
+      "lab": 24,
+      "kind": "ability",
+      "abilityId": 15
+    },
+    "research-5-251": {
+      "groupId": 6,
+      "masterId": 251,
+      "name": "攻撃力",
+      "lab": 25,
+      "kind": "ability",
+      "abilityId": 1000
+    },
+    "research-5-252": {
+      "groupId": 6,
+      "masterId": 252,
+      "name": "宝庫制圧不可短縮(秒)",
+      "lab": 25,
+      "kind": "ability",
+      "abilityId": 13
+    },
+    "research-5-253": {
+      "groupId": 6,
+      "masterId": 253,
+      "name": "秘宝庫制圧不可短縮(秒)",
+      "lab": 25,
+      "kind": "ability",
+      "abilityId": 14
+    },
+    "research-5-261": {
+      "groupId": 6,
+      "masterId": 261,
+      "name": "火属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1004
+    },
+    "research-5-262": {
+      "groupId": 6,
+      "masterId": 262,
+      "name": "水属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1005
+    },
+    "research-5-263": {
+      "groupId": 6,
+      "masterId": 263,
+      "name": "風属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1006
+    },
+    "research-5-264": {
+      "groupId": 6,
+      "masterId": 264,
+      "name": "雷属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1008
+    },
+    "research-5-265": {
+      "groupId": 6,
+      "masterId": 265,
+      "name": "装備サブアビリティ強化",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 19
+    },
+    "research-5-266": {
+      "groupId": 6,
+      "masterId": 266,
+      "name": "土属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1007
+    },
+    "research-5-267": {
+      "groupId": 6,
+      "masterId": 267,
+      "name": "闇属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1011
+    },
+    "research-5-268": {
+      "groupId": 6,
+      "masterId": 268,
+      "name": "メモリサブアビリティ強化",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 20
+    },
+    "research-5-269": {
+      "groupId": 6,
+      "masterId": 269,
+      "name": "光属性リーダー攻撃力",
+      "lab": 26,
+      "kind": "ability",
+      "abilityId": 1010
+    },
+    "research-5-271": {
+      "groupId": 6,
+      "masterId": 271,
+      "name": "最大病院収容兵士数",
+      "lab": 27,
+      "kind": "ability",
+      "abilityId": 209
+    },
+    "research-5-272": {
+      "groupId": 6,
+      "masterId": 272,
+      "name": "兵士治療速度",
+      "lab": 27,
+      "kind": "ability",
+      "abilityId": 220
+    },
+    "research-5-273": {
+      "groupId": 6,
+      "masterId": 273,
+      "name": "兵士治療資源効率",
+      "lab": 27,
+      "kind": "ability",
+      "abilityId": 211
+    },
+    "research-5-281": {
+      "groupId": 6,
+      "masterId": 281,
+      "name": "食料生産",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 106
+    },
+    "research-5-282": {
+      "groupId": 6,
+      "masterId": 282,
+      "name": "木材生産",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 108
+    },
+    "research-5-283": {
+      "groupId": 6,
+      "masterId": 283,
+      "name": "金属生産",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 110
+    },
+    "research-5-284": {
+      "groupId": 6,
+      "masterId": 284,
+      "name": "最大歩兵収容数",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 200
+    },
+    "research-5-285": {
+      "groupId": 6,
+      "masterId": 285,
+      "name": "最大弓兵収容数",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 201
+    },
+    "research-5-286": {
+      "groupId": 6,
+      "masterId": 286,
+      "name": "最大騎兵収容数",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 202
+    },
+    "research-5-287": {
+      "groupId": 6,
+      "masterId": 287,
+      "name": "建設速度",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 228
+    },
+    "research-5-288": {
+      "groupId": 6,
+      "masterId": 288,
+      "name": "研究速度",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 229
+    },
+    "research-5-289": {
+      "groupId": 6,
+      "masterId": 289,
+      "name": "アクティブスキル攻撃力",
+      "lab": 28,
+      "kind": "ability",
+      "abilityId": 1031
+    },
+    "research-5-291": {
+      "groupId": 6,
+      "masterId": 291,
+      "name": "エーテル生産",
+      "lab": 29,
+      "kind": "ability",
+      "abilityId": 112
+    },
+    "research-5-292": {
+      "groupId": 6,
+      "masterId": 292,
+      "name": "宝庫制圧不可短縮(秒)",
+      "lab": 29,
+      "kind": "ability",
+      "abilityId": 13
+    },
+    "research-5-293": {
+      "groupId": 6,
+      "masterId": 293,
+      "name": "秘宝庫制圧不可短縮(秒)",
+      "lab": 29,
+      "kind": "ability",
+      "abilityId": 14
+    },
+    "research-5-301": {
+      "groupId": 6,
+      "masterId": 301,
+      "name": "火属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1004
+    },
+    "research-5-302": {
+      "groupId": 6,
+      "masterId": 302,
+      "name": "水属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1005
+    },
+    "research-5-303": {
+      "groupId": 6,
+      "masterId": 303,
+      "name": "風属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1006
+    },
+    "research-5-304": {
+      "groupId": 6,
+      "masterId": 304,
+      "name": "雷属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1008
+    },
+    "research-5-305": {
+      "groupId": 6,
+      "masterId": 305,
+      "name": "装備サブアビリティ強化",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 19
+    },
+    "research-5-306": {
+      "groupId": 6,
+      "masterId": 306,
+      "name": "土属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1007
+    },
+    "research-5-307": {
+      "groupId": 6,
+      "masterId": 307,
+      "name": "闇属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1011
+    },
+    "research-5-308": {
+      "groupId": 6,
+      "masterId": 308,
+      "name": "メモリサブアビリティ強化",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 20
+    },
+    "research-5-309": {
+      "groupId": 6,
+      "masterId": 309,
+      "name": "光属性リーダー攻撃力",
+      "lab": 30,
+      "kind": "ability",
+      "abilityId": 1010
+    },
+    "research-5-311": {
+      "groupId": 6,
+      "masterId": 311,
+      "name": "集結部隊時攻撃力",
+      "lab": 31,
+      "kind": "ability",
+      "abilityId": 1015
+    },
+    "research-5-312": {
+      "groupId": 6,
+      "masterId": 312,
+      "name": "対施設攻撃力",
+      "lab": 31,
+      "kind": "ability",
+      "abilityId": 1219
+    },
+    "research-5-313": {
+      "groupId": 6,
+      "masterId": 313,
+      "name": "施設防衛時攻撃力",
+      "lab": 31,
+      "kind": "ability",
+      "abilityId": 1020
     }
   },
   "summary": {
     "equipment": 228,
-    "research": 429,
-    "numericResearch": 411,
+    "research": 480,
+    "numericResearch": 462,
     "unlockResearch": 18
   },
   "researchCosts": {
@@ -39136,6 +40523,1781 @@
         208800000,
         19951200
       ]
+    ],
+    "research-5-231": [
+      [
+        2550000,
+        1318200,
+        1318200,
+        1318200,
+        188100
+      ],
+      [
+        5100000,
+        2700000,
+        2700000,
+        2700000,
+        282600
+      ],
+      [
+        10200000,
+        5400000,
+        5400000,
+        5400000,
+        565200
+      ],
+      [
+        20400000,
+        10800000,
+        10800000,
+        10800000,
+        1130400
+      ],
+      [
+        40800000,
+        21600000,
+        21600000,
+        21600000,
+        2260800
+      ]
+    ],
+    "research-5-232": [
+      [
+        2550000,
+        1318200,
+        1318200,
+        1318200,
+        188100
+      ],
+      [
+        5100000,
+        2700000,
+        2700000,
+        2700000,
+        282600
+      ],
+      [
+        10200000,
+        5400000,
+        5400000,
+        5400000,
+        565200
+      ],
+      [
+        20400000,
+        10800000,
+        10800000,
+        10800000,
+        1130400
+      ],
+      [
+        40800000,
+        21600000,
+        21600000,
+        21600000,
+        2260800
+      ]
+    ],
+    "research-5-233": [
+      [
+        2550000,
+        1318200,
+        1318200,
+        1318200,
+        188100
+      ],
+      [
+        5100000,
+        2700000,
+        2700000,
+        2700000,
+        282600
+      ],
+      [
+        10200000,
+        5400000,
+        5400000,
+        5400000,
+        565200
+      ],
+      [
+        20400000,
+        10800000,
+        10800000,
+        10800000,
+        1130400
+      ],
+      [
+        40800000,
+        21600000,
+        21600000,
+        21600000,
+        2260800
+      ]
+    ],
+    "research-5-241": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-242": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-243": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-244": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-245": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-246": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-247": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-248": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-249": [
+      [
+        3300000,
+        1650000,
+        1650000,
+        1650000,
+        225900
+      ],
+      [
+        6600000,
+        3300000,
+        3300000,
+        3300000,
+        339300
+      ],
+      [
+        13200000,
+        6600000,
+        6600000,
+        6600000,
+        678600
+      ],
+      [
+        26400000,
+        13200000,
+        13200000,
+        13200000,
+        1357200
+      ],
+      [
+        52800000,
+        26400000,
+        26400000,
+        26400000,
+        2714400
+      ]
+    ],
+    "research-5-251": [
+      [
+        4350000,
+        2100000,
+        2100000,
+        2100000,
+        270900
+      ],
+      [
+        8700000,
+        4200000,
+        4200000,
+        4200000,
+        406800
+      ],
+      [
+        17400000,
+        8400000,
+        8400000,
+        8400000,
+        813600
+      ],
+      [
+        34800000,
+        16800000,
+        16800000,
+        16800000,
+        1627200
+      ],
+      [
+        69600000,
+        33600000,
+        33600000,
+        33600000,
+        3254400
+      ]
+    ],
+    "research-5-252": [
+      [
+        4350000,
+        2100000,
+        2100000,
+        2100000,
+        270900
+      ],
+      [
+        8700000,
+        4200000,
+        4200000,
+        4200000,
+        406800
+      ],
+      [
+        17400000,
+        8400000,
+        8400000,
+        8400000,
+        813600
+      ],
+      [
+        34800000,
+        16800000,
+        16800000,
+        16800000,
+        1627200
+      ],
+      [
+        69600000,
+        33600000,
+        33600000,
+        33600000,
+        3254400
+      ]
+    ],
+    "research-5-253": [
+      [
+        4350000,
+        2100000,
+        2100000,
+        2100000,
+        270900
+      ],
+      [
+        8700000,
+        4200000,
+        4200000,
+        4200000,
+        406800
+      ],
+      [
+        17400000,
+        8400000,
+        8400000,
+        8400000,
+        813600
+      ],
+      [
+        34800000,
+        16800000,
+        16800000,
+        16800000,
+        1627200
+      ],
+      [
+        69600000,
+        33600000,
+        33600000,
+        33600000,
+        3254400
+      ]
+    ],
+    "research-5-261": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-262": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-263": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-264": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-265": [
+      [
+        55100000,
+        26100000,
+        26100000,
+        26100000,
+        3140700
+      ]
+    ],
+    "research-5-266": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-267": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-268": [
+      [
+        55100000,
+        26100000,
+        26100000,
+        26100000,
+        3140700
+      ]
+    ],
+    "research-5-269": [
+      [
+        5700000,
+        2700000,
+        2700000,
+        2700000,
+        324900
+      ],
+      [
+        11400000,
+        5400000,
+        5400000,
+        5400000,
+        487800
+      ],
+      [
+        22800000,
+        10800000,
+        10800000,
+        10800000,
+        975600
+      ],
+      [
+        45600000,
+        21600000,
+        21600000,
+        21600000,
+        1951200
+      ],
+      [
+        91200000,
+        43200000,
+        43200000,
+        43200000,
+        3902400
+      ]
+    ],
+    "research-5-271": [
+      [
+        7350000,
+        3450000,
+        3450000,
+        3450000,
+        389700
+      ],
+      [
+        14700000,
+        6900000,
+        6900000,
+        6900000,
+        585000
+      ],
+      [
+        29400000,
+        13800000,
+        13800000,
+        13800000,
+        1170000
+      ],
+      [
+        58800000,
+        27600000,
+        27600000,
+        27600000,
+        2340000
+      ],
+      [
+        117600000,
+        55200000,
+        55200000,
+        55200000,
+        4680000
+      ]
+    ],
+    "research-5-272": [
+      [
+        7350000,
+        3450000,
+        3450000,
+        3450000,
+        389700
+      ],
+      [
+        14700000,
+        6900000,
+        6900000,
+        6900000,
+        585000
+      ],
+      [
+        29400000,
+        13800000,
+        13800000,
+        13800000,
+        1170000
+      ],
+      [
+        58800000,
+        27600000,
+        27600000,
+        27600000,
+        2340000
+      ],
+      [
+        117600000,
+        55200000,
+        55200000,
+        55200000,
+        4680000
+      ]
+    ],
+    "research-5-273": [
+      [
+        7350000,
+        3450000,
+        3450000,
+        3450000,
+        389700
+      ],
+      [
+        14700000,
+        6900000,
+        6900000,
+        6900000,
+        585000
+      ],
+      [
+        29400000,
+        13800000,
+        13800000,
+        13800000,
+        1170000
+      ],
+      [
+        58800000,
+        27600000,
+        27600000,
+        27600000,
+        2340000
+      ],
+      [
+        117600000,
+        55200000,
+        55200000,
+        55200000,
+        4680000
+      ]
+    ],
+    "research-5-281": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-282": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-283": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-284": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-285": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-286": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-287": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-288": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-289": [
+      [
+        9600000,
+        4500000,
+        4500000,
+        4500000,
+        468000
+      ],
+      [
+        19200000,
+        9000000,
+        9000000,
+        9000000,
+        702000
+      ],
+      [
+        38400000,
+        18000000,
+        18000000,
+        18000000,
+        1404000
+      ],
+      [
+        76800000,
+        36000000,
+        36000000,
+        36000000,
+        2808000
+      ],
+      [
+        153600000,
+        72000000,
+        72000000,
+        72000000,
+        5616000
+      ]
+    ],
+    "research-5-291": [
+      [
+        11550000,
+        5400000,
+        5400000,
+        5400000,
+        561600
+      ],
+      [
+        23100000,
+        10800000,
+        10800000,
+        10800000,
+        842400
+      ],
+      [
+        46200000,
+        21600000,
+        21600000,
+        21600000,
+        1684800
+      ],
+      [
+        92400000,
+        43200000,
+        43200000,
+        43200000,
+        3369600
+      ],
+      [
+        184800000,
+        86400000,
+        86400000,
+        86400000,
+        6739200
+      ]
+    ],
+    "research-5-292": [
+      [
+        11550000,
+        5400000,
+        5400000,
+        5400000,
+        561600
+      ],
+      [
+        23100000,
+        10800000,
+        10800000,
+        10800000,
+        842400
+      ],
+      [
+        46200000,
+        21600000,
+        21600000,
+        21600000,
+        1684800
+      ],
+      [
+        92400000,
+        43200000,
+        43200000,
+        43200000,
+        3369600
+      ],
+      [
+        184800000,
+        86400000,
+        86400000,
+        86400000,
+        6739200
+      ]
+    ],
+    "research-5-293": [
+      [
+        11550000,
+        5400000,
+        5400000,
+        5400000,
+        561600
+      ],
+      [
+        23100000,
+        10800000,
+        10800000,
+        10800000,
+        842400
+      ],
+      [
+        46200000,
+        21600000,
+        21600000,
+        21600000,
+        1684800
+      ],
+      [
+        92400000,
+        43200000,
+        43200000,
+        43200000,
+        3369600
+      ],
+      [
+        184800000,
+        86400000,
+        86400000,
+        86400000,
+        6739200
+      ]
+    ],
+    "research-5-301": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-302": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-303": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-304": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-305": [
+      [
+        145000000,
+        68200000,
+        68200000,
+        68200000,
+        5968200
+      ]
+    ],
+    "research-5-306": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-307": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-308": [
+      [
+        145000000,
+        68200000,
+        68200000,
+        68200000,
+        5968200
+      ]
+    ],
+    "research-5-309": [
+      [
+        15000000,
+        7050000,
+        7050000,
+        7050000,
+        617400
+      ],
+      [
+        30000000,
+        14100000,
+        14100000,
+        14100000,
+        926100
+      ],
+      [
+        60000000,
+        28200000,
+        28200000,
+        28200000,
+        1852200
+      ],
+      [
+        120000000,
+        56400000,
+        56400000,
+        56400000,
+        3704400
+      ],
+      [
+        240000000,
+        112800000,
+        112800000,
+        112800000,
+        7408800
+      ]
+    ],
+    "research-5-311": [
+      [
+        16500000,
+        7800000,
+        7800000,
+        7800000,
+        679500
+      ],
+      [
+        33000000,
+        15600000,
+        15600000,
+        15600000,
+        1019700
+      ],
+      [
+        66000000,
+        31200000,
+        31200000,
+        31200000,
+        2039400
+      ],
+      [
+        132000000,
+        62400000,
+        62400000,
+        62400000,
+        4078800
+      ],
+      [
+        264000000,
+        124800000,
+        124800000,
+        124800000,
+        8157600
+      ]
+    ],
+    "research-5-312": [
+      [
+        16500000,
+        7800000,
+        7800000,
+        7800000,
+        679500
+      ],
+      [
+        33000000,
+        15600000,
+        15600000,
+        15600000,
+        1019700
+      ],
+      [
+        66000000,
+        31200000,
+        31200000,
+        31200000,
+        2039400
+      ],
+      [
+        132000000,
+        62400000,
+        62400000,
+        62400000,
+        4078800
+      ],
+      [
+        264000000,
+        124800000,
+        124800000,
+        124800000,
+        8157600
+      ]
+    ],
+    "research-5-313": [
+      [
+        16500000,
+        7800000,
+        7800000,
+        7800000,
+        679500
+      ],
+      [
+        33000000,
+        15600000,
+        15600000,
+        15600000,
+        1019700
+      ],
+      [
+        66000000,
+        31200000,
+        31200000,
+        31200000,
+        2039400
+      ],
+      [
+        132000000,
+        62400000,
+        62400000,
+        62400000,
+        4078800
+      ],
+      [
+        264000000,
+        124800000,
+        124800000,
+        124800000,
+        8157600
+      ]
     ]
   },
   "buildings": {
@@ -53273,5 +56435,11 @@
       "research-3-79",
       "research-3-80"
     ]
+  },
+  "wisdomResearch": {
+    "capturedAt": "2026-12-12",
+    "groupId": 6,
+    "minimumSeason": 4,
+    "sha256": "43cb652c1d9765afae38db6fc8fd38997dcbaa06508ba8b20f233238fbc488c1"
   }
 }

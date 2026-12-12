@@ -6,8 +6,8 @@ import {researchIcon} from '../public/research-icons.js';
 import {formatResource} from '../public/building-model.js';
 const nodes=JSON.parse(readFileSync(new URL('../public/data/mechanics.json',import.meta.url))).research;
 test('All research nodes appear once without overlap, independently of laboratory level',()=>{
- assert.equal(nodes.length,429);
- for(let g=0;g<5;g++){
+ assert.equal(nodes.length,480);
+ for(let g=0;g<6;g++){
   const ns=nodes.filter(n=>n.id.startsWith(`research-${g}-`)),a=gameTreeLayout(ns,g);
   assert.equal(a.positions.size,ns.length);
   assert.deepEqual(a.positions,gameTreeLayout(ns.map(n=>({...n,lab:999})),g).positions);
@@ -18,6 +18,8 @@ test('All research nodes appear once without overlap, independently of laborator
  const edges=gameTreeLayout(nodes,2).edges;
  for(const from of [56,57,58])assert.ok(edges.some(e=>e.from===`research-2-${from}`&&e.to==='research-2-59'));
  assert.ok(!edges.some(e=>e.from==='research-2-91'));
+ const wisdom=nodes.filter(n=>n.group==='叡智');
+ assert.deepEqual(gameTreeLayout(wisdom,5).edges,wisdom.flatMap(n=>n.parents.map(from=>({from,to:n.id}))));
 });
 test('Every research item and planner boost resolves to a shipped image',()=>{
  for(const name of [...nodes.map(n=>n.name),'alchemist','research-resource']){

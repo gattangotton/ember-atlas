@@ -1,7 +1,7 @@
 import {equipmentRoadmap,recentEquipmentSeries} from './equipment-roadmap.js?v=20261209';
 import {sortCharactersByRelease,sortMemories} from './content-order.js?v=20261209';
 import {roadmapButton} from './roadmap-ui.js?v=roadmap-lightbox';
-import {CONTENT_CAPTURED_ON,releaseHighlights} from './whats-new.js?v=20261209';
+import {CONTENT_CAPTURED_ON,releaseHighlights} from './whats-new.js?v=20261212';
 import {equipmentCopies} from './equipment-inventory.js';
 export function dashboardSummary(records,state,nodes){
  const owned=records.filter(r=>r.kind==='characters'&&state.progress?.[r.id]?.owned);
