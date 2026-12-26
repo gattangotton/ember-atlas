@@ -1,21 +1,21 @@
-import {createGoalPlannerUI} from './goal-planner-ui.js?v=20261209';
-import {candidateScore,compareCandidateScores} from './candidate-score.js?v=20261209';
-import {attackFitness,compareFitness,matchesPartner,PARTNER_MATCHES,recommendAttackPartners,recommendAttackLoadout} from './attack-fitness.js?v=20261209';
-import {evaluateTerritoryTeam} from './territory-model.js?v=20261209';
-import {TERRITORY_COMBAT as COMBAT} from './territory-combat-data.js?v=20261209';
-import {newBadge} from './whats-new.js?v=20261209';
+import {createGoalPlannerUI} from './goal-planner-ui.js?v=20261227';
+import {candidateScore,compareCandidateScores} from './candidate-score.js?v=20261227';
+import {attackFitness,compareFitness,matchesPartner,PARTNER_MATCHES,recommendAttackPartners,recommendAttackLoadout} from './attack-fitness.js?v=20261227';
+import {evaluateTerritoryTeam} from './territory-model.js?v=20261227';
+import {TERRITORY_COMBAT as COMBAT} from './territory-combat-data.js?v=20261227';
+import {newBadge} from './whats-new.js?v=20261227';
 import {chargeSummary} from './charge-ui.js';
-import {createTerritoryUI} from './territory-ui.js?v=20261209';
+import {createTerritoryUI} from './territory-ui.js?v=20261227';
 import {memoryTypeKey,normalizeMemorySelection} from './memory-selection.js';
 import {GATHER_DROPS} from './gather-drop-data.js';
 import {LOOT_RACES,LOOT_SLOTS} from './loot-model.js';
 import {equipmentCopies} from './equipment-inventory.js';
-import {simulateLoadout,effectWeight,triggerCondition,memorySlotCount,TRIGGER_KEYS} from './loadout-model.js?v=20261209';
+import {simulateLoadout,effectWeight,triggerCondition,memorySlotCount,TRIGGER_KEYS} from './loadout-model.js?v=20261227';
 import {equipmentArt} from './game-art.js';
-import {ownedCandidates,recommendLoadout} from './loadout-optimizer.js?v=20261209';
+import {ownedCandidates,recommendLoadout} from './loadout-optimizer.js?v=20261227';
 import {calculateGather,RESOURCES} from './gather-model.js';
 import {validatePartySettings} from './party-model.js?v=20261201';
-import {createPvpUI} from './pvp-ui.js?v=20261209';
+import {createPvpUI} from './pvp-ui.js?v=20261227';
 
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ja-JP');
 const gatherResource=n=>n>=1_000_000?(n/1_000_000).toFixed(2)+'M':n.toLocaleString('ja-JP',{maximumFractionDigits:2});
@@ -80,7 +80,7 @@ export function createLoadoutUI(dependencies,mode='loot'){
    list.sort(mode==='attack'&&(v.heroSort==='fitness'||support)?(a,b)=>a.fitness&&b.fitness?compareFitness(a,b):Number(!!b.fitness)-Number(!!a.fitness):compareCandidateScores);
    const x=list.find(h=>h.record.id===id),control=support?'support-'+(i-heroCount()):'hero-'+i;
    const option=h=>h.label+' '+(mode==='attack'&&(v.heroSort==='fitness'||support)?!h.fitness?'【編成済み】':h.fitness.score==null?'【リーダー選択後に評価】':'【適性 '+fmt(h.fitness.score)+(h.fitness.unknown?' · 判明分':'')+'】':candidateLabel(h.candidateScore))+(h.record.element?' · '+h.record.element+' / '+h.record.troop:'');
-   return '<article class="loot-slot sim-hero'+(support?' sim-support':'')+'"><div class="loot-slot-icon">'+(r?.portrait?'<img src="'+esc(r.portrait)+'" alt="'+esc(r.name)+'" width="60" height="60">':'<span>0'+(i+1)+'</span>')+'</div><div class="grow">'+select(control,label,[['','未選択'],...list.map(h=>[h.record.id,option(h),used.includes(h.record.id)&&h.record.id!==id])],id)+(r?(mode==='attack'?fitnessDetails(x.fitness):'')+(support?'<small class="hint">スキルは発動・加算しません。図鑑に登録したLvからステータス補正を反映。</small>':candidateDetails(x.candidateScore)+'<div class="sim-skill-levels">'+(mode==='attack'?['charge',...TRIGGER_KEYS]:TRIGGER_KEYS).map(key=>select('level-'+i+'-'+key,key==='charge'?'チャージ':'トリガー'+key.slice(-1),[[0,'Lv未確認'],...[1,2,3,4,5,6,7].map(l=>[l,'Lv.'+l])],settings.levels?.[key]??(key==='charge'?state().progress?.[id]?.skills?.charge:0)??0)).join('')+'</div>'+(mode==='attack'?TRIGGER_KEYS.map(key=>{const c=triggerCondition(r,key);return c==='loss'?select('stacks-'+i,'兵士減少による発動回数',[0,1,2,3,4,5,6].map(x=>[x,x+'回']),settings.stacks||0):c?check('condition-'+i+'-'+key,esc(r.skills[key].name)+(c==='proc'?'（確率効果の発動時）':'（敵2部隊以上）'),!!settings.enabled?.[key]):'';}).join(''):'')+'<details class="sim-skill-notes"><summary>スキル・発動条件</summary>'+['charge',...TRIGGER_KEYS].filter(key=>mode==='attack'||key!=='charge').map(key=>'<p><b>'+esc(r.skills?.[key]?.name||key)+'</b><br>'+esc(r.skillDescriptions?.[key]?.[Math.max(0,(settings.levels?.[key]||1)-1)]||r.skills?.[key]?.note||'条件未確認')+'</p>').join('')+'</details>'):'')+'</div></article>';
+   return '<article class="loot-slot sim-hero'+(support?' sim-support':'')+'"><div class="loot-slot-icon">'+(r?.portrait?'<img src="'+esc(r.portrait)+'" alt="'+esc(r.name)+'" width="60" height="60">':'<span>0'+(i+1)+'</span>')+'</div><div class="grow">'+select(control,label,[['','未選択'],...list.map(h=>[h.record.id,option(h),used.includes(h.record.id)&&h.record.id!==id])],id)+(r?(mode==='attack'?fitnessDetails(x.fitness):'')+(support?'<small class="hint">スキルは発動・加算しません。図鑑に登録したLvからステータス補正を反映。</small>':candidateDetails(x.candidateScore)+'<div class="sim-skill-levels">'+(mode==='attack'?['charge',...TRIGGER_KEYS]:TRIGGER_KEYS).map(key=>select('level-'+i+'-'+key,key==='charge'?'チャージ':'トリガー'+key.slice(-1),[[0,'Lv未確認'],...[1,2,3,4,5,6,7].map(l=>[l,'Lv.'+l])],settings.levels?.[key]??(key==='charge'?state().progress?.[id]?.skills?.charge:0)??0)).join('')+'</div>'+(mode==='attack'?TRIGGER_KEYS.map(key=>{const c=triggerCondition(r,key);return c==='loss'?select('stacks-'+i,'兵士減少による発動回数',[0,1,2,3,4,5,6].map(x=>[x,x+'回']),settings.stacks||0):c?check('condition-'+i+'-'+key,esc(r.skills[key].name)+(c==='proc'?'（確率効果の発動時）':c==='untargeted'?'（自分を狙う敵と戦闘中ではない）':'（敵2部隊以上）'),!!settings.enabled?.[key]):'';}).join(''):'')+'<details class="sim-skill-notes"><summary>スキル・発動条件</summary>'+['charge',...TRIGGER_KEYS].filter(key=>mode==='attack'||key!=='charge').map(key=>'<p><b>'+esc(r.skills?.[key]?.name||key)+'</b><br>'+esc(r.skillDescriptions?.[key]?.[Math.max(0,(settings.levels?.[key]||1)-1)]||r.skills?.[key]?.note||'条件未確認')+'</p>').join('')+'</details>'):'')+'</div></article>';
   }).join('')+(!all.length?'<p class="sim-empty">所持エンバースが未登録です。育成を登録するか、「図鑑から試算」に切り替えてください。</p>':'')+(mode!=='gather'&&v.battle!=='raid'?check('thirdHero','サード解放後を試算',v.thirdHero):'');
  }
  function partners(){

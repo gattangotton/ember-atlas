@@ -2,10 +2,10 @@ const commonDataFiles=[
  'catalog','builtin-base','mechanics','strategy-evidence',
  'game-masters','game-heroes','game-memories','sub-candidates'
 ];
-const updatedDataFiles=new Set(['game-masters','game-heroes','game-memories','game-simulation']);
+const dataVersions={mechanics:'20261212','game-masters':'20261212','game-heroes':'20261227','game-memories':'20261227','game-simulation':'20261209'};
 
 export async function fetchAppData(name) {
- const revision=['mechanics','game-masters'].includes(name)?'?v=20261212':updatedDataFiles.has(name)?'?v=20261209':'';
+ const revision=dataVersions[name]?'?v='+dataVersions[name]:'';
  const response=await fetch('data/'+name+'.json'+revision);
  if(!response.ok)throw Error('データを読み込めませんでした。');
  return response.json();

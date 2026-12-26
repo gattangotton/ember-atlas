@@ -1,6 +1,6 @@
 // Generated from local game masters; see artifacts/territory-combat-audit.json.
 export const TERRITORY_COMBAT={
-  "capturedAt": "2026-12-09",
+  "capturedAt": "2026-12-27",
   "bonuses": {
     "second": {
       "troop": 10,
@@ -741,6 +741,15 @@ export const TERRITORY_COMBAT={
       "efficiency": {
         "歩兵": 1,
         "弓兵": 0.8,
+        "騎兵": 0.8
+      }
+    },
+    "87": {
+      "name": "ブリュンヒルド[賀正]",
+      "birthplace": 7,
+      "efficiency": {
+        "歩兵": 0.8,
+        "弓兵": 1,
         "騎兵": 0.8
       }
     }

@@ -1,4 +1,4 @@
-import {simulateLoadout,TRIGGER_KEYS} from './loadout-model.js?v=20261209';
+import {simulateLoadout,TRIGGER_KEYS} from './loadout-model.js?v=20261227';
 import {equipmentCopies} from './equipment-inventory.js';
 import {LOOT_SLOTS} from './loot-model.js';
 import {memoryTypeKey} from './memory-selection.js';

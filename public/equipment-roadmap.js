@@ -9,7 +9,7 @@ const series=[
   ids:[20071,20072,20073,20074],
   materials:[[193,'ゲーリュオーンの爪'],[194,'ゲーリュオーンの肩甲'],[195,'ゲーリュオーンの翼'],[196,'ゲーリュオーンの尾羽']],
   note:'各武具はG5でサブアビリティの2枠目、G6で3枠目が解放されます。',
-  source:'PC版ゲーム設定 ／ Equipment 20071～20074、Material 20131～20134、Consumable 16033・16035～16038、RaidStage 10066'
+  source:'PC版ゲーム設定 ／ Equipment 20071～20074、MaterialGuide 20131～20134、Consumable 16033～16038、Event 6007・6009・6011、ShopPack 14441 ／ ゲーム内お知らせ1006'
  },
  {
   key:'christmas',
@@ -119,7 +119,7 @@ export function mountEquipmentRoadmap(root,groups,esc) {
    panel.innerHTML='<p class="hint" role="status">素材データを読み込んでいます…</p>';
    body.append(panel);
    try {
-    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=20261209');
+    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=20261227');
     const note=group.note?'<p class="craft-note">'+esc(group.note)+'</p>':'';
     panel.innerHTML=craftingMaterials(group,esc)+craftingTables(group,esc)+note+
      '<details class="craft-source"><summary>確認資料</summary><p>'+esc(group.source)+'</p></details>';

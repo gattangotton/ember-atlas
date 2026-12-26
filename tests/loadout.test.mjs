@@ -115,3 +115,16 @@ test('White Phantom Night Feast keeps its spirit bonus while the normal-attack p
  assert.deepEqual(trigger2({...target,attackType:'charge'},true),[['対精霊攻撃力',189]]);
  assert.deepEqual(trigger2({...target,battle:'pvp',race:''},false),[]);
 });
+test('New Year Brunhild applies her conditional bonuses only in the selected scenario',()=>{
+ const {characters}=JSON.parse(fs.readFileSync('public/data/game-heroes.json'));
+ const record={...characters['characters-game-87'],id:'characters-game-87'};
+ const context={mode:'attack',race:'精霊',battle:'raid',troop:'弓兵',attackType:'normal'};
+ const selected={record,levels:{trigger1:7,trigger2:7,trigger3:7}};
+ const bonus=enabled=>simulateLoadout({context,heroes:[{...selected,enabled}],base:none}).total;
+ assert.equal(triggerCondition(record,'trigger2'),'proc');
+ assert.equal(triggerCondition(record,'trigger3'),'untargeted');
+ assert.equal(bonus({}),84);
+ assert.equal(bonus({trigger2:true}),1134);
+ assert.equal(bonus({trigger3:true}),224);
+ assert.deepEqual(record.skills.charge.effects.map(e=>e.values.at(-1)),[1400,2800,4200]);
+});

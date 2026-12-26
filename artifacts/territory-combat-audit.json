@@ -4,7 +4,7 @@
       "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9"
     },
     "Hero": {
-      "sha256": "69189498391cce9894b8ed8fe0b538381ed405679dd53145ba97a703fddf9a6c"
+      "sha256": "a79cff0a51d7ee395ce1d66b2d07681c64876a1acf10b59d92997169c4022d31"
     },
     "SoldierOperationEfficiency": {
       "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64"
@@ -16,14 +16,14 @@
       "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c"
     },
     "MonsterOrigin": {
-      "sha256": "acd5e1ee252bdde948afd36d3437655bfbc986835114b076f287b9961a2b0d59"
+      "sha256": "86be584a155dc9f525119c0f1dbaedf77e7095cbce97a7e0f9e14cd286b356d2"
     },
     "Help": {
-      "sha256": "d34d5752314bcce430d51a830571c28b6da9e84caa5ecfa6e21e2e855df36939"
+      "sha256": "2fdf1d1f75d790db687b35646e4a487834cfb8a465a64446b1c9e145d78ec6d1"
     }
   },
   "data": {
-    "capturedAt": "2026-12-09",
+    "capturedAt": "2026-12-27",
     "bonuses": {
       "second": {
         "troop": 10,
@@ -764,6 +764,15 @@
         "efficiency": {
           "歩兵": 1,
           "弓兵": 0.8,
+          "騎兵": 0.8
+        }
+      },
+      "87": {
+        "name": "ブリュンヒルド[賀正]",
+        "birthplace": 7,
+        "efficiency": {
+          "歩兵": 0.8,
+          "弓兵": 1,
           "騎兵": 0.8
         }
       }

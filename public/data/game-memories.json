@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "capturedAt": "2026-12-09",
+  "capturedAt": "2026-12-27",
   "files": {
     "Enhancer": {
-      "sha256": "2168af277a16094a610ff2681f322bbed47ab14703601f2e72cc2f91c04e3030",
-      "bytes": 79999
+      "sha256": "86686b29ec66a9b52c1f6f3db97723b3dc68287c59ca86a24748433149eff634",
+      "bytes": 83476
     },
     "Ability": {
-      "sha256": "00c6033b89aa72795955faad04f620f527a9bdbfb85dff6284d4cc16136efd68",
-      "bytes": 26918
+      "sha256": "d82697015c605078eb3695ade3ae3aa14dbe765f5874c4cace0494d5674852e3",
+      "bytes": 27123
     },
     "ShopPack": {
-      "sha256": "ad164d8d9d44dabb6615ffbe4efab3afd476782271a7ce01bb6f8c40240e3ac5",
-      "bytes": 383158
+      "sha256": "087980e517d86b8ca8a48b58517283baa6021a2042836a772bd7db6804fdcec8",
+      "bytes": 395817
     },
     "ShopItem": {
-      "sha256": "b26ec236107fec5ba21e1ce112a8f138fbfb52c473a21c6398ac5ce2cac66314",
-      "bytes": 43296
+      "sha256": "38bd2f2a936e07e46ea6077a3a33d84d83c231c81f13076e3559c0cbc112fea1",
+      "bytes": 44369
     },
     "Shop": {
-      "sha256": "3a483295f0f2e8f847b2a5a703ca0fc3cb38646d851e5a991f555e5efef5294d",
-      "bytes": 41967
+      "sha256": "26b037ed8e6ef65cceca3b11984bf17d474cc90efd844e0357e81adf4f2af649",
+      "bytes": 42733
     },
     "Event": {
-      "sha256": "24b22ff5c0d15bb8204a169ee911133f6d9802add4dfc0f4f9954abcc606be62",
-      "bytes": 665414
+      "sha256": "a4a263295bed25ae0fb2b8da2d5c4f5142cd6fbd387ec4d7ea0d50f1aeae0262",
+      "bytes": 684028
     },
     "Consumable": {
-      "sha256": "b23dc3b5243a123ad7dbb5921107b81e6aef989181138bbe8ebac0492e76f087",
-      "bytes": 93783
+      "sha256": "c5436818785e85cd66d64b29fc13547f7c37aa3d525e831444f6be1293d0afba",
+      "bytes": 94845
     },
     "ShopPackGroup": {
-      "sha256": "4386719f7d49080115f0472fa47cc67eec7ff2a72f5381443650a638e9fb3a31",
-      "bytes": 133372
+      "sha256": "6d96d4be40e21ef9495d27e0d649e17c2213bdd0160cdb142ef7c4719cdb1ae2",
+      "bytes": 139257
     },
     "Piece": {
-      "sha256": "06bfea616504251bf3890c6bf035d190775abbc68a9bf9103521ccba8f681103",
-      "bytes": 24547
+      "sha256": "eb48ec7aee52655950f01fe899bab2ede84160e388750f0a77139789d3c62f1a",
+      "bytes": 25132
     },
     "Announcement": {
-      "sha256": "c1d1fcc1c0b6fddd9c5390b677158e1e8b7c190e60aa96d023a2c29a61c49995",
-      "bytes": 3765832
+      "sha256": "2d45a7473e4ad30d19ccaa508665409015499abb8f48b2d6f4b007b79f1f6670",
+      "bytes": 3891645
     }
   },
   "records": [
@@ -3543,6 +3543,177 @@
       "source": "PC版 Enhancer 89（2026-12-01取得）"
     },
     {
+      "id": "memory-90",
+      "masterId": 90,
+      "releaseDate": "2027-01-02",
+      "releaseSource": "Announcement 1028",
+      "firstSeenOn": "2026-12-27",
+      "name": "新たな歳の黎明",
+      "rarity": 5,
+      "description": "「……日の出を待つというのは、存外落ち着かないものだな」\n\n空の端がゆっくりと白み始める中、晴れ着姿のブリュンヒルドがつぶやいた。\n\n「まあ、必ず訪れる分、援軍の到着に焦れるよりも気は楽だがな」\n\n冗談めかしてそんなことも言いながら、雲海の一点をじっと見据える。\n同じく甲板に集まった人々も、一様に雲のかなたを見つめながら息をひそめていた。\n\nやがて、雲の縁が燃えるように輝くと、朝日がみるみるうちに新春の空を染め上げていく。\n\n願わくば、この温かな光が、遠い空の仲間たちにも届くように……\nそう祈りを終えて隣を見やると、マスターの視線は朝日ではなく、彼女に向けられていた。\n\n「……何を見ている、マスター？　初日は向こうだぞ」",
+      "mainEffects": [
+        {
+          "abilityId": 1010,
+          "name": "光属性リーダー攻撃力",
+          "unit": "%",
+          "value": 50
+        },
+        {
+          "abilityId": 1900,
+          "name": "行軍速度",
+          "unit": "%",
+          "value": 6
+        },
+        {
+          "abilityId": 1002,
+          "name": "弓兵攻撃力",
+          "unit": "%",
+          "value": 25
+        }
+      ],
+      "mainEffectsKnown": true,
+      "image": "assets/game/enhancer-thumbnail-00090.png",
+      "imageId": 90,
+      "maxSubSlots": 3,
+      "generation": {
+        "fragments": 100,
+        "ether": 50000,
+        "source": "Piece 90"
+      },
+      "acquisition": [
+        {
+          "type": "paid",
+          "name": "新たな歳の黎明メモリ オーブパック(初回)",
+          "master": "ShopPack 14681",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1028）"
+        },
+        {
+          "type": "paid",
+          "name": "新たな歳の黎明メモリ オーブパック",
+          "master": "ShopPack 14682",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1028）"
+        }
+      ],
+      "paidAvailable": true,
+      "nonPaidAvailable": false,
+      "source": "PC版 Enhancer 90（2026-12-27取得）",
+      "releaseAt": "2027-01-02T15:00:00+09:00"
+    },
+    {
+      "id": "memory-92",
+      "masterId": 92,
+      "releaseDate": "2027-01-06",
+      "releaseSource": "Announcement 1029",
+      "firstSeenOn": "2026-12-27",
+      "name": "めでたき魔獣の舞",
+      "rarity": 5,
+      "description": "「ま、待って……！　心の準備が、まだ……」\n\n晴れ着姿のエーリカが、上ずった声を上げた。\n見物客が囲む中、グリュプスの被り物をつけたカリームが舞っている。大きな頭を振りながら、じりじりとエーリカに迫る。\nグリュプスの舞に頭を噛まれると、一年間病にかからない。古くから伝わる、新年の縁起担ぎだ。\n\n「大丈夫ですよ、エーリカ。痛くはありませんから」\n\n後ろで見守るエルフリーデが声をかける。\nエーリカはぎゅっと目をつむって身構えた。その姿に、カリームは思わず吹き出す。\n\n「ははっ、そう固くなるなって」\n\nグリュプスの口の先がコツンとエーリカの頭に触れた。\nおそるおそる目を開けた少女は、やがてふにゃりと笑う。\n\n「……噛まれちゃいました。今年の『よかったこと』、ひとつ目です」\n\nその笑顔に、エルフリーデもそっと目を細めた。\n",
+      "mainEffects": [
+        {
+          "abilityId": 1100,
+          "name": "対魔獣攻撃力",
+          "unit": "%",
+          "value": 65
+        },
+        {
+          "abilityId": 500,
+          "name": "対魔獣素材倍化率",
+          "unit": "%",
+          "value": 12
+        },
+        {
+          "abilityId": 1900,
+          "name": "行軍速度",
+          "unit": "%",
+          "value": 8
+        },
+        {
+          "abilityId": 1915,
+          "name": "集結部隊行軍速度",
+          "unit": "%",
+          "value": 8
+        }
+      ],
+      "mainEffectsKnown": true,
+      "image": "assets/game/enhancer-thumbnail-00092.png",
+      "imageId": 92,
+      "maxSubSlots": 3,
+      "generation": {
+        "fragments": 100,
+        "ether": 50000,
+        "source": "Piece 92"
+      },
+      "acquisition": [
+        {
+          "type": "paid",
+          "name": "めでたき魔獣の舞メモリ オーブパック(初回)",
+          "master": "ShopPack 14721",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1029）"
+        },
+        {
+          "type": "paid",
+          "name": "めでたき魔獣の舞メモリ オーブパック",
+          "master": "ShopPack 14722",
+          "detail": "メモリのかけらを含むパック。生成時にサブアビリティが3枠付与（お知らせ1029）"
+        }
+      ],
+      "paidAvailable": true,
+      "nonPaidAvailable": false,
+      "source": "PC版 Enhancer 92（2026-12-27取得）",
+      "releaseAt": "2027-01-06T15:00:00+09:00"
+    },
+    {
+      "id": "memory-93",
+      "masterId": 93,
+      "releaseDate": "2026-12-31",
+      "releaseSource": "Announcement 1020",
+      "firstSeenOn": "2026-12-27",
+      "name": "もちもちなひととき",
+      "rarity": 4,
+      "description": "「むぐっ……！？　こ、これは！　どこまでも伸びるぞ……！」\n\n焼きたての餅にかぶりついたロウが、箸を握ったまま固まった。\nいくら引っ張っても、白い餅は伸び続け、ちぎれる気配がない。\n\n「ふふ、こうするんですよ。見ていてください」\n\n隣のステラは、自分の餅を器用に箸で巻き取って、もぐもぐと咀嚼する。\n\n「くっ……この粘り強さ、侮れん。だが正義は決して屈しない！」\n「はいはい。少しずつ噛み切ってくださいね」\n\n醤油の焦げる香ばしい匂いと、ほのかな甘み。気づけば二人とも、黙って口を動かしていた。\n戦いのことを忘れて、温かいものをゆっくり味わう。そんな時間がステラには何よりのごちそうだった。",
+      "mainEffects": [
+        {
+          "abilityId": 1004,
+          "name": "火属性リーダー攻撃力",
+          "unit": "%",
+          "value": 35
+        },
+        {
+          "abilityId": 1915,
+          "name": "集結部隊行軍速度",
+          "unit": "%",
+          "value": 10
+        },
+        {
+          "abilityId": 1218,
+          "name": "対宝庫攻撃力",
+          "unit": "%",
+          "value": 20
+        }
+      ],
+      "mainEffectsKnown": true,
+      "image": "assets/game/enhancer-thumbnail-00093.png",
+      "imageId": 93,
+      "maxSubSlots": 3,
+      "generation": {
+        "fragments": 100,
+        "ether": 25000,
+        "source": "Piece 93"
+      },
+      "acquisition": [
+        {
+          "type": "event",
+          "name": "かがみもちレリック",
+          "master": "Event 3054",
+          "detail": "イベント報酬のメモリのかけら"
+        }
+      ],
+      "paidAvailable": false,
+      "nonPaidAvailable": true,
+      "source": "PC版 Enhancer 93（2026-12-27取得）",
+      "releaseAt": "2026-12-31T00:00:00+09:00"
+    },
+    {
       "id": "memory-10001",
       "masterId": 10001,
       "releaseDate": null,
@@ -4948,6 +5119,9 @@
     "ノート[聖夜]コイン獲得量",
     "パワー",
     "ビビチャージトリガー",
+    "ブリュンヒルド[賀正]コイン獲得量",
+    "ブリュンヒルド[賀正]チャージトリガー強化1",
+    "ブリュンヒルド[賀正]チャージトリガー強化2",
     "メモリサブアビリティ強化",
     "メモリスロット付与補確率補正",
     "ライトニングチャージトリガー強化1",

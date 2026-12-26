@@ -691,5 +691,14 @@
     "charge": "none",
     "active": "none",
     "levels": 33
+  },
+  {
+    "id": "characters-game-87",
+    "masterId": 87,
+    "previousName": "ブリュンヒルド[賀正]",
+    "name": "ブリュンヒルド[賀正]",
+    "charge": "buff",
+    "active": "buff",
+    "levels": 33
   }
 ]

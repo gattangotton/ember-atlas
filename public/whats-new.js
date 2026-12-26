@@ -4,7 +4,7 @@ export const NEW_ROUTES = new Set(['characters', 'raids', 'consumables', 'resear
 export const NEW_DURATION_MS=14*24*60*60*1000;
 export const RELEASE_DATE='2026-10-17';
 export const PLANNER_DATE='2026-10-28';
-export const CONTENT_CAPTURED_ON='2026-12-12';
+export const CONTENT_CAPTURED_ON='2026-12-27';
 export const WISDOM_RELEASE_DATE='2026-12-11';
 const releaseTime=date=>Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(date)?date+'T00:00:00+09:00':date);
 export function isNew(updatedAt,now=Date.now()) {
@@ -30,10 +30,15 @@ for(let n=74;n<=80;n++)CONTENT_UPDATES['research-3-'+n]='2026-11-20';
 for(const id of ['characters-game-85','memory-85','memory-86','memory-87','memory-89','equipment-pc-50801','equipment-pc-50802','equipment-pc-50803'])CONTENT_UPDATES[id]='2026-11-28';
 for(const id of ['memory-87','memory-89'])CONTENT_UPDATES[id]='2026-12-01';
 for(const route of ['characters','equipment','raids','memories','research'])ROUTE_UPDATES[route]=route==='research'?WISDOM_RELEASE_DATE:'2026-12-09';
+ROUTE_UPDATES.raids=CONTENT_CAPTURED_ON;
 Object.assign(CONTENT_UPDATES,{
  'characters-game-86':'2026-12-10T15:00:00+09:00',
  'memory-88':'2026-12-12T15:00:00+09:00',
- 'memory-86':'2026-12-14T15:00:00+09:00'
+ 'memory-86':'2026-12-14T15:00:00+09:00',
+ 'characters-game-87':'2026-12-31T15:00:00+09:00',
+ 'memory-93':'2026-12-31T00:00:00+09:00',
+ 'memory-90':'2027-01-02T15:00:00+09:00',
+ 'memory-92':'2027-01-06T15:00:00+09:00'
 });
 for(let id=20071;id<=20074;id++)CONTENT_UPDATES['equipment-pc-'+id]='2026-12-19T22:00:00+09:00';
 export function releaseHighlights({hero,memories,equipment,esc}) {
@@ -49,17 +54,17 @@ export function releaseHighlights({hero,memories,equipment,esc}) {
   '<div class="release-highlights-heading"><div>'+newBadge(CONTENT_CAPTURED_ON)+'<h2 id="latest-features">更新情報</h2></div>'+
   '<time datetime="'+CONTENT_CAPTURED_ON+'">'+CONTENT_CAPTURED_ON.replaceAll('-','.')+' UPDATE</time></div>'+
   '<div class="release-highlight-grid">'+heroCard+
-  '<a href="#raids"><img src="assets/game/monster-thumbnail-00050.png" alt="" width="44" height="44" loading="lazy"><div><h3>ゲーリュオーン</h3><p>光属性・精霊。討伐素材で作るレイド武具4種を追加。</p><span>レイド武具を見る →</span></div></a>'+
-  '<a href="#memories"><img src="assets/game/enhancer-thumbnail-00088.png" alt="" width="44" height="44" loading="lazy"><div><h3>メモリの追加・販売情報</h3>'+
+  '<a href="#raids"><img src="assets/game/monster-thumbnail-00050.png" alt="" width="44" height="44" loading="lazy"><div><h3>ゲーリュオーン攻略メモ</h3><p>攻撃順、予兆の避け方、灰煉兵の対処を追加。</p><span>レイド武具ページへ →</span></div></a>'+
+  '<a href="#memories"><img src="assets/game/enhancer-thumbnail-00090.png" alt="" width="44" height="44" loading="lazy"><div><h3>メモリの追加・販売情報</h3>'+
   (memoryNames?'<p>'+memoryNames+'</p>':'')+'<span>メモリ図鑑へ →</span></div></a>'+
   '<a href="#research" data-lab="group" data-id="叡智"><img src="assets/game/research/00074.png" alt="" width="44" height="44" loading="lazy"><div><h3>新研究系統「叡智」</h3><p>51項目の効果・資源・基本時間・前提条件を収録。研究所Lv23から。</p><span>研究ツリーへ →</span></div></a>'+
-  '</div><details class="release-notices"><summary>12月のゲーム内お知らせ</summary>'+
-  '<ul><li>12/8 v3.0.20。宝庫・秘宝庫の制圧制限解除通知と、集結準備を自動で5分に設定するオプションを追加。</li>'+
-  '<li>12/10 15:00 白幽姫[夜宴]のピックアップ召喚開始。</li>'+
-  '<li>12/11 12:00～12/14 23:59 出航記念のレイドチャレンジ。</li>'+
-  '<li>12/12 15:00「祝宴の前に」、12/14 15:00「２周年のサプライズ」のオーブパック販売開始。拠点Lv18以上で購入でき、生成時にサブアビリティが3枠付与されます。</li>'+
-  '<li>12/12 21:00 「キザハシ争奪戦」「偽神-ファルソディオ-」開催予定。</li>'+
-  '<li>12/13 0:00～23:59 「ノート[聖夜]からの討伐依頼」。ポイント報酬で武具の設計図交換に使えるコインを獲得できます。</li></ul></details>'+equipment+'</section>';
+  '</div><details class="release-notices"><summary>年末年始のゲーム内更新</summary>'+
+  '<ul><li>12/18 12:00 ゲーリュオーンが協力レイドに登場。深淵ノーマル・深淵ハードに挑戦できます。メインストーリー第12章も解放。</li>'+
+  '<li>12/21 12:00～12/27 23:59 ゲーリュオーンタイムアタック。自部隊とNPC3部隊で挑戦。</li>'+
+  '<li>12/22 v3.1.0。ゲーリュオーンタイムアタックの戦力分析表示を修正。</li>'+
+  '<li>12/26 5:00～1/1 4:59 「新年カウントダウン」1日1回無料召喚。</li>'+
+  '<li>追加予定（ゲーム設定） 12/31 0:00「かがみもちレリック」、同日15:00 ブリュンヒルド[賀正]の召喚とスペシャルクエスト「新たな歳の黎明」。</li>'+
+  '<li>1/1 12:00～1/4 23:59 「新年のレイドチャレンジ」開催予定。G1～G4のレイドボス素材BOX v5を獲得できます。</li></ul></details>'+equipment+'</section>';
 }
 
 export function consumableGuide() {

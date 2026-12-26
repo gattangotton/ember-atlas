@@ -2,7 +2,7 @@ import {aggregateAbilities,researchSpec,planResearch} from './strategy-model.js'
 import {calculateBuilding} from './building-calculator.js';
 import {BUILDINGS} from './building-definitions.js';
 import {coreEffects,coreStage,coreThresholds,unlockedSlots} from './mechanics.js';
-import {effectWeight,simulateLoadout,TRIGGER_KEYS,triggerCondition} from './loadout-model.js?v=20261209';
+import {effectWeight,simulateLoadout,TRIGGER_KEYS,triggerCondition} from './loadout-model.js?v=20261227';
 
 const finite=Number.isFinite;
 const round=n=>Math.round(n*1e6)/1e6;

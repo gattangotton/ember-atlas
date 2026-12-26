@@ -10,7 +10,7 @@ const read=n=>JSON.parse(fs.readFileSync(new URL('../public/data/'+n+'.json',imp
 const heroes=read('game-heroes'),game=read('game-masters'),images=read('game-images');
 const hero=id=>Object.entries(heroes.characters).find(([,r])=>r.masterId===id);
 test('All heroes have five complete skill descriptions, valid numeric tables and cumulative cores',()=>{
- assert.equal(Object.keys(heroes.characters).length,77);assert.equal(heroes.extraRecords.length,6);
+ assert.equal(Object.keys(heroes.characters).length,78);assert.equal(heroes.extraRecords.length,7);
  for(const [id,r] of Object.entries(heroes.characters)){
   validateRecord({id,kind:'characters',...r,portrait:images.heroes[id]});
   for(const [k,n] of Object.entries({charge:7,active:5,trigger1:7,trigger2:7,trigger3:7})){assert.equal(r.skillDescriptions[k].length,n);assert.ok(r.skillDescriptions[k].every(t=>t.length>0));assert.ok(r.skills[k].effects.length);}
@@ -49,6 +49,6 @@ test('Research and all facility levels receive exact master costs; appearance ch
  for(const building of b.buildings)for(const l of building.levels){assert.ok(l.resources.every(v=>Number.isFinite(v)&&v>=0));assert.ok(l.image);}
 });
 test('Every published native texture exists and all requested asset groups are complete',()=>{
- assert.equal(Object.keys(images.equipment).length,228);assert.equal(Object.keys(images.heroes).length,77);assert.equal(Object.keys(images.raids).length,7);assert.equal(Object.keys(images.icons).length,11);assert.equal(images.missing.length,0);
+ assert.equal(Object.keys(images.equipment).length,228);assert.equal(Object.keys(images.heroes).length,78);assert.equal(Object.keys(images.raids).length,7);assert.equal(Object.keys(images.icons).length,11);assert.equal(images.missing.length,0);
  for(const group of ['equipment','heroes','raids','icons','buildings'])for(const p of Object.values(images[group]))assert.ok(fs.existsSync(new URL('../public/'+p,import.meta.url)),p);
 });

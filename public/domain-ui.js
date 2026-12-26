@@ -2,7 +2,7 @@ import {createCoreBrowser} from './core-browser.js';
 import {abilityName} from './ability-names.js';
 import {subPicker} from './sub-ability-picker.js';
 import {raidBadge} from './raid-data.js?v=20261209';
-import {characterCard,characterDetail} from './character-ui.js?v=20261209';
+import {characterCard,characterDetail} from './character-ui.js?v=20261227';
 import {gameIcon} from './game-icons.js';
 import {SKILLS,ROMAN,CORE_THRESHOLDS,coreThresholds,coreUnlockText,skillLevels,coreStage,coreEffects,groupCore,inferCharge,validateMechanics,unlockedSlots,validatePatterns,validateResearch} from './mechanics.js?v=20261209';
 export function createDomainUI(ctx){

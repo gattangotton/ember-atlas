@@ -1,6 +1,6 @@
-import {simulateLoadout} from './loadout-model.js?v=20261209';
-import {formationBonus, heroCombat} from './territory-model.js?v=20261209';
-import {TERRITORY_COMBAT} from './territory-combat-data.js?v=20261209';
+import {simulateLoadout} from './loadout-model.js?v=20261227';
+import {formationBonus, heroCombat} from './territory-model.js?v=20261227';
+import {TERRITORY_COMBAT} from './territory-combat-data.js?v=20261227';
 import {memoryTypeKey, normalizeMemorySelection} from './memory-selection.js';
 import {equipmentCopies} from './equipment-inventory.js';
 import {PVP_TROOPS} from './pvp-effects.js';

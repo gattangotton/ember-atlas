@@ -1,7 +1,7 @@
-import {simulateLoadout} from './loadout-model.js?v=20261209';
+import {simulateLoadout} from './loadout-model.js?v=20261227';
 import {chargeSkillEffects} from './charge-model.js';
-import {formationBonus,combatFactors,evaluateTerritoryTeam} from './territory-model.js?v=20261209';
-import {TERRITORY_COMBAT as DATA} from './territory-combat-data.js?v=20261209';
+import {formationBonus,combatFactors,evaluateTerritoryTeam} from './territory-model.js?v=20261227';
+import {TERRITORY_COMBAT as DATA} from './territory-combat-data.js?v=20261227';
 import {LOOT_SLOTS} from './loot-model.js';
 import {memoryTypeKey} from './memory-selection.js';
 

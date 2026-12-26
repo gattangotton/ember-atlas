@@ -1,11 +1,11 @@
-import {evaluatePvp, pvpContext, pvpItemChoices, pvpMemoryOptions, rankPvpItems, rankPvpSeconds} from './pvp-model.js?v=20261209';
+import {evaluatePvp, pvpContext, pvpItemChoices, pvpMemoryOptions, rankPvpItems, rankPvpSeconds} from './pvp-model.js?v=20261227';
 import {PVP_ELEMENTS, PVP_TROOPS, pvpEffectWeight} from './pvp-effects.js';
 import {equipmentArt} from './game-art.js';
 import {GAME_ICONS} from './game-icons.js';
 import {gameImages} from './game-image-paths.js';
 import {japanDate, sortCharactersByRelease} from './content-order.js?v=20261209';
 import {LOOT_SLOTS} from './loot-model.js';
-import {effectWeight, memorySlotCount, SOURCE_LABELS, TRIGGER_KEYS, triggerCondition} from './loadout-model.js?v=20261209';
+import {effectWeight, memorySlotCount, SOURCE_LABELS, TRIGGER_KEYS, triggerCondition} from './loadout-model.js?v=20261227';
 import {effectKey} from './equipment-model.js';
 import {normalizeMemorySelection} from './memory-selection.js';
 import {chargeSummary} from './charge-ui.js';
@@ -130,7 +130,7 @@ export function createPvpUI({$, esc, records, state, data, evidence, memories, s
    const levelOptions = [['0','未登録・未解放'], ...Array.from({length:size},(_,n) => [n+1,'Lv.'+(n+1)])];
    const condition = key === 'charge' ? '' : triggerCondition(hero,key);
    const conditionField = condition === 'loss' ? select('stacks:'+hero.id, '兵士減少の発動回数', Array.from({length:7},(_,n) => [n,n+'回']),saved?.stacks || 0)
-    : condition ? checkbox('active:'+hero.id+':'+key, '発動中', saved?.enabled?.[key]) : '';
+    : condition ? checkbox('active:'+hero.id+':'+key, condition==='untargeted'?'自分を狙う敵と戦闘中ではない':'発動中', saved?.enabled?.[key]) : '';
    return `<div>${select('skill:'+hero.id+':'+key,esc(skillLabels[i]+' · '+skill.name),levelOptions,level)}${conditionField}</div>`;
   });
   return `<fieldset><legend>${esc(hero.name)}</legend><div class="pvp-fields">${controls.join('')}</div></fieldset>`;

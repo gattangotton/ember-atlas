@@ -1,0 +1,107 @@
+.raid-guide-open {
+ display: block;
+ width: calc(100% - 20px);
+ margin: 8px 10px;
+ min-height: 44px;
+ padding: 7px 8px;
+ border: 1px solid #e9bf75;
+ border-radius: 7px;
+ color: #241d10;
+ background: #f5d390;
+ font-weight: 700;
+}
+
+.raid-guide-open:hover {
+ background: #ffe6ae;
+}
+
+.geryon-guide-meta {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px 16px;
+ margin: 0 0 16px;
+ color: #345769;
+ font-size: .875rem;
+ font-weight: 700;
+}
+
+.geryon-guide h3 {
+ margin: 0 0 4px;
+}
+
+.geryon-guide h3 + .hint {
+ margin: 0 0 12px;
+}
+
+.geryon-guide-steps {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 10px;
+ margin: 0;
+ padding: 0;
+ list-style: none;
+}
+
+.geryon-guide-steps li {
+ padding: 12px 14px;
+ border: 1px solid #c8d9df;
+ border-radius: 10px;
+ background: #f3f8f9;
+ color: #193747;
+}
+
+.geryon-guide-steps .geryon-guide-key {
+ border-color: #d6a65f;
+ background: #fff7e6;
+}
+
+.geryon-guide-steps h4 {
+ margin: 0 0 8px;
+ font-size: .875rem;
+}
+
+.geryon-guide-steps h4 span {
+ display: inline-grid;
+ place-items: center;
+ width: 1.55rem;
+ height: 1.55rem;
+ margin-right: 3px;
+ border-radius: 50%;
+ background: #1d5064;
+ color: #fff;
+}
+
+.geryon-guide-steps p,
+.geryon-guide-teams p,
+.geryon-guide-source p {
+ margin: 4px 0 0;
+ font-size: .875rem;
+ line-height: 1.6;
+}
+
+.geryon-guide-teams {
+ margin-block: 14px;
+}
+
+.geryon-guide-source {
+ font-size: .85rem;
+}
+
+.geryon-guide-source summary {
+ cursor: pointer;
+}
+
+@media (max-width: 520px) {
+ .geryon-guide-steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+ }
+
+ .geryon-guide-steps li {
+  padding: 8px 10px;
+ }
+
+ .geryon-guide-steps h4 {
+  margin-bottom: 4px;
+ }
+}

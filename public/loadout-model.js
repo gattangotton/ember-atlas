@@ -39,6 +39,7 @@ export function triggerCondition(record,key){
  const text=(record.skillDescriptions?.[key]?.[0]||record.skills?.[key]?.note||'').split('※')[0];
  if(/15[％%]減少/.test(text))return 'loss';
  if(/攻撃時に\d+[％%]の確率/.test(text))return 'proc';
+ if(/自身をターゲットしている対象と戦闘中ではない/.test(text))return 'untargeted';
  if(/2部隊以上/.test(text))return 'multiple';
  return '';
 }

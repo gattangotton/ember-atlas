@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {RAID_BOSSES,RAID_SLOTS,raidBossFor,raidBadge} from '../public/raid-data.js';
 import {raidPage} from '../public/raid-ui.js';
 import {craftingData} from '../public/equipment-crafting-data.js';
+import {geryonGuide} from '../public/geryon-guide.js';
 const catalog=JSON.parse(fs.readFileSync(new URL('../public/data/catalog.json',import.meta.url)));
 const mechanics=JSON.parse(fs.readFileSync(new URL('../public/data/mechanics.json',import.meta.url)));
 const masters=JSON.parse(fs.readFileSync(new URL('../public/data/game-masters.json',import.meta.url)));
@@ -37,4 +38,12 @@ test('Geryon gear uses the game release timestamp, unlocks its third slot at G6,
   assert.ok(record.mainAbilities.every(effect=>effect.values.length===6&&effect.values.every(Number.isFinite)));
   assert.deepEqual(materialIds.map(material=>craftingData[id].total[material]??0),required[i]);
  }
+});
+test('Only Geryon has a guide entry, and the guide presents the observed attacks in order',()=>{
+ const page=raidPage(records,String),guide=geryonGuide();
+ assert.equal((page.match(/data-action="geryon-raid-guide"/g)||[]).length,1);
+ assert.match(page,/<h3>ゲーリュオーン<\/h3>[\s\S]*aria-haspopup="dialog" aria-label="ゲーリュオーンの攻略メモ"/);
+ assert.match(guide,/開幕の攻撃 ×2[\s\S]*逃れえぬ天誅[\s\S]*トリプルバースト[\s\S]*灰煉兵召喚/);
+ assert.match(guide,/灰煉兵を倒して詠唱を延ばす/);
+ assert.match(guide,/深淵ハードの行動順は未確認/);
 });
