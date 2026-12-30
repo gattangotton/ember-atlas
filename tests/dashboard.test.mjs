@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {dashboardSummary,dashboard} from '../public/dashboard-ui.js';
 import {equipmentSeriesItems,recentEquipmentSeries} from '../public/equipment-roadmap.js';
 import {craftingData} from '../public/equipment-crafting-data.js';
+import {craftingTables} from '../public/equipment-crafting-ui.js';
 import fs from 'node:fs';
 test('Dashboard keeps the latest three release dates collapsed, with series details ready to open',()=>{
  const read=n=>JSON.parse(fs.readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
@@ -12,7 +13,7 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  records.push(hero);
  const series=recentEquipmentSeries(records);
  const html=dashboard({records,state:{profile:{name:'test'}},nodes:[],memories:[],esc:String,icon:()=>'',progressRow:()=>''});
- assert.deepEqual(series.map(s=>s.key),['geryon','christmas','behemoth','blueprint']);
+ assert.deepEqual(series.map(s=>s.key),['new-year','geryon','christmas']);
  for(const group of series){
   assert.ok(html.includes('<details class="craft-series" data-craft-series="'+group.key+'"'));
   for(const record of group.records)assert.ok(equipmentSeriesItems(group,String).includes('src="'+record.portrait+'"'));
@@ -20,12 +21,28 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  assert.ok(html.includes('data-action="detail" data-id="'+hero.id+'"'));
  assert.ok(!html.includes('craft-costs'));
  assert.ok(!html.includes('src=""'));
- assert.match(html,/2026\.12\.27 UPDATE/);
+ assert.match(html,/2026\.12\.30 UPDATE/);
  assert.match(html,/ゲーリュオーン攻略メモ/);
  assert.match(html,/href="#research" data-lab="group" data-id="叡智"/);
  const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-20'}]);
- assert.deepEqual(next.map(s=>s.key),['release-2026-12-20','geryon','christmas']);
+ assert.deepEqual(next.map(s=>s.key),['new-year','release-2026-12-20','geryon']);
  assert.deepEqual([50801,50802,50803].map(id=>craftingData[id].total[50173]),[68,74,60]);
+});
+test('New Year gear displays its timed release, exact G6 abilities and blueprint exchange costs',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../public/data/game-masters.json',import.meta.url)));
+ const ids=[50901,50902,50903],profiles=[[254.25,59.63,16.88],[127.13,59.63,84.38],[150.75,52.88,37.13]];
+ const records=ids.map(id=>({id:'equipment-pc-'+id,kind:'equipment',...data.equipment['equipment-pc-'+id]}));
+ for(const [i,record] of records.entries()){
+  assert.equal(record.releaseAt,'2026-12-31T15:00:00+09:00');
+  assert.deepEqual(record.unlockGrades,[1,5,null]);
+  assert.deepEqual(record.mainAbilities.map(ability=>ability.values[5]),profiles[i]);
+ }
+ assert.deepEqual(ids.map(id=>craftingData[id].total[50183]),[74,74,50]);
+ const tables=craftingTables(recentEquipmentSeries(records)[0],String);
+ assert.match(tables,/設計図1枚につきコイン1,000枚/);
+ assert.match(tables,/迎春破魔弓<\/th><td>74<\/td>/);
+ assert.match(tables,/開運ネックレス<\/th><td>50<\/td>/);
+ assert.ok(fs.existsSync(new URL('../public/assets/game/material-thumbnail-00226.png',import.meta.url)));
 });
 test('Dashboard counts owned copies, researched nodes and actionable skill goals without seeding progress',()=>{
  const records=[{id:'a',kind:'characters'},{id:'b',kind:'characters'},{id:'c',kind:'characters'},{id:'g',kind:'equipment'},{id:'h',kind:'equipment'},{id:'i',kind:'equipment'}];

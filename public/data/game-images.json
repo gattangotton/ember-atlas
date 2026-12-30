@@ -1,5 +1,5 @@
 {
-  "source": "PC版 Unity AssetBundle（2026-12-27照合）",
+  "source": "PC版 Unity AssetBundle（2026-12-30照合）",
   "equipment": {
     "equipment-pc-20071": "assets/game/equipment-largethumbnail-00159.png",
     "equipment-pc-20072": "assets/game/equipment-largethumbnail-00160.png",
@@ -228,7 +228,10 @@
     "equipment-pc-50703": "assets/game/equipment-largethumbnail-00329.png",
     "equipment-pc-50801": "assets/game/equipment-largethumbnail-00340.png",
     "equipment-pc-50802": "assets/game/equipment-largethumbnail-00341.png",
-    "equipment-pc-50803": "assets/game/equipment-largethumbnail-00342.png"
+    "equipment-pc-50803": "assets/game/equipment-largethumbnail-00342.png",
+    "equipment-pc-50901": "assets/game/equipment-largethumbnail-00343.png",
+    "equipment-pc-50902": "assets/game/equipment-largethumbnail-00344.png",
+    "equipment-pc-50903": "assets/game/equipment-largethumbnail-00345.png"
   },
   "heroes": {
     "characters-game-86": "assets/game/hero-thumbnail-00086.png",

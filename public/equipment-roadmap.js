@@ -3,6 +3,16 @@ import {releaseLabel} from './content-order.js?v=20261209';
 const shownReleaseDates=3;
 const series=[
  {
+  key:'new-year',
+  title:'新たな歳の黎明の武具',
+  releaseDate:'2026-12-31',
+  ids:[50901,50902,50903],
+  date:'専用ショップ：2027/2/7 14:59 JSTまで',
+  materials:[[226,'設計図・新たな歳の黎明']],
+  note:'ブリュンヒルド[賀正]コインで設計図を交換し、鍛冶屋で製作・強化します。',
+  source:'ゲーム内お知らせ1022「新たな歳の黎明」／ Equipment 50901～50903、Material 50183、ShopItem 72001'
+ },
+ {
   key:'geryon',
   title:'ゲーリュオーンのレイド武具',
   releaseDate:'2026-12-19',
@@ -119,7 +129,7 @@ export function mountEquipmentRoadmap(root,groups,esc) {
    panel.innerHTML='<p class="hint" role="status">素材データを読み込んでいます…</p>';
    body.append(panel);
    try {
-    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=20261227');
+    const {craftingTables,craftingMaterials}=await import('./equipment-crafting-ui.js?v=20261230');
     const note=group.note?'<p class="craft-note">'+esc(group.note)+'</p>':'';
     panel.innerHTML=craftingMaterials(group,esc)+craftingTables(group,esc)+note+
      '<details class="craft-source"><summary>確認資料</summary><p>'+esc(group.source)+'</p></details>';

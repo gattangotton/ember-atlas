@@ -4,7 +4,7 @@ export const NEW_ROUTES = new Set(['characters', 'raids', 'consumables', 'resear
 export const NEW_DURATION_MS=14*24*60*60*1000;
 export const RELEASE_DATE='2026-10-17';
 export const PLANNER_DATE='2026-10-28';
-export const CONTENT_CAPTURED_ON='2026-12-27';
+export const CONTENT_CAPTURED_ON='2026-12-30';
 export const WISDOM_RELEASE_DATE='2026-12-11';
 const releaseTime=date=>Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(date)?date+'T00:00:00+09:00':date);
 export function isNew(updatedAt,now=Date.now()) {
@@ -30,7 +30,7 @@ for(let n=74;n<=80;n++)CONTENT_UPDATES['research-3-'+n]='2026-11-20';
 for(const id of ['characters-game-85','memory-85','memory-86','memory-87','memory-89','equipment-pc-50801','equipment-pc-50802','equipment-pc-50803'])CONTENT_UPDATES[id]='2026-11-28';
 for(const id of ['memory-87','memory-89'])CONTENT_UPDATES[id]='2026-12-01';
 for(const route of ['characters','equipment','raids','memories','research'])ROUTE_UPDATES[route]=route==='research'?WISDOM_RELEASE_DATE:'2026-12-09';
-ROUTE_UPDATES.raids=CONTENT_CAPTURED_ON;
+Object.assign(ROUTE_UPDATES,{raids:'2026-12-27',equipment:CONTENT_CAPTURED_ON});
 Object.assign(CONTENT_UPDATES,{
  'characters-game-86':'2026-12-10T15:00:00+09:00',
  'memory-88':'2026-12-12T15:00:00+09:00',
@@ -41,6 +41,7 @@ Object.assign(CONTENT_UPDATES,{
  'memory-92':'2027-01-06T15:00:00+09:00'
 });
 for(let id=20071;id<=20074;id++)CONTENT_UPDATES['equipment-pc-'+id]='2026-12-19T22:00:00+09:00';
+for(let id=50901;id<=50903;id++)CONTENT_UPDATES['equipment-pc-'+id]='2026-12-31T15:00:00+09:00';
 export function releaseHighlights({hero,memories,equipment,esc}) {
  const memoryNames=memories.map(memory=>esc(memory.name)).join('・');
  const heroCard=hero
@@ -64,6 +65,7 @@ export function releaseHighlights({hero,memories,equipment,esc}) {
   '<li>12/22 v3.1.0。ゲーリュオーンタイムアタックの戦力分析表示を修正。</li>'+
   '<li>12/26 5:00～1/1 4:59 「新年カウントダウン」1日1回無料召喚。</li>'+
   '<li>追加予定（ゲーム設定） 12/31 0:00「かがみもちレリック」、同日15:00 ブリュンヒルド[賀正]の召喚とスペシャルクエスト「新たな歳の黎明」。</li>'+
+  '<li>12/31 15:00追加予定の武具「迎春破魔弓」「千客万来熊手」「開運ネックレス」の性能と製作・強化素材を先行掲載。</li>'+
   '<li>1/1 12:00～1/4 23:59 「新年のレイドチャレンジ」開催予定。G1～G4のレイドボス素材BOX v5を獲得できます。</li></ul></details>'+equipment+'</section>';
 }
 

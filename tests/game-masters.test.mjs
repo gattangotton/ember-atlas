@@ -31,8 +31,8 @@ test('October event equipment preserves six source grades, slots and the standar
 
 test('All existing equipment and research IDs map uniquely to local masters',()=>{
  const equipment=[...catalog.records,...mechanics.extraRecords,...data.extraRecords].filter(r=>r.kind==='equipment');
- assert.equal(equipment.length,228);assert.deepEqual(new Set(Object.keys(data.equipment)),new Set(equipment.map(r=>r.id)));
- assert.equal(new Set(Object.values(data.equipment).map(e=>e.masterId)).size,228);
+ assert.equal(equipment.length,231);assert.deepEqual(new Set(Object.keys(data.equipment)),new Set(equipment.map(r=>r.id)));
+ assert.equal(new Set(Object.values(data.equipment).map(e=>e.masterId)).size,231);
  assert.deepEqual(new Set(Object.keys(data.researchMapping)),new Set(mechanics.research.map(r=>r.id)));
  assert.equal(new Set(Object.values(data.researchMapping).map(r=>r.groupId+':'+r.masterId)).size,480);
  assert.equal(Object.keys(validateResearchSpecs(data.researchSpecs,mechanics.research)).length,462);

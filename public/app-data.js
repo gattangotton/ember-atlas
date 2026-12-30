@@ -2,7 +2,7 @@ const commonDataFiles=[
  'catalog','builtin-base','mechanics','strategy-evidence',
  'game-masters','game-heroes','game-memories','sub-candidates'
 ];
-const dataVersions={mechanics:'20261212','game-masters':'20261212','game-heroes':'20261227','game-memories':'20261227','game-simulation':'20261209'};
+const dataVersions={mechanics:'20261212','game-masters':'20261230','game-heroes':'20261227','game-memories':'20261227','game-simulation':'20261209'};
 
 export async function fetchAppData(name) {
  const revision=dataVersions[name]?'?v='+dataVersions[name]:'';

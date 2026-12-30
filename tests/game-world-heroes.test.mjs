@@ -49,6 +49,6 @@ test('Research and all facility levels receive exact master costs; appearance ch
  for(const building of b.buildings)for(const l of building.levels){assert.ok(l.resources.every(v=>Number.isFinite(v)&&v>=0));assert.ok(l.image);}
 });
 test('Every published native texture exists and all requested asset groups are complete',()=>{
- assert.equal(Object.keys(images.equipment).length,228);assert.equal(Object.keys(images.heroes).length,78);assert.equal(Object.keys(images.raids).length,7);assert.equal(Object.keys(images.icons).length,11);assert.equal(images.missing.length,0);
+ assert.equal(Object.keys(images.equipment).length,231);assert.equal(Object.keys(images.heroes).length,78);assert.equal(Object.keys(images.raids).length,7);assert.equal(Object.keys(images.icons).length,11);assert.equal(images.missing.length,0);
  for(const group of ['equipment','heroes','raids','icons','buildings'])for(const p of Object.values(images[group]))assert.ok(fs.existsSync(new URL('../public/'+p,import.meta.url)),p);
 });

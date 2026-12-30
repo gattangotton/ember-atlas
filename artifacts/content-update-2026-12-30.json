@@ -1,0 +1,156 @@
+{
+  "capturedAt": "2026-12-30",
+  "added": {
+    "heroes": [],
+    "equipment": [
+      {
+        "id": "equipment-pc-50901",
+        "masterId": 50901,
+        "name": "迎春破魔弓"
+      },
+      {
+        "id": "equipment-pc-50902",
+        "masterId": 50902,
+        "name": "千客万来熊手"
+      },
+      {
+        "id": "equipment-pc-50903",
+        "masterId": 50903,
+        "name": "開運ネックレス"
+      }
+    ],
+    "memories": []
+  },
+  "changedEquipment": [],
+  "files": {
+    "Ability": {
+      "sha256": "d82697015c605078eb3695ade3ae3aa14dbe765f5874c4cace0494d5674852e3",
+      "changed": true
+    },
+    "Equipment": {
+      "sha256": "7941585c8c1411631696d810d7f8a9d75604439802152a097831af3562fbc004",
+      "changed": true
+    },
+    "Research": {
+      "sha256": "43cb652c1d9765afae38db6fc8fd38997dcbaa06508ba8b20f233238fbc488c1",
+      "changed": false
+    },
+    "Building": {
+      "sha256": "ea7db15e6fec1c2e9261eec1e287064dcb64baa9935e6a85def5c7e295e48c17",
+      "changed": true
+    },
+    "Hero": {
+      "sha256": "a79cff0a51d7ee395ce1d66b2d07681c64876a1acf10b59d92997169c4022d31",
+      "changed": false
+    },
+    "Skill": {
+      "sha256": "ff457e757554b5ec1193928d91c2d0749a6261d46c9b21509eaf55f5c66c024e",
+      "changed": false
+    },
+    "HeroActiveSkillLevel": {
+      "sha256": "384b665eb1a5358a492967835d16d1996d9c4c99622c7a612f700964c23c7a60",
+      "changed": false
+    },
+    "CoreAbility": {
+      "sha256": "e4396e6a756b8a08523acd58af6562bf640ff9ce1cc1ac2b52ff36c96a0fa381",
+      "changed": false
+    },
+    "Enhancer": {
+      "sha256": "86686b29ec66a9b52c1f6f3db97723b3dc68287c59ca86a24748433149eff634",
+      "changed": false
+    },
+    "ShopPack": {
+      "sha256": "087980e517d86b8ca8a48b58517283baa6021a2042836a772bd7db6804fdcec8",
+      "changed": false
+    },
+    "ShopPackGroup": {
+      "sha256": "6d96d4be40e21ef9495d27e0d649e17c2213bdd0160cdb142ef7c4719cdb1ae2",
+      "changed": false
+    },
+    "ShopItem": {
+      "sha256": "38bd2f2a936e07e46ea6077a3a33d84d83c231c81f13076e3559c0cbc112fea1",
+      "changed": false
+    },
+    "Shop": {
+      "sha256": "26b037ed8e6ef65cceca3b11984bf17d474cc90efd844e0357e81adf4f2af649",
+      "changed": false
+    },
+    "Event": {
+      "sha256": "a4a263295bed25ae0fb2b8da2d5c4f5142cd6fbd387ec4d7ea0d50f1aeae0262",
+      "changed": false
+    },
+    "Consumable": {
+      "sha256": "c5436818785e85cd66d64b29fc13547f7c37aa3d525e831444f6be1293d0afba",
+      "changed": false
+    },
+    "Piece": {
+      "sha256": "eb48ec7aee52655950f01fe899bab2ede84160e388750f0a77139789d3c62f1a",
+      "changed": false
+    },
+    "Announcement": {
+      "sha256": "2d45a7473e4ad30d19ccaa508665409015499abb8f48b2d6f4b007b79f1f6670",
+      "changed": false
+    },
+    "DeckBonus": {
+      "sha256": "73a97cc040398e9c864f3cd13803852eef76b5df534e8a33c85a97ad4dbfa4d9",
+      "changed": null
+    },
+    "SoldierOperationEfficiency": {
+      "sha256": "d45c26a9c2ecd2d2979b7beb6f3e6121d645f9e20dedbbcfab796a8f1fd25a64",
+      "changed": null
+    },
+    "HeroBirthplace": {
+      "sha256": "2fc003a5c6386aa4bfcf4b027b486976229167739bdc5e5b4dea5e39920f3169",
+      "changed": null
+    },
+    "FieldSetting": {
+      "sha256": "49fc50736c86c224e4b42651a0171c54f4ec5514db4d3b45938e40210ca14a9c",
+      "changed": null
+    },
+    "MonsterOrigin": {
+      "sha256": "86be584a155dc9f525119c0f1dbaedf77e7095cbce97a7e0f9e14cd286b356d2",
+      "changed": true
+    },
+    "Help": {
+      "sha256": "2fdf1d1f75d790db687b35646e4a487834cfb8a465a64446b1c9e145d78ec6d1",
+      "changed": true
+    },
+    "TroopAbilityAggregation": {
+      "sha256": "f0f250285eaf7e19f7741c013ebeb320ab46fb0951d85248051701beb5d4a639",
+      "changed": false
+    },
+    "EnhancerSetting": {
+      "sha256": "62f9fe1cf7fca8a4c326c6d091d40364fe0139579909f023442f5278fab0e1ba",
+      "changed": false
+    },
+    "FieldArtifact": {
+      "sha256": "ebb67ba4d982c64ba259ff7419c0d7ff4825ec45cd8ae705f4ee5efce50a2ea8",
+      "changed": false
+    }
+  },
+  "comparison": "公開版の参照マスター（記録のない表はnull）",
+  "newYearEquipment": {
+    "announcement": 1022,
+    "blueprint": 50183,
+    "shopItem": 72001,
+    "coinsPerBlueprint": 1000,
+    "shopClosesAt": "2027-02-07T14:59:59+09:00",
+    "equipment": [
+      {
+        "id": 50901,
+        "availableAt": "2026-12-31T15:00:00+09:00",
+        "blueprintsThroughG6": 74
+      },
+      {
+        "id": 50902,
+        "availableAt": "2026-12-31T15:00:00+09:00",
+        "blueprintsThroughG6": 74
+      },
+      {
+        "id": 50903,
+        "availableAt": "2026-12-31T15:00:00+09:00",
+        "blueprintsThroughG6": 50
+      }
+    ]
+  }
+}

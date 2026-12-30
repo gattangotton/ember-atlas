@@ -1,4 +1,4 @@
-import {contentNewBadge} from './whats-new.js?v=20261227';
+import {contentNewBadge} from './whats-new.js?v=20261230';
 import {equipmentArt} from './game-art.js';
 import {equipmentCopies} from './equipment-inventory.js';
 import {equipmentCurves,abilityFamily} from './growth-patterns.js';
