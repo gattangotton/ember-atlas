@@ -7,7 +7,7 @@ import {createCandidateUI} from './sub-candidate-ui.js';
 import {routeNewBadge,newBadge,removeExpiredNewBadges} from './whats-new.js?v=20261230-2';
 import {fetchAppData,loadCommonData,lazyPageData} from './app-data.js?v=20261230';
 import {sortCharactersByRelease} from './content-order.js?v=20261209';
-import {recentEquipmentSeries,mountEquipmentRoadmap} from './equipment-roadmap.js?v=20261230-2';
+import {equipmentUpdates,equipmentArchive,mountEquipmentRoadmap} from './equipment-roadmap.js?v=20261230-3';
 import {createConsumableUI} from './consumable-ui.js';
 import {validateConsumableStock} from './consumable-model.js';
 import {validateResearchActivity} from './research-activity.js';
@@ -17,7 +17,7 @@ import {validateParties} from './party-model.js?v=20261201';
 import {initializeSession} from './session-ui.js';
 import {personalDataPage,adminPage,createTutorial} from './release-ui.js?v=roadmap-lightbox';
 import {installWorkspacePolicy,workspaceRoute} from './workspace-policy.js';
-import {dashboard} from './dashboard-ui.js?v=20261230-2';
+import {dashboard} from './dashboard-ui.js?v=20261230-3';
 import {createMemoryUI} from './memory-ui.js?v=20261227';
 import {validateMemoryInventory} from './memory-model.js?v=memory-inventory';
 import {withGameEquipment,seedGameResearch,seedGameBuildingEffects,gameEquipmentOverride,applyGameResearch,applyGameBuildings,withGameHero} from './game-masters.js?v=20261212';
@@ -42,7 +42,7 @@ import {createResearchUI} from './research-ui.js?v=20261212';
 import {validateAbilityUser,validateResearchSpecs,validatePlan} from './strategy-model.js';
 import {createBuildingUI} from './building-ui.js';
 import {validateBuildingRules} from './building-model.js';
-import {createEquipmentUI} from './equipment-ui.js?v=20261230';
+import {createEquipmentUI} from './equipment-ui.js?v=20261230-3';
 import {EQUIPMENT_SLOTS,validateEquipmentPatterns} from './equipment-model.js';
 import {gameIcon} from './game-icons.js';
 import {createFoundationUI} from './foundation-ui.js';
@@ -162,7 +162,7 @@ function rebuild(){
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
 function options(items,current='',blank='すべて'){return `<option value="">${blank}</option>`+items.map(x=>`<option value="${esc(x)}" ${current===x?'selected':''}>${esc(x)}</option>`).join('');}
 function navigate(r){location.hash=r;}
-const labels={...Object.fromEntries(Object.entries(EQUIPMENT_SLOTS).map(([k,v])=>['equipment-'+k,v+'の装備'])),'ember-sources':'攻略サイト資料',consumables:'資源・加速アイテム',memories:'メモリ',gather:'採集プランナー',loot:'素材倍化率シミュレーター',attack:'種族別攻撃力シミュレーター',raids:'レイド武具',home:'ダッシュボード',...KINDS,progress:'編成ライブラリ',alliance:'同盟ルーム',foundation:'基礎データ',research:'研究ツリー',construction:'施設建設',baseAbilities:'拠点アビリティ',sources:'元シートを調べる',data:'記録とバックアップ',guide:'使い方ガイド',admin:'管理者ホーム'};
+const labels={...Object.fromEntries(Object.entries(EQUIPMENT_SLOTS).map(([k,v])=>['equipment-'+k,v+'の装備'])),'equipment-archive':'武具更新アーカイブ','ember-sources':'攻略サイト資料',consumables:'資源・加速アイテム',memories:'メモリ',gather:'採集プランナー',loot:'素材倍化率シミュレーター',attack:'種族別攻撃力シミュレーター',raids:'レイド武具',home:'ダッシュボード',...KINDS,progress:'編成ライブラリ',alliance:'同盟ルーム',foundation:'基礎データ',research:'研究ツリー',construction:'施設建設',baseAbilities:'拠点アビリティ',sources:'元シートを調べる',data:'記録とバックアップ',guide:'使い方ガイド',admin:'管理者ホーム'};
 function resetFilters(){characterFilters=defaultCharacterFilters();query='';element='';troop='';onlyOwned=false;onlyFavorite=false;page=1;selected=[];}
 function header(title,sub,actions='',eyebrow='YOUR STRATEGY WORKSPACE'){return `<div class="page-heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="subtitle">${sub}</p></div><div class="actions">${actions}</div></div>`;}
 function empty(title,text,action=''){return `<div class="empty">${icon('book')}<h3>${title}</h3><p>${text}</p>${action}</div>`;}
@@ -178,9 +178,15 @@ function shell(top=window.scrollY){const sidebarTop=$('.sidebar')?.scrollTop||0,
  window.scrollTo({top,behavior:'instant'});
 }
 function renderHome(content){
- const weaponSeries=recentEquipmentSeries(records);
+ const {recent:weaponSeries}=equipmentUpdates(records);
  content.innerHTML=dashboard({records,state,nodes:mechanics.research,memories:memoryData.records,esc,icon,progressRow,weaponSeries});
  mountEquipmentRoadmap(content,weaponSeries,esc);
+}
+function renderEquipmentArchive(content){
+ const now=Date.now(),{archive}=equipmentUpdates(records,now);
+ content.innerHTML=header(labels['equipment-archive'],'終了したイベントや過去に追加された武具を月別に掲載。素材の入手先や交換期間は当時の情報です。',
+  '<a class="button-link" href="#home">最新の更新情報へ →</a>','過去の更新情報')+equipmentArchive(archive,esc,now);
+ mountEquipmentRoadmap(content,archive,esc);
 }
 function isTraining(p){return p?.skills?Object.keys(SKILLS).some(k=>(p.targetSkills?.[k]||0)>(p.skills[k]||0)):false;}
 function progressRow(r){const p=state.progress[r.id]||{};return `<div class="progress-row">${domain.portrait(r)}<div class="grow"><b>${esc(r.name)}</b><small>${domain.summary(p,r)}</small></div><button class="small" data-action="progress-edit" data-id="${r.id}">記録する</button></div>`;}
@@ -282,7 +288,7 @@ function renderPage(){
  if(route==='alliance'&&cloudRoom){content.innerHTML=cloudRoom.page();return;}
  if(route==='guide'){content.innerHTML=tutorial.page();return;}
  if(route==='admin'){content.innerHTML=admin();return;}
- $('.main').dataset.scene=['home','alliance','data'].includes(route)?'arca':route==='characters'?'ensemble':route==='raids'?'confrontation':['construction','baseAbilities','gather'].includes(route)?'city':['foundation','progress'].includes(route)?'embers':'battlefield';
+ $('.main').dataset.scene=['home','equipment-archive','alliance','data'].includes(route)?'arca':route==='characters'?'ensemble':route==='raids'?'confrontation':['construction','baseAbilities','gather'].includes(route)?'city':['foundation','progress'].includes(route)?'embers':'battlefield';
  switch(route){
   case 'memories':content.innerHTML=memoryUI.page();break;
   case 'consumables':content.innerHTML=consumableUI.page();break;
@@ -291,6 +297,7 @@ function renderPage(){
   case 'attack':content.innerHTML=attackUI.page();break;
   case 'ember-sources':content.innerHTML=sourceUI.page();break;
   case 'raids':content.innerHTML=raidPage(records,esc);break;
+  case 'equipment-archive':renderEquipmentArchive(content);break;
   case 'baseAbilities':content.innerHTML=abilityUI.page();break;
   case 'construction':content.innerHTML=construction.page();break;
   case 'foundation':content.innerHTML=foundation.page();break;

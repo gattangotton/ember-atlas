@@ -66,6 +66,9 @@ const series=[
  }
 ];
 
+const releaseDay=group=>group.releaseDate||group.firstSeenOn;
+const eventEnded=(group,now)=>Boolean(group.eventEndsAt&&now>=Date.parse(group.eventEndsAt));
+
 function previousMonthDate(today) {
  const [year,month,day]=today.split('-').map(Number);
  const previousMonthEnd=new Date(Date.UTC(year,month-1,0));
@@ -73,7 +76,7 @@ function previousMonthDate(today) {
  return previousMonthEnd.toISOString().slice(0,10);
 }
 
-export function recentEquipmentSeries(records,now=Date.now()) {
+export function equipmentUpdates(records,now=Date.now()) {
  const byId=new Map(records.filter(r=>r.kind==='equipment').map(r=>[r.id,r]));
  const configured=series.map(group=>({
   ...group,
@@ -91,32 +94,54 @@ export function recentEquipmentSeries(records,now=Date.now()) {
   });
   other.get(key).records.push(record);
  }
- const day=group=>group.releaseDate||group.firstSeenOn;
- const groups=[...configured,...other.values()].sort((a,b)=>day(b).localeCompare(day(a)));
- if(!groups.length)return [];
- const latestDate=day(groups[0]);
+ const groups=[...configured,...other.values()].sort((a,b)=>releaseDay(b).localeCompare(releaseDay(a)));
+ const recent=[],archive=[];
+ if(!groups.length)return {recent,archive};
+ const latestDate=releaseDay(groups[0]);
  const today=japanDate(now),cutoff=previousMonthDate(today);
- return groups.filter(group=>{
-  if(group.eventEndsAt&&now>=Date.parse(group.eventEndsAt))return false;
-  const date=day(group);
-  return date===latestDate||(date>=cutoff&&date<=today);
- });
+ for(const group of groups) {
+  const date=releaseDay(group);
+  if(!eventEnded(group,now)&&(date===latestDate||(date>=cutoff&&date<=today)))recent.push(group);
+  else if(date<=today)archive.push(group);
+ }
+ return {recent,archive};
 }
 
 function artwork(record,esc) {
  return record.portrait?'<img src="'+esc(record.portrait)+'" alt="" loading="lazy">':'<span class="craft-gear-placeholder" aria-hidden="true">◇</span>';
 }
 
-export function equipmentRoadmap(groups,esc) {
- if(!groups.length)return '';
- const rows=groups.map(group=>{
-  const status=releaseLabel({releaseDate:group.releaseDate,releaseAt:group.records[0]?.releaseAt});
+function equipmentSeriesRows(groups,esc,now) {
+ const today=japanDate(now);
+ return groups.map(group=>{
+  const status=releaseLabel({...group,releaseAt:group.records[0]?.releaseAt},today,now);
+  const metadata=[status,eventEnded(group,now)?'イベント終了':'',group.date].filter(Boolean).join(' · ');
   return '<details class="craft-series" data-craft-series="'+esc(group.key)+'"><summary>'+
-   artwork(group.records[0],esc)+'<span><strong>'+esc(group.title)+'</strong><small>'+esc([status,group.date].filter(Boolean).join(' · '))+'</small></span>'+
+   artwork(group.records[0],esc)+'<span><strong>'+esc(group.title)+'</strong><small>'+esc(metadata)+'</small></span>'+
    '<b>'+group.records.length+'種 <span aria-hidden="true">＋</span></b></summary>'+
    '<div class="craft-series-body"></div></details>';
  }).join('');
- return '<div class="equipment-roadmap"><h3>最新・直近1か月の追加武具</h3>'+rows+'</div>';
+}
+
+export function equipmentRoadmap(groups,esc,now=Date.now()) {
+ return '<div class="equipment-roadmap"><div class="equipment-roadmap-heading"><h3>最新・直近1か月の追加武具</h3>'+
+  '<a class="button-link" href="#equipment-archive">武具更新アーカイブへ <span aria-hidden="true">→</span></a></div>'+
+  equipmentSeriesRows(groups,esc,now)+'</div>';
+}
+
+export function equipmentArchive(groups,esc,now=Date.now()) {
+ if(!groups.length)return '<p class="panel">アーカイブに掲載された武具記事はありません。</p>';
+ const byMonth=new Map();
+ for(const group of groups) {
+  const month=releaseDay(group).slice(0,7);
+  if(!byMonth.has(month))byMonth.set(month,[]);
+  byMonth.get(month).push(group);
+ }
+ return '<div class="equipment-archive">'+[...byMonth].map(([month,entries])=>{
+  const [year,monthNumber]=month.split('-').map(Number);
+  return '<section class="equipment-archive-month"><h2>'+esc(year+'年'+monthNumber+'月')+'</h2>'+
+   equipmentSeriesRows(entries,esc,now)+'</section>';
+ }).join('')+'</div>';
 }
 
 export function equipmentSeriesItems(group,esc) {

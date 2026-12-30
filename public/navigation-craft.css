@@ -30,7 +30,12 @@
 .craft-material-art{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border-radius:7px;background-size:100% 100%;overflow:hidden;vertical-align:middle}.craft-material-art img,.craft-table th .craft-material-art img{width:38px;height:38px;object-fit:contain;margin:0}.craft-material-art small{position:absolute;bottom:1px;right:2px;font-size:8px;line-height:12px;color:white;background:#173c4bd9;padding:0 3px;border-radius:3px;text-shadow:0 1px 2px #000}.craft-costs th .craft-material-art{display:flex;margin:0 auto 6px}
 
 .release-highlights .equipment-roadmap{margin:20px 0 0}
-.equipment-roadmap>h3{font-size:14px;margin:0 0 10px}
+.equipment-roadmap-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+.equipment-roadmap-heading h3{font-size:14px;margin:0}
+.equipment-roadmap-heading a{gap:4px;color:#236968}
+.equipment-archive{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:1100px}
+.equipment-archive-month h2{margin:0 0 10px;padding:8px 12px;background:linear-gradient(110deg,#e4f2e9,#e6f1f6);border-radius:8px;color:#255c5f;font-size:15px}
+.equipment-archive-month .craft-series{margin:8px 0 0}
 .release-highlights .craft-series{margin:8px 0 0;border-radius:12px}
 .release-highlights .craft-series>summary{padding:11px 14px}
 .release-highlights .craft-series>summary>img,.craft-gear-placeholder{width:42px;height:42px;flex:0 0 42px}
