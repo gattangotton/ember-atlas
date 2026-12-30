@@ -1,13 +1,13 @@
-import {releaseLabel} from './content-order.js?v=20261209';
+import {japanDate,releaseLabel} from './content-order.js?v=20261209';
 
-const shownReleaseDates=3;
 const series=[
  {
   key:'new-year',
   title:'新たな歳の黎明の武具',
   releaseDate:'2026-12-31',
   ids:[50901,50902,50903],
-  date:'専用ショップ：2027/2/7 14:59 JSTまで',
+  eventEndsAt:'2027-01-31T15:00:00+09:00',
+  date:'イベント：2027/1/31 14:59まで · 専用ショップ：2027/2/7 14:59まで（JST）',
   materials:[[226,'設計図・新たな歳の黎明']],
   note:'ブリュンヒルド[賀正]コインで設計図を交換し、鍛冶屋で製作・強化します。',
   source:'ゲーム内お知らせ1022「新たな歳の黎明」／ Equipment 50901～50903、Material 50183、ShopItem 72001'
@@ -26,7 +26,8 @@ const series=[
   title:'聖夜イベント武具',
   releaseDate:'2026-11-30',
   ids:[50801,50802,50803],
-  date:'専用ショップ：2027/1/7 14:59 JSTまで',
+  eventEndsAt:'2026-12-31T15:00:00+09:00',
+  date:'イベント：2026/12/31 14:59まで · 専用ショップ：2027/1/7 14:59まで（JST）',
   materials:[[221,'設計図・手のひらに溶ける銀花']],
   note:'専用ショップで設計図を入手し、鍛冶屋で製作・強化します。',
   source:'ゲーム内お知らせ「手のひらに溶ける銀花」／Equipment 50801～50803'
@@ -36,6 +37,7 @@ const series=[
   title:'FF13・ベヒーモス素材の武具',
   releaseDate:'2026-11-01',
   ids:[291,292,293,294,295],
+  eventEndsAt:'2026-12-01T00:00:00+09:00',
   date:'討伐期間：2026/11/1～11/30 23:59 JST',
   materials:[[218,'ベヒーモスの爪'],[220,'ベヒーモスの尻尾'],[219,'ベヒーモスの角'],[217,'ベヒーモスの触角']],
   note:'討伐ではベヒーモスのメモリのかけらも獲得できます。コラボ期間中は固有素材のドロップ率が通常の集結魔獣より上昇します。',
@@ -46,6 +48,7 @@ const series=[
   title:'FF13・設計図を使うイベント武具',
   releaseDate:'2026-11-01',
   ids:[50701,50702,50703],
+  eventEndsAt:'2026-12-01T00:00:00+09:00',
   date:'チャレンジ：11/30まで · 専用ショップ：12/7 23:59 JSTまで（2026年）',
   materials:[[216,'設計図・運命を乗り越える剣閃']],
   note:'オメガウェポンはUNIQUE装備。製作・所持できるのは1個までで、分解できません。コイン報酬はライトニングのコア効果などにより増加します。',
@@ -63,7 +66,14 @@ const series=[
  }
 ];
 
-export function recentEquipmentSeries(records) {
+function previousMonthDate(today) {
+ const [year,month,day]=today.split('-').map(Number);
+ const previousMonthEnd=new Date(Date.UTC(year,month-1,0));
+ previousMonthEnd.setUTCDate(Math.min(day,previousMonthEnd.getUTCDate()));
+ return previousMonthEnd.toISOString().slice(0,10);
+}
+
+export function recentEquipmentSeries(records,now=Date.now()) {
  const byId=new Map(records.filter(r=>r.kind==='equipment').map(r=>[r.id,r]));
  const configured=series.map(group=>({
   ...group,
@@ -83,8 +93,14 @@ export function recentEquipmentSeries(records) {
  }
  const day=group=>group.releaseDate||group.firstSeenOn;
  const groups=[...configured,...other.values()].sort((a,b)=>day(b).localeCompare(day(a)));
- const recentDates=new Set([...new Set(groups.map(day))].slice(0,shownReleaseDates));
- return groups.filter(group=>recentDates.has(day(group)));
+ if(!groups.length)return [];
+ const latestDate=day(groups[0]);
+ const today=japanDate(now),cutoff=previousMonthDate(today);
+ return groups.filter(group=>{
+  if(group.eventEndsAt&&now>=Date.parse(group.eventEndsAt))return false;
+  const date=day(group);
+  return date===latestDate||(date>=cutoff&&date<=today);
+ });
 }
 
 function artwork(record,esc) {
@@ -100,7 +116,7 @@ export function equipmentRoadmap(groups,esc) {
    '<b>'+group.records.length+'種 <span aria-hidden="true">＋</span></b></summary>'+
    '<div class="craft-series-body"></div></details>';
  }).join('');
- return '<div class="equipment-roadmap"><h3>直近の追加武具</h3>'+rows+'</div>';
+ return '<div class="equipment-roadmap"><h3>最新・直近1か月の追加武具</h3>'+rows+'</div>';
 }
 
 export function equipmentSeriesItems(group,esc) {

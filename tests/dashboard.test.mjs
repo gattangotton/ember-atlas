@@ -5,15 +5,18 @@ import {equipmentSeriesItems,recentEquipmentSeries} from '../public/equipment-ro
 import {craftingData} from '../public/equipment-crafting-data.js';
 import {craftingTables} from '../public/equipment-crafting-ui.js';
 import fs from 'node:fs';
-test('Dashboard keeps the latest three release dates collapsed, with series details ready to open',()=>{
+const decemberUpdate=Date.parse('2026-12-30T19:00:00+09:00');
+
+test('Dashboard keeps the latest and past month of equipment series collapsed',()=>{
  const read=n=>JSON.parse(fs.readFileSync(new URL('../public/data/'+n+'.json',import.meta.url)));
  const masters=read('game-masters'),images=read('game-images');
  const records=masters.extraRecords.map(r=>({...r,...masters.equipment[r.id],portrait:images.equipment[r.id]}));
  const hero={...read('game-heroes').extraRecords.find(r=>r.masterId===86),portrait:images.heroes['characters-game-86']};
  records.push(hero);
- const series=recentEquipmentSeries(records);
- const html=dashboard({records,state:{profile:{name:'test'}},nodes:[],memories:[],esc:String,icon:()=>'',progressRow:()=>''});
+ const series=recentEquipmentSeries(records,decemberUpdate);
+ const html=dashboard({records,state:{profile:{name:'test'}},nodes:[],memories:[],esc:String,icon:()=>'',progressRow:()=>'',weaponSeries:series});
  assert.deepEqual(series.map(s=>s.key),['new-year','geryon','christmas']);
+ assert.match(html,/最新・直近1か月の追加武具/);
  for(const group of series){
   assert.ok(html.includes('<details class="craft-series" data-craft-series="'+group.key+'"'));
   for(const record of group.records)assert.ok(equipmentSeriesItems(group,String).includes('src="'+record.portrait+'"'));
@@ -24,10 +27,32 @@ test('Dashboard keeps the latest three release dates collapsed, with series deta
  assert.match(html,/2026\.12\.30 UPDATE/);
  assert.match(html,/ゲーリュオーン攻略メモ/);
  assert.match(html,/href="#research" data-lab="group" data-id="叡智"/);
- const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-20'}]);
- assert.deepEqual(next.map(s=>s.key),['new-year','release-2026-12-20','geryon']);
+ assert.doesNotMatch(html,/FF13・|海中王国の特殊武具/);
+ const next=recentEquipmentSeries([...records,{id:'new-equipment',kind:'equipment',releaseDate:'2026-12-20'}],decemberUpdate);
+ assert.deepEqual(next.map(s=>s.key),['new-year','release-2026-12-20','geryon','christmas']);
  assert.deepEqual([50801,50802,50803].map(id=>craftingData[id].total[50173]),[68,74,60]);
 });
+
+test('Limited event equipment leaves the dashboard when the event ends in Japan, even while exchange shops remain open',()=>{
+ const records=[50901,20071,50801,50701,291].map(id=>({id:'equipment-pc-'+id,kind:'equipment'}));
+ const keys=now=>recentEquipmentSeries(records,Date.parse(now)).map(group=>group.key);
+ assert.ok(keys('2026-11-30T23:59:59+09:00').includes('blueprint'));
+ assert.ok(keys('2026-11-30T23:59:59+09:00').includes('behemoth'));
+ assert.ok(!keys('2026-12-01T00:00:00+09:00').some(key=>['blueprint','behemoth'].includes(key)));
+ assert.deepEqual(keys('2026-12-31T14:59:59+09:00'),['new-year','geryon','christmas']);
+ assert.deepEqual(keys('2026-12-31T15:00:00+09:00'),['new-year','geryon']);
+ assert.deepEqual(keys('2027-01-31T14:59:59+09:00'),['new-year']);
+ assert.deepEqual(keys('2027-01-31T15:00:00+09:00'),[]);
+});
+
+test('The equipment window uses a calendar month in Japan and preserves the latest long-running collection',()=>{
+ const records=['2027-03-01','2027-02-28','2027-02-27'].map(releaseDate=>({id:releaseDate,kind:'equipment',releaseDate}));
+ const keys=now=>recentEquipmentSeries(records,Date.parse(now)).map(group=>group.releaseDate);
+ assert.deepEqual(keys('2027-03-31T00:00:00+09:00'),['2027-03-01','2027-02-28']);
+ assert.deepEqual(keys('2027-04-01T00:00:00+09:00'),['2027-03-01']);
+ assert.deepEqual(keys('2027-05-01T00:00:00+09:00'),['2027-03-01']);
+});
+
 test('New Year gear displays its timed release, exact G6 abilities and blueprint exchange costs',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../public/data/game-masters.json',import.meta.url)));
  const ids=[50901,50902,50903],profiles=[[254.25,59.63,16.88],[127.13,59.63,84.38],[150.75,52.88,37.13]];
@@ -38,7 +63,7 @@ test('New Year gear displays its timed release, exact G6 abilities and blueprint
   assert.deepEqual(record.mainAbilities.map(ability=>ability.values[5]),profiles[i]);
  }
  assert.deepEqual(ids.map(id=>craftingData[id].total[50183]),[74,74,50]);
- const tables=craftingTables(recentEquipmentSeries(records)[0],String);
+ const tables=craftingTables(recentEquipmentSeries(records,decemberUpdate)[0],String);
  assert.match(tables,/設計図1枚につきコイン1,000枚/);
  assert.match(tables,/迎春破魔弓<\/th><td>74<\/td>/);
  assert.match(tables,/開運ネックレス<\/th><td>50<\/td>/);
